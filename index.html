@@ -2,84 +2,845 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MStech · 沐氏文电科技团队</title>
-<meta name="description" content="MStech（沐氏文电科技团队）面向 Windows 的本地化软件工程与 AI 部署：系统封装、桌面工具链、本地推理环境定制。">
-<meta name="theme-color" content="#070b14">
-<style>
-:root{--bg:#070b14;--card:#0f1626;--line:#1e2b42;--txt:#dfe8f5;--dim:#8ba0bd;--acc:#4ff0c6}
-*{box-sizing:border-box}
-html,body{margin:0}
-body{
-  background:
-    radial-gradient(900px 520px at 50% -8%,#13233f 0%,transparent 70%),
-    radial-gradient(700px 420px at 100% 0%,#0d2a2a 0%,transparent 65%),
-    var(--bg);
-  color:var(--txt);
-  font:16px/1.75 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MStech · 系统开发 · 软件研发 · 定制化交付</title>
+<meta name="description" content="MStech（沐氏文电科技团队）面向企业与团队提供系统开发与批量部署、软件与工具链研发、系统维护运维，以及按场景定制的一体化技术服务。">
+<meta name="theme-color" content="#06080f">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<meta name="author" content="MStech">
+<link rel="canonical" href="https://mstech-co.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080f'/%3E%3Cpath d='M16 46V19.5L32 35.5 48 19.5V46' fill='none' stroke='%234ff0c6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MStech">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="MStech · 系统、软件与定制化交付">
+<meta property="og:description" content="系统开发与部署、软件与工具链研发、维护运维、定制化技术服务。">
+<meta property="og:url" content="https://mstech-co.github.io/">
+<meta property="og:image" content="https://mstech-co.github.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MStech · 系统、软件与定制化交付">
+<meta name="twitter:description" content="系统开发与部署、软件与工具链研发、维护运维、定制化技术服务。">
+<meta name="twitter:image" content="https://mstech-co.github.io/og-image.png">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "MStech",
+  "alternateName": "沐氏文电科技团队",
+  "url": "https://mstech-co.github.io/",
+  "description": "面向企业与团队的 Windows 系统开发、软件研发与定制化技术服务团队。",
+  "sameAs": ["https://github.com/MSTECH-CO"],
+  "email": "18004093437@189.cn"
 }
-main{max-width:860px;margin:0 auto;padding:72px 22px 96px}
-.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:2px;color:var(--acc)}
-.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
-h1{margin:20px 0 14px;font-size:clamp(30px,7vw,40px);letter-spacing:3px;line-height:1.15}
-h1 em{font-style:normal;color:var(--acc)}
-.members{margin:0 0 18px;font-size:12.5px;letter-spacing:2.5px;color:#7fe9d3}
-.lead{margin:0;max-width:640px;color:var(--dim)}
-h2{margin:58px 0 16px;font-size:13px;letter-spacing:3px;color:var(--acc);font-weight:600;text-transform:uppercase}
-.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
-.card{background:linear-gradient(180deg,#111a2b,#0d1421);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;transition:transform .18s ease,border-color .18s ease}
-.card:hover{transform:translateY(-3px);border-color:#2c435f}
-.card b{display:block;margin-bottom:7px;font-size:15px;letter-spacing:.5px}
-.card p{margin:0;font-size:13.5px;color:var(--dim)}
-.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
-.item{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#0d1522;font-size:13.5px;color:var(--dim)}
-.item span{color:var(--txt)}
-a{color:var(--acc);text-decoration:none}
-a:hover{text-decoration:underline}
-footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:#6f829c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</script>
+
+<style>
+/* ══════════════════════════════════════════
+   01 设计令牌：颜色、间距、字号、动效
+   ══════════════════════════════════════════ */
+:root{
+  /* 底色与面板 */
+  --c-bg:#06080f;
+  --c-bg-deep:#05070d;
+  --c-surface:rgba(15,20,32,.72);
+  --c-surface-hi:rgba(20,27,42,.86);
+  /* 描边 */
+  --c-line:rgba(120,160,210,.14);
+  --c-line-strong:rgba(120,160,210,.30);
+  /* 文字 */
+  --c-text:#e9eff9;
+  --c-text-dim:#9aacc7;
+  --c-text-mute:#7d8ea8;
+  /* 强调 */
+  --c-accent:#4ff0c6;
+  --c-accent-2:#6e8bff;
+
+  /* 间距（8 的倍数） */
+  --s-1:8px;
+  --s-2:16px;
+  --s-3:24px;
+  --s-4:32px;
+  --s-5:48px;
+  --s-6:72px;
+
+  /* 版心与圆角 */
+  --layout-max:1160px;
+  --radius:18px;
+  --radius-sm:12px;
+  --radius-xs:8px;
+
+  /* 动效 */
+  --ease:cubic-bezier(.2,.75,.2,1);
+  --dur:.26s;
+  --dur-slow:.8s;
+
+  /* 字体 */
+  --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
+  --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+}
+
+/* ══════════════════════════════════════════
+   02 重置与基础
+   ══════════════════════════════════════════ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark}
+body{
+  margin:0;color:var(--c-text);
+  font:16px/1.7 var(--font-sans);
+  font-feature-settings:"num" 1;
+  background:
+    radial-gradient(1100px 640px at 6% -16%,rgba(110,139,255,.20),transparent 62%),
+    radial-gradient(900px 520px at 98% -8%,rgba(79,240,198,.11),transparent 58%),
+    linear-gradient(180deg,var(--c-bg),var(--c-bg-deep));
+  min-height:100vh;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+h1,h2,h3,p{margin:0}
+ul,ol{margin:0;padding:0;list-style:none}
+a{color:inherit}
+img{max-width:100%}
+::selection{background:rgba(79,240,198,.24);color:#fff}
+:focus-visible{outline:2px solid var(--c-accent-2);outline-offset:3px;border-radius:6px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:99;padding:12px 20px;background:var(--c-accent);color:#04120e;font-weight:700;border-radius:0 0 12px 0;text-decoration:none}
+.skip-link:focus{left:0}
+
+/* 背景网格 */
+.grid-bg{
+  position:fixed;inset:-30%;z-index:0;pointer-events:none;
+  background-image:
+    linear-gradient(rgba(140,180,230,.040) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(140,180,230,.040) 1px,transparent 1px);
+  background-size:48px 48px;
+  -webkit-mask-image:radial-gradient(62% 56% at 50% 20%,#000 0%,transparent 78%);
+  mask-image:radial-gradient(62% 56% at 50% 20%,#000 0%,transparent 78%);
+  animation:grid-drift 44s linear infinite;
+}
+@keyframes grid-drift{to{transform:translate3d(48px,48px,0)}}
+
+/* ══════════════════════════════════════════
+   03 通用组件：版心、标签、章节头、按钮
+   ═════════════════════════════════════════ */
+.page{max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3);position:relative;z-index:1}
+.tagline{
+  display:inline-flex;align-items:center;gap:10px;
+  padding:7px 14px;border:1px solid var(--c-line-strong);border-radius:var(--radius-xs);
+  background:rgba(79,240,198,.05);
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1.8px;color:var(--c-accent);
+}
+.tagline .pulse{width:6px;height:6px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 12px var(--c-accent);animation:dot-pulse 2.4s ease-in-out infinite}
+@keyframes dot-pulse{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.15)}}
+
+.section{padding-top:64px;scroll-margin-top:88px}
+.section-head{display:flex;align-items:center;gap:14px;margin-bottom:var(--s-3)}
+.section-num{
+  flex:0 0 auto;width:36px;height:36px;display:grid;place-items:center;
+  border:1px solid var(--c-line-strong);border-radius:10px;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1px;
+  color:var(--c-accent);background:rgba(79,240,198,.05);
+  transition:background .35s var(--ease),color .35s var(--ease),border-color .35s var(--ease),box-shadow .35s var(--ease),transform .35s var(--ease);
+}
+.section-num.is-current{
+  background:var(--c-accent);color:#04120e;border-color:var(--c-accent);
+  box-shadow:0 0 0 1px rgba(79,240,198,.3),0 0 22px rgba(79,240,198,.35);
+  transform:scale(1.04);
+}
+.nav a.is-current{color:var(--c-accent);background:rgba(79,240,198,.08)}
+.section-title{font-size:23px;letter-spacing:.04em;font-weight:600;white-space:nowrap}
+.section-en{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.2px;color:var(--c-text-mute);white-space:nowrap;padding-top:3px}
+.section-head .rule{flex:1;height:1px;min-width:24px;background:linear-gradient(90deg,var(--c-line-strong),transparent)}
+
+.btn{
+  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  overflow:hidden;padding:13px 24px;border-radius:var(--radius-sm);
+  font-size:14.5px;text-decoration:none;
+  transition:transform var(--dur) var(--ease),border-color var(--dur),box-shadow var(--dur);
+}
+.btn--primary{background:linear-gradient(135deg,var(--c-accent),#93f7dd);color:#04120e;font-weight:700;box-shadow:0 10px 30px rgba(79,240,198,.22)}
+.btn--primary::after{
+  content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+  transform:skewX(-18deg);animation:btn-sheen 5.5s ease-in-out infinite;
+}
+@keyframes btn-sheen{0%,64%{left:-70%}100%{left:135%}}
+.btn--ghost{border:1px solid var(--c-line-strong);color:var(--c-text);background:rgba(255,255,255,.02)}
+.btn--ghost:hover{border-color:var(--c-accent);color:var(--c-accent)}
+.btn:hover{transform:translateY(-2px)}
+
+/* ══════════════════════════════════════════
+   04 顶栏导航
+   ══════════════════════════════════════════ */
+.header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(6,8,15,.74);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);
+  backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid var(--c-line);
+}
+.nav-toggle{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;clip-path:inset(50%);overflow:hidden}
+.header__inner{max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3);height:68px;display:flex;align-items:center;gap:var(--s-1)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:700;letter-spacing:2.6px;font-size:14.5px}
+.brand__mark{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c-accent-2),var(--c-accent));color:#04120e;font-weight:800;font-size:13px;box-shadow:0 4px 16px rgba(79,240,198,.18)}
+.brand__ver{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:2px 7px;border-radius:6px;font-weight:400}
+.nav{display:flex;gap:2px;margin-left:auto}
+.nav a{padding:8px 14px;border-radius:10px;color:var(--c-text-dim);text-decoration:none;font-size:14px;letter-spacing:.02em;transition:color .18s,background .18s}
+.nav a:hover{color:var(--c-text);background:rgba(120,160,210,.09)}
+.nav-cta{
+  margin-left:10px;padding:9px 18px;border-radius:var(--radius-sm);
+  font-size:13.5px;font-weight:600;text-decoration:none;color:#04120e;
+  background:linear-gradient(135deg,var(--c-accent),#93f7dd);
+  box-shadow:0 8px 26px rgba(79,240,198,.22);
+  transition:transform .18s,box-shadow .18s;
+}
+.nav-cta:hover{transform:translateY(-1px);box-shadow:0 12px 32px rgba(79,240,198,.3)}
+.burger{
+  display:none;width:44px;height:44px;margin-left:auto;cursor:pointer;
+  border:1px solid var(--c-line);border-radius:var(--radius-sm);
+  align-items:center;justify-content:center;
+  transition:border-color .2s,background .2s;
+}
+.burger:hover{border-color:var(--c-line-strong);background:rgba(120,160,210,.08)}
+.burger__bar{position:relative;display:block;width:17px;height:2px;background:var(--c-text);border-radius:2px;transition:background .22s}
+.burger__bar::before,.burger__bar::after{content:"";position:absolute;left:0;width:17px;height:2px;background:var(--c-text);border-radius:2px;transition:transform .26s var(--ease)}
+.burger__bar::before{top:-6px}
+.burger__bar::after{top:6px}
+/* 菜单开合：纯 CSS，无 JS 也可用 */
+.nav-toggle:checked ~ .mobile-nav{display:block;animation:menu-in .26s var(--ease) both}
+@keyframes menu-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+.nav-toggle:checked ~ .header__inner .burger__bar{background:transparent}
+.nav-toggle:checked ~ .header__inner .burger__bar::before{transform:translateY(6px) rotate(45deg)}
+.nav-toggle:checked ~ .header__inner .burger__bar::after{transform:translateY(-6px) rotate(-45deg)}
+.nav-toggle:focus-visible ~ .header__inner .burger{outline:2px solid var(--c-accent-2);outline-offset:2px}
+.mobile-nav{display:none;border-top:1px solid var(--c-line);background:rgba(6,8,15,.985)}
+.mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:15px 24px;color:var(--c-text-dim);text-decoration:none;font-size:15px;border-bottom:1px solid rgba(120,160,210,.07)}
+.mobile-nav a span{font-family:var(--font-mono);font-size:10px;letter-spacing:1.4px;color:var(--c-text-mute)}
+.mobile-nav a:last-child{border:0;color:var(--c-accent);font-weight:600}
+.scroll-progress{position:absolute;left:0;bottom:-1px;height:2px;width:100%;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--c-accent),var(--c-accent-2));opacity:.85}
+
+/* ══════════════════════════════════════════
+   05 首屏：定位文案 + 能力面板
+   ══════════════════════════════════════════ */
+.hero{display:grid;grid-template-columns:1.06fr .94fr;gap:48px;align-items:center;padding:64px 0 40px}
+.hero__title{margin:var(--s-3) 0 18px;font-size:clamp(33px,4.2vw,56px);line-height:1.16;letter-spacing:-.2px;font-weight:700;text-wrap:balance}
+.hero__title em{font-style:normal;color:var(--c-accent);text-shadow:0 0 30px rgba(79,240,198,.40),0 0 70px rgba(110,139,255,.18)}
+.hero__lead{max-width:520px;color:var(--c-text-dim);font-size:16.5px;letter-spacing:.01em}
+.hero__actions{display:flex;gap:var(--radius-sm);margin-top:var(--s-4);flex-wrap:wrap}
+.hero__stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap}
+.hero__stats li{font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.1px;color:var(--c-text-mute)}
+.hero__stats b{display:block;font-family:var(--font-sans);font-size:25px;line-height:1.3;color:var(--c-text);letter-spacing:0;font-weight:600}
+
+/* ══════════════════════════════════════════
+   06 能力面板（终端风格）
+   ══════════════════════════════════════════ */
+.console{position:relative}
+.console::before{
+  content:"";position:absolute;inset:-46px -34px;border-radius:36px;
+  background:radial-gradient(circle at 60% 36%,rgba(110,139,255,.22),transparent 66%);
+  filter:blur(10px);
+}
+.console__panel{
+  position:relative;border:1px solid var(--c-line-strong);border-radius:var(--radius);overflow:hidden;
+  background:linear-gradient(180deg,rgba(18,24,38,.96),rgba(9,12,19,.97));
+  box-shadow:0 34px 80px rgba(0,0,0,.52),inset 0 1px 0 rgba(255,255,255,.06);
+}
+.console__bar{display:flex;align-items:center;gap:var(--s-1);padding:14px 17px;border-bottom:1px solid var(--c-line);background:rgba(255,255,255,.02)}
+.console__dot{width:9px;height:9px;border-radius:50%;background:#33415a}
+.console__dot--on{background:var(--c-accent)}
+.console__dot--warn{background:#ffd479}
+.console__dot--off{background:#ff7b72}
+.console__title{margin-left:auto;font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.6px;color:var(--c-text-mute)}
+.console__body{padding:20px 22px;font-family:var(--font-mono);font-size:12.8px;line-height:2.05;min-height:188px}
+.console__line{white-space:pre-wrap;word-break:break-word}
+.console__line--cmd{color:#9db3d2}
+.console__line--ok{color:var(--c-accent)}
+.console__line--alt{color:var(--c-accent-2)}
+.console__caret{display:inline-block;width:7px;height:14px;background:var(--c-accent);vertical-align:-1px;animation:caret-blink 1.05s steps(1,end) infinite}
+@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.console__foot{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:0 22px 22px}
+.console__tile{border:1px solid var(--c-line);border-radius:var(--radius-sm);padding:12px var(--s-1);text-align:center;background:rgba(255,255,255,.02)}
+.console__tile b{display:block;font-family:var(--font-mono);font-size:15px;line-height:1.5}
+.console__tile span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.1px;color:var(--c-text-mute)}
+
+/* ══════════════════════════════════════════
+   07 服务方向：行式列表（增删只需一行）
+   ══════════════════════════════════════════ */
+.svc{border-top:1px solid var(--c-line)}
+.svc__row{
+  position:relative;display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:20px;align-items:center;
+  padding:24px 6px 24px 0;border-bottom:1px solid var(--c-line);
+  transition:background .24s,padding-left .24s;
+}
+.svc__row::before{
+  content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;border-radius:2px;
+  background:linear-gradient(180deg,var(--c-accent),var(--c-accent-2));
+  opacity:0;transition:opacity .24s;
+}
+.svc__row:last-child{border-bottom:0}
+.svc__row:hover{background:linear-gradient(90deg,rgba(79,240,198,.06),transparent 62%);padding-left:14px}
+.svc__row:hover::before{opacity:1}
+.svc__num{
+  width:34px;height:34px;display:grid;place-items:center;
+  border:1px solid var(--c-line);border-radius:10px;background:rgba(79,240,198,.05);
+  font-family:var(--font-mono);font-size:10.5px;line-height:1;letter-spacing:1px;color:var(--c-accent-2);
+  align-self:start;margin-top:2px;
+}
+.svc__main{min-width:0}
+.svc__title{font-size:18.5px;letter-spacing:.03em;font-weight:600;margin-bottom:5px}
+.svc__desc{font-size:13.8px;line-height:1.65;color:var(--c-text-dim);max-width:640px}
+.svc__tag{
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.7px;color:var(--c-text-mute);
+  border:1px solid var(--c-line);padding:6px 13px;border-radius:var(--radius-xs);white-space:nowrap;
+  transition:color .24s,border-color .24s;
+}
+.svc__row:hover .svc__tag{color:var(--c-accent);border-color:rgba(79,240,198,.32)}
+
+/* ══════════════════════════════════════════
+   08 交付流程：服务节内子块，一行胶囊
+   ══════════════════════════════════════════ */
+.subblock{padding-top:30px;border-top:1px solid var(--c-line)}
+.subblock__head{display:flex;align-items:center;gap:11px;margin-bottom:16px}
+.subblock__title{font-size:14px;font-weight:600;letter-spacing:.06em;color:var(--c-text)}
+.subblock__en{font-family:var(--font-mono);font-size:10px;letter-spacing:2.4px;color:var(--c-text-mute)}
+.subblock__head .rule{flex:1;height:1px;min-width:24px;background:linear-gradient(90deg,var(--c-line-strong),transparent)}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.flow__step{
+  position:relative;display:inline-flex;align-items:center;gap:7px;
+  padding:7px 14px;border:1px solid var(--c-line);border-radius:99px;
+  background:rgba(12,17,27,.5);
+  transition:border-color .26s,background .26s;
+}
+.flow__num{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;color:var(--c-accent-2);line-height:1;transition:color .26s}
+.flow__title{font-size:13px;font-weight:500;letter-spacing:.02em;line-height:1}
+.flow__step:hover{border-color:rgba(79,240,198,.35);background:rgba(79,240,198,.06)}
+.flow__step:hover .flow__num{color:var(--c-accent)}
+.flow__note{
+  display:flex;flex-wrap:wrap;gap:4px 14px;
+  margin-top:12px;font-size:12px;letter-spacing:.02em;color:var(--c-text-mute);
+}
+.flow__note b{color:var(--c-accent);font-weight:500;margin-right:5px}
+.flow__note i{font-style:normal;color:var(--c-line-strong)}
+
+/* ══════════════════════════════════════════
+   09 关于与联系
+   ══════════════════════════════════════════ */
+.about{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
+.about__text p{color:var(--c-text-dim);font-size:15px;margin-bottom:14px}
+.about__text p:last-child{margin-bottom:0}
+.contact{
+  border:1px solid var(--c-line);border-radius:var(--radius);padding:6px 22px;
+  background:var(--c-surface);position:relative;overflow:hidden;scroll-margin-top:92px;
+}
+.contact::before{content:"";position:absolute;top:0;left:22px;right:22px;height:1px;background:linear-gradient(90deg,var(--c-accent-2),transparent 72%);opacity:.5}
+.contact__row{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:13px 0;font-size:13.5px;border-bottom:1px solid rgba(120,160,210,.09)}
+.contact__row:last-child{border:0}
+.contact__key{color:var(--c-text-mute);font-family:var(--font-mono);font-size:11px;letter-spacing:1.2px;white-space:nowrap}
+.contact__val{color:var(--c-text);font-weight:500;text-align:right;word-break:break-all}
+.contact__val a{color:var(--c-accent);text-decoration:none}
+.contact__val a:hover{text-decoration:underline}
+
+/* ══════════════════════════════════════════
+   10 行动区
+   ══════════════════════════════════════════ */
+.cta{
+  position:relative;overflow:hidden;
+  padding:44px 42px;display:flex;align-items:center;justify-content:space-between;gap:var(--s-4);
+  border:1px solid var(--c-line-strong);border-radius:24px;
+  background:radial-gradient(560px 200px at 8% 0%,rgba(79,240,198,.10),transparent 70%),linear-gradient(135deg,rgba(20,27,42,.9),rgba(9,12,19,.9));
+}
+.cta::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--c-accent),transparent);opacity:.5;
+  animation:cta-line 7s linear infinite;
+}
+@keyframes cta-line{0%{transform:translateX(-60%)}100%{transform:translateX(60%)}}
+.cta__title{margin:15px 0 var(--s-1);font-size:25px;letter-spacing:.04em}
+.cta__desc{color:var(--c-text-dim);font-size:14.5px;max-width:520px}
+
+/* ══════════════════════════════════════════
+   11 页脚
+   ══════════════════════════════════════════ */
+.footer{margin-top:var(--s-6);border-top:1px solid var(--c-line);background:linear-gradient(180deg,transparent,rgba(9,12,20,.92))}
+.footer__main{max-width:var(--layout-max);margin:0 auto;padding:46px var(--s-3) 34px;display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.footer__brand{font-size:14px;letter-spacing:2.6px;font-weight:700}
+.footer__desc{color:var(--c-text-mute);font-size:13px;margin-top:var(--radius-sm);max-width:340px}
+.footer__col-title{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2px;color:var(--c-accent);font-weight:600;margin-bottom:var(--radius-sm)}
+.footer__link{display:block;margin:9px 0;font-size:13px;color:var(--c-text-dim);text-decoration:none;transition:color .18s}
+.footer__link:hover{color:var(--c-text)}
+.footer__status{
+  max-width:var(--layout-max);margin:0 auto;padding:17px var(--s-3);
+  display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;
+  border-top:1px solid rgba(120,160,210,.09);
+  font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.4px;color:var(--c-text-mute);
+}
+.footer__live{display:inline-flex;align-items:center;gap:7px;color:var(--c-accent)}
+.footer__live i{width:5px;height:5px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 8px var(--c-accent);animation:dot-pulse 2.4s ease-in-out infinite}
+.footer__copy{
+  max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3) 38px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  font-family:var(--font-mono);font-size:11px;letter-spacing:1px;color:var(--c-text-mute);
+}
+
+/* ══════════════════════════════════════════
+   12 动效与渐进增强（唯一一套入场逻辑）
+   ══════════════════════════════════════════ */
+.reveal{opacity:1;transform:none}
+.js .reveal{
+  opacity:0;transform:translateY(18px);
+  transition:opacity var(--dur-slow) var(--ease) var(--d,0s),transform var(--dur-slow) var(--ease) var(--d,0s);
+}
+.js .reveal.is-visible{opacity:1;transform:none}
+
+/* ══════════════════════════════════════════
+   13 响应式：平板 ≤1179
+   ══════════════════════════════════════════ */
+@media (max-width:1179px){
+  .nav,.nav-cta{display:none}
+  .burger{display:flex}
+  .header__inner{padding:0 var(--s-3);height:64px}
+  .page{padding:0 var(--s-3)}
+  .hero{grid-template-columns:1fr;gap:42px;padding:58px 0 50px;text-align:center}
+  .hero__title,.hero__lead{margin-left:auto;margin-right:auto}
+  .hero__lead{max-width:600px}
+  .hero__actions,.hero__stats{justify-content:center}
+  .console{max-width:620px;width:100%;margin:0 auto}
+  .console::before{inset:-30px -22px}
+  .section{padding-top:56px}
+  .svc__row{grid-template-columns:34px minmax(0,1fr) auto;gap:16px;padding:22px 4px 22px 0}
+  .about{grid-template-columns:1fr;gap:26px}
+  .cta{flex-direction:column;align-items:flex-start;gap:22px;padding:36px var(--s-4)}
+  .footer__main{grid-template-columns:1fr 1fr;gap:var(--s-4)}
+  .footer__main > div:first-child{grid-column:1 / -1}
+}
+
+/* ══════════════════════════════════════════
+   14 响应式：手机 ≤767
+   ══════════════════════════════════════════ */
+@media (max-width:767px){
+  .header__inner{padding:0 18px;height:58px}
+  .brand__ver{display:none}
+  .page{padding:0 18px}
+  .hero{padding:36px 0 30px;gap:30px;text-align:left}
+  .hero__title{font-size:clamp(26px,7.6vw,32px);margin:var(--s-2) 0 12px;line-height:1.2;margin-left:0;margin-right:0}
+  .hero__lead{font-size:14.5px;line-height:1.75;margin:0}
+  .tagline{font-size:9.5px;padding:6px 11px;letter-spacing:1.2px}
+  .hero__actions{margin-top:22px;gap:10px}
+  .btn{flex:1;padding:14px 12px;font-size:14px}
+  .hero__stats{justify-content:flex-start;gap:18px;margin-top:var(--s-3)}
+  .hero__stats b{font-size:20px}
+  .console::before{display:none}
+  .console__body{padding:15px 15px 13px;font-size:11.3px;line-height:1.9;min-height:140px}
+  .console__foot{padding:0 15px 15px;gap:var(--s-1)}
+  .console__tile{padding:9px 6px}
+  .console__tile b{font-size:13px}
+  .section{padding-top:44px}
+  .section-head{margin-bottom:var(--s-2);gap:10px}
+  .section-num{width:30px;height:30px;border-radius:9px;font-size:10px}
+  .section-title{font-size:19px}
+  .section-en{display:none}
+  .svc__row{
+    grid-template-columns:auto minmax(0,1fr);
+    grid-template-areas:"num tag" "main main";
+    gap:var(--s-1) 12px;padding:18px 0;align-items:start;
+  }
+  .svc__num{grid-area:num;width:28px;height:28px;border-radius:8px;font-size:10px;margin-top:0}
+  .svc__tag{grid-area:tag;justify-self:end;font-size:9.5px;padding:4px 9px}
+  .svc__main{grid-area:main}
+  .svc__title{font-size:16.5px;margin-bottom:4px}
+  .svc__desc{font-size:13px;line-height:1.7}
+  .svc__row:hover{padding-left:6px}
+  .subblock{padding-top:22px}
+  .subblock__head{margin-bottom:14px}
+  .subblock__title{font-size:13px}
+  .subblock__en{font-size:9.5px;letter-spacing:2px}
+  .flow{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  .flow__step{justify-content:flex-start;padding:8px 12px}
+  .flow__title{font-size:12.5px}
+  .flow__num{font-size:9px}
+  .flow__note{gap:4px 10px;font-size:11.8px}
+  .flow__note i{display:none}
+  .about__text p{font-size:14px}
+  .contact{padding:2px 16px}
+  .contact__row{font-size:12.8px;padding:11px 0}
+  .cta{padding:26px 20px;border-radius:18px;gap:var(--s-2)}
+  .cta__title{font-size:19px}
+  .cta__desc{font-size:13.2px}
+  .cta .btn{width:100%}
+  .footer__main{grid-template-columns:1fr;gap:var(--s-3);padding:36px 18px 22px}
+  .footer__status{padding:15px 18px;font-size:10px}
+  .footer__copy{padding:0 18px 26px;font-size:10.5px}
+}
+
+/* ══════════════════════════════════════════
+   15 偏好：减弱动效
+   ══════════════════════════════════════════ */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .grid-bg,.console__caret,.tagline .pulse,.btn--primary::after,.cta::before,.footer__live i{animation:none!important}
+  .js .reveal{opacity:1;transform:none;transition:none}
+  .svc__row:hover,.btn:hover,.flow__step:hover{transform:none}
+  .nav-toggle:checked ~ .mobile-nav{animation:none}
+}
 </style>
 </head>
 <body>
-<main>
-<p class="badge">MSTECH</p>
-<h1>M<em>Stech</em></h1>
-<p class="members">沐锦绣 · 夏文杰</p>
-<p class="lead">沐氏文电科技团队 · 面向 Windows 的本地化软件工程与 AI 部署。系统封装、桌面工具链、本地推理环境的一体化定制。</p>
+<a class="skip-link" href="#top">跳到主要内容</a>
+<div class="grid-bg" aria-hidden="true"></div>
 
-<h2>项目</h2>
-<div class="grid">
-  <div class="card"><b>Hub 总控中枢</b><p>统一接入、调度与授权管理，串联全部自研工具。</p></div>
-  <div class="card"><b>音量增益管家</b><p>系统级音量增强与虚拟声卡路由，支持 VB-CABLE 集成。</p></div>
-  <div class="card"><b>鼠标管理器</b><p>回报率与指针速度精细调节，面向竞技场景。</p></div>
-  <div class="card"><b>虚拟桌面</b><p>多工作区隔离与快速切换，交互无闪烁。</p></div>
-  <div class="card"><b>U 盘锁机</b><p>基于物理密钥的防盗机方案，拔出即锁。</p></div>
-  <div class="card"><b>系统封装工具</b><p>NTlite、注册表与 ISO 定制的一体化流程。</p></div>
-</div>
+<header class="header">
+  <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="打开或关闭导航菜单">
+  <div class="header__inner">
+    <a class="brand" href="#top" aria-label="MStech 首页"><span class="brand__mark" aria-hidden="true">M</span>MSTECH<span class="brand__ver">v4.1</span></a>
+    <nav class="nav" aria-label="主导航">
+      <a href="#services">服务</a>
+      <a href="#process">流程</a>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="nav-cta" href="#contact">联系我们</a>
+    <label class="burger" for="nav-toggle" aria-label="菜单"><span class="burger__bar" aria-hidden="true"></span></label>
+  </div>
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href="#services">服务方向<span>01</span></a>
+    <a href="#process">交付流程<span>02</span></a>
+    <a href="#about">关于团队<span>03</span></a>
+    <a href="#contact">联系我们<span>EMAIL</span></a>
+  </nav>
+  <div class="scroll-progress" aria-hidden="true"></div>
+</header>
 
-<h2>技术栈</h2>
-<div class="list">
-  <div class="item"><span>C# / .NET</span> · 从 .NET 4 x86 到 x64 的迁移与重构</div>
-  <div class="item"><span>Win32 与注册表</span> · 系统定制、启动项与权限控制</div>
-  <div class="item"><span>本地 AI</span> · 推理环境部署与模型集成</div>
-  <div class="item"><span>视觉规范</span> · 卡片化布局、无闪烁状态机</div>
-</div>
+<main class="page" id="top">
 
-<h2>关于</h2>
-<p class="lead">团队负责人：沐锦绣。项目以工程实践为主，用于技术验证与内部部署，不含商业售卖内容。</p>
+  <!-- 05 首屏 -->
+  <section class="hero">
+    <div class="hero__copy">
+      <p class="tagline reveal" style="--d:.05s"><span class="pulse" aria-hidden="true"></span>SYSTEM · SOFTWARE · CUSTOM</p>
+      <h1 class="hero__title reveal" style="--d:.12s">把系统与软件<br><em>一次交付到位</em></h1>
+      <p class="hero__lead reveal" style="--d:.2s">面向企业与团队，提供 Windows 系统开发与批量部署、软件与工具链研发、系统维护运维，以及按场景定制的一体化技术服务。</p>
+      <div class="hero__actions reveal" style="--d:.28s">
+        <a class="btn btn--primary" href="#services">查看服务方向</a>
+        <a class="btn btn--ghost" href="#contact">获取方案评估</a>
+      </div>
+      <ul class="hero__stats reveal" style="--d:.36s">
+        <li><b data-count="4">0</b>服务方向</li>
+        <li><b data-count="1">0</b>统一交付标准</li>
+        <li><b data-count="0">0</b>运行时云依赖</li>
+      </ul>
+    </div>
 
-<h2>联系</h2>
-<div class="list">
-  <div class="item">GitHub · <a href="https://github.com/MSTECH-CO">github.com/MSTECH-CO</a></div>
-  <div class="item">邮箱 · <a href="mailto:18004093437@189.cn">18004093437@189.cn</a></div>
-</div>
+    <div class="console reveal" style="--d:.42s">
+      <div class="console__panel">
+        <div class="console__bar">
+          <i class="console__dot console__dot--on" aria-hidden="true"></i>
+          <i class="console__dot console__dot--warn" aria-hidden="true"></i>
+          <i class="console__dot console__dot--off" aria-hidden="true"></i>
+          <span class="console__title">MSTECH CONSOLE</span>
+        </div>
+        <div class="console__body" id="console" aria-label="服务能力清单">
+          <div class="console__line console__line--cmd">mstech@win:~$ mstech deliver --list</div>
+          <div class="console__line console__line--ok">[ ok ] system deployment</div>
+          <div class="console__line console__line--ok">[ ok ] software toolchain</div>
+          <div class="console__line console__line--ok">[ ok ] maintenance &amp; ops</div>
+          <div class="console__line console__line--alt">[ ok ] custom engineering</div>
+        </div>
+        <div class="console__foot">
+          <div class="console__tile"><b>04</b><span>SERVICES</span></div>
+          <div class="console__tile"><b>01</b><span>STANDARD</span></div>
+          <div class="console__tile"><b>00</b><span>CLOUD</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-<footer>
-  <span>© 2026 MStech</span>
-  <span>Mushi Wendian Technology Team</span>
-</footer>
+  <!-- 07 服务方向 + 08 交付流程（子块） -->
+  <section class="section" id="services" aria-labelledby="services-title">
+    <header class="section-head">
+      <span class="section-num">01</span>
+      <h2 class="section-title" id="services-title">服务方向</h2>
+      <span class="section-en">SERVICES</span>
+      <i class="rule" aria-hidden="true"></i>
+    </header>
+    <ul class="svc">
+      <li class="svc__row reveal">
+        <span class="svc__num">01</span>
+        <div class="svc__main"><h3 class="svc__title">系统开发与部署</h3><p class="svc__desc">系统镜像定制、环境封装、批量装机与验收交付，输出可直接落地的标准化系统。</p></div>
+        <span class="svc__tag">SYSTEM</span>
+      </li>
+      <li class="svc__row reveal">
+        <span class="svc__num">02</span>
+        <div class="svc__main"><h3 class="svc__title">软件研发与工具链</h3><p class="svc__desc">桌面工具、内部系统与自动化脚本的开发维护，按需打通业务环节。</p></div>
+        <span class="svc__tag">SOFTWARE</span>
+      </li>
+      <li class="svc__row reveal">
+        <span class="svc__num">03</span>
+        <div class="svc__main"><h3 class="svc__title">系统维护与运维</h3><p class="svc__desc">日常巡检、故障定位、性能调优与长期维护支持，保障系统持续可用。</p></div>
+        <span class="svc__tag">OPS</span>
+      </li>
+      <li class="svc__row reveal">
+        <span class="svc__num">04</span>
+        <div class="svc__main"><h3 class="svc__title">定制化技术服务</h3><p class="svc__desc">按业务场景定制方案，从需求评估、实现到交付全程跟进。</p></div>
+        <span class="svc__tag">CUSTOM</span>
+      </li>
+    </ul>
+
+    <div class="subblock" id="process">
+      <div class="subblock__head">
+        <span class="subblock__title">交付流程</span>
+        <span class="subblock__en">PROCESS</span>
+        <i class="rule" aria-hidden="true"></i>
+      </div>
+      <ol class="flow reveal">
+        <li class="flow__step"><b class="flow__num">01</b><h3 class="flow__title">需求确认</h3></li>
+        <li class="flow__step"><b class="flow__num">02</b><h3 class="flow__title">方案评估</h3></li>
+        <li class="flow__step"><b class="flow__num">03</b><h3 class="flow__title">开发部署</h3></li>
+        <li class="flow__step"><b class="flow__num">04</b><h3 class="flow__title">验收交接</h3></li>
+      </ol>
+      <p class="flow__note reveal">
+        <span><b>过程可追溯</b></span><i aria-hidden="true">·</i>
+        <span><b>交付可验收</b></span><i aria-hidden="true">·</i>
+        <span><b>本地运行 · 不依赖云端</b></span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 09 关于与联系 -->
+  <section class="section" id="about" aria-labelledby="about-title">
+    <header class="section-head">
+      <span class="section-num">02</span>
+      <h2 class="section-title" id="about-title">关于团队</h2>
+      <span class="section-en">ABOUT</span>
+      <i class="rule" aria-hidden="true"></i>
+    </header>
+    <div class="about">
+      <div class="about__text reveal">
+        <p>MStech（沐氏文电科技团队）长期从事 Windows 平台的系统开发与部署、软件研发与工具链建设，并为不同业务场景提供定制化技术服务。</p>
+        <p>以工程化方式推进每个项目：需求可确认、过程可追溯、交付可验收。系统与工具均在本机运行，运行时不调用云端接口。</p>
+      </div>
+      <div class="contact reveal" id="contact">
+        <div class="contact__row"><span class="contact__key">TEAM</span><span class="contact__val">MStech · 沐氏文电科技</span></div>
+        <div class="contact__row"><span class="contact__key">SCOPE</span><span class="contact__val">系统开发 · 软件研发 · 定制服务</span></div>
+        <div class="contact__row"><span class="contact__key">GITHUB</span><span class="contact__val"><a href="https://github.com/MSTECH-CO" target="_blank" rel="noopener">github.com/MSTECH-CO</a></span></div>
+        <div class="contact__row"><span class="contact__key">EMAIL</span><span class="contact__val"><a href="mailto:18004093437@189.cn?subject=MStech%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">18004093437@189.cn</a></span></div>
+        <div class="contact__row"><span class="contact__key">STATUS</span><span class="contact__val">接受项目咨询</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 行动区 -->
+  <section class="section" aria-label="项目咨询">
+    <div class="cta reveal">
+      <div>
+        <p class="tagline"><span class="pulse" aria-hidden="true"></span>OPEN FOR PROJECTS</p>
+        <h2 class="cta__title">有系统或软件交付需求？</h2>
+        <p class="cta__desc">说明场景与规模，我们给出可执行的方案与周期评估。</p>
+      </div>
+      <a class="btn btn--primary" href="mailto:18004093437@189.cn?subject=MStech%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">发送邮件</a>
+    </div>
+  </section>
+
 </main>
+
+<footer class="footer">
+  <div class="footer__main">
+    <div>
+      <p class="footer__brand">MSTECH</p>
+      <p class="footer__desc">沐氏文电科技团队 · 系统开发、软件研发与定制化技术服务。</p>
+    </div>
+    <div>
+      <p class="footer__col-title">站点</p>
+      <a class="footer__link" href="#services">服务方向</a>
+      <a class="footer__link" href="#process">交付流程</a>
+      <a class="footer__link" href="#about">关于团队</a>
+    </div>
+    <div>
+      <p class="footer__col-title">联系</p>
+      <a class="footer__link" href="https://github.com/MSTECH-CO" target="_blank" rel="noopener">GitHub</a>
+      <a class="footer__link" href="mailto:18004093437@189.cn?subject=MStech%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">邮箱</a>
+    </div>
+  </div>
+  <div class="footer__status">
+    <span class="footer__live"><i aria-hidden="true"></i>SYSTEM ONLINE</span>
+    <span>v4.1 · BUILD 2026.12</span>
+    <span>NO CDN · NO TRACKER</span>
+  </div>
+  <div class="footer__copy">
+    <span>© 2026 MStech</span>
+    <span>BUILT ON LOCAL</span>
+  </div>
+</footer>
+
+<script>document.documentElement.classList.add('js');</script>
+<script>
+(() => {
+  'use strict';
+
+  /* 终端文案集中在此，改内容只动这五行 */
+  const CONSOLE_LINES = [
+    ['mstech@win:~$ mstech deliver --list', 'cmd'],
+    ['[ ok ] system deployment', 'ok'],
+    ['[ ok ] software toolchain', 'ok'],
+    ['[ ok ] maintenance & ops', 'ok'],
+    ['[ ok ] custom engineering', 'alt'],
+  ];
+  const LINE_CLASS = 'console__line console__line--';
+  const root = document.documentElement;
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsIO = 'IntersectionObserver' in window;
+
+  /* rAF 节流 */
+  const rafThrottle = (fn) => {
+    let pending = false;
+    return () => {
+      if (pending) return;
+      pending = true;
+      requestAnimationFrame(() => { pending = false; fn(); });
+    };
+  };
+
+  /* 1. 顶栏阅读进度 */
+  const initScrollProgress = () => {
+    const bar = document.querySelector('.scroll-progress');
+    if (!bar) return;
+    const update = rafThrottle(() => {
+      const p = root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight);
+      bar.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
+    });
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  };
+
+  /* 2. 入场：无 IO 或无 JS 时直接可见 */
+  const initReveal = () => {
+    const nodes = [...document.querySelectorAll('.reveal')];
+    if (!supportsIO || reduceMotion) {
+      root.classList.remove('js');
+      nodes.forEach((n) => n.classList.add('is-visible'));
+      return;
+    }
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -6% 0px' });
+    nodes.forEach((node, i) => {
+      if (!node.style.getPropertyValue('--d')) node.style.setProperty('--d', `${(i % 4) * 0.07}s`);
+      io.observe(node);
+    });
+  };
+
+  /* 3. 数字递增 */
+  const initCounters = () => {
+    document.querySelectorAll('[data-count]').forEach((el) => {
+      const target = parseInt(el.dataset.count, 10) || 0;
+      if (target === 0 || reduceMotion || !supportsIO) {
+        el.textContent = String(target);
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          io.disconnect();
+          let start = 0;
+          const step = (ts) => {
+            if (!start) start = ts;
+            const p = Math.min(1, (ts - start) / 900);
+            el.textContent = String(Math.round(target * (1 - Math.pow(1 - p, 3))));
+            if (p < 1) requestAnimationFrame(step);
+          };
+          requestAnimationFrame(step);
+        });
+      }, { threshold: 0.4 });
+      io.observe(el);
+    });
+  };
+
+  /* 4. 控制台逐字打印 */
+  const initConsole = () => {
+    const body = document.getElementById('console');
+    if (!body) return;
+    if (reduceMotion) {
+      body.innerHTML = CONSOLE_LINES
+        .map(([text, kind]) => `<div class="${LINE_CLASS}${kind}">${text.replace(/&/g, '&amp;')}</div>`)
+        .join('');
+      return;
+    }
+    body.textContent = '';
+    const caret = document.createElement('span');
+    caret.className = 'console__caret';
+    caret.setAttribute('aria-hidden', 'true');
+    body.append(caret);
+
+    let line = 0;
+    let char = 0;
+    const tick = () => {
+      if (line >= CONSOLE_LINES.length) {
+        setTimeout(() => caret.remove(), 300);
+        return;
+      }
+      let row = body.querySelector(`[data-line="${line}"]`);
+      if (!row) {
+        row = document.createElement('div');
+        row.className = LINE_CLASS + CONSOLE_LINES[line][1];
+        row.dataset.line = line;
+        body.insertBefore(row, caret);
+      }
+      char += 1;
+      row.textContent = CONSOLE_LINES[line][0].slice(0, char);
+      if (char >= CONSOLE_LINES[line][0].length) { line += 1; char = 0; setTimeout(tick, 440); }
+      else { setTimeout(tick, 11 + Math.random() * 17); }
+    };
+    setTimeout(tick, 240);
+  };
+
+  /* 5. 章节焦点：滚到哪一节，左侧编号与导航就点亮哪一节（阅读线跟随） */
+  const initSectionFocus = () => {
+    const blocks = [...document.querySelectorAll('.section[id], .subblock[id], #contact')];
+    const navLinks = [...document.querySelectorAll('.nav a')];
+    if (!blocks.length) return;
+    let current = null;
+    const paint = (id) => {
+      if (id === current) return;
+      current = id;
+      document.querySelectorAll('.section-num').forEach((num) => {
+        const owner = num.closest('.section');
+        num.classList.toggle('is-current', !!owner && owner.id === id);
+      });
+      navLinks.forEach((a) => a.classList.toggle('is-current', a.getAttribute('href') === '#' + id));
+    };
+    const update = () => {
+      const line = window.scrollY + window.innerHeight * 0.34;
+      let active = '';
+      blocks.forEach((b) => { if (b.getBoundingClientRect().top + window.scrollY <= line) active = b.id; });
+      paint(active);
+    };
+    let ticking = false;
+    window.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { update(); ticking = false; });
+    }, { passive: true });
+    update();
+  };
+
+  /* 6. 移动端菜单：点条目收起 / Esc 关闭 */
+  const initMobileNav = () => {
+    const toggle = document.getElementById('nav-toggle');
+    if (!toggle) return;
+    document.querySelectorAll('.mobile-nav a').forEach((a) => {
+      a.addEventListener('click', () => { toggle.checked = false; });
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && toggle.checked) { toggle.checked = false; toggle.focus(); }
+    });
+  };
+
+  [initScrollProgress, initReveal, initCounters, initConsole, initSectionFocus, initMobileNav].forEach((fn) => fn());
+})();
+</script>
 </body>
 </html>
