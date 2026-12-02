@@ -1,2 +1,85 @@
-<h1>MStech</h1>
-<p>Mushi Wendian Technology Team</p>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MStech · 沐氏文电科技团队</title>
+<meta name="description" content="MStech（沐氏文电科技团队）面向 Windows 的本地化软件工程与 AI 部署：系统封装、桌面工具链、本地推理环境定制。">
+<meta name="theme-color" content="#070b14">
+<style>
+:root{--bg:#070b14;--card:#0f1626;--line:#1e2b42;--txt:#dfe8f5;--dim:#8ba0bd;--acc:#4ff0c6}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  background:
+    radial-gradient(900px 520px at 50% -8%,#13233f 0%,transparent 70%),
+    radial-gradient(700px 420px at 100% 0%,#0d2a2a 0%,transparent 65%),
+    var(--bg);
+  color:var(--txt);
+  font:16px/1.75 -apple-system,"Segoe UI",Roboto,"Helvetica Neue",sans-serif;
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+main{max-width:860px;margin:0 auto;padding:72px 22px 96px}
+.badge{display:inline-flex;align-items:center;gap:8px;padding:5px 13px;border:1px solid var(--line);border-radius:999px;font-size:12px;letter-spacing:2px;color:var(--acc)}
+.badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 10px var(--acc)}
+h1{margin:20px 0 14px;font-size:clamp(30px,7vw,40px);letter-spacing:3px;line-height:1.15}
+h1 em{font-style:normal;color:var(--acc)}
+.members{margin:0 0 18px;font-size:12.5px;letter-spacing:2.5px;color:#7fe9d3}
+.lead{margin:0;max-width:640px;color:var(--dim)}
+h2{margin:58px 0 16px;font-size:13px;letter-spacing:3px;color:var(--acc);font-weight:600;text-transform:uppercase}
+.grid{display:grid;gap:13px;grid-template-columns:repeat(auto-fit,minmax(225px,1fr))}
+.card{background:linear-gradient(180deg,#111a2b,#0d1421);border:1px solid var(--line);border-radius:14px;padding:18px 18px 20px;transition:transform .18s ease,border-color .18s ease}
+.card:hover{transform:translateY(-3px);border-color:#2c435f}
+.card b{display:block;margin-bottom:7px;font-size:15px;letter-spacing:.5px}
+.card p{margin:0;font-size:13.5px;color:var(--dim)}
+.list{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.item{padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:#0d1522;font-size:13.5px;color:var(--dim)}
+.item span{color:var(--txt)}
+a{color:var(--acc);text-decoration:none}
+a:hover{text-decoration:underline}
+footer{margin-top:64px;padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:#6f829c;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<p class="badge">MSTECH</p>
+<h1>M<em>Stech</em></h1>
+<p class="members">沐锦绣 · 夏文杰</p>
+<p class="lead">沐氏文电科技团队 · 面向 Windows 的本地化软件工程与 AI 部署。系统封装、桌面工具链、本地推理环境的一体化定制。</p>
+
+<h2>项目</h2>
+<div class="grid">
+  <div class="card"><b>Hub 总控中枢</b><p>统一接入、调度与授权管理，串联全部自研工具。</p></div>
+  <div class="card"><b>音量增益管家</b><p>系统级音量增强与虚拟声卡路由，支持 VB-CABLE 集成。</p></div>
+  <div class="card"><b>鼠标管理器</b><p>回报率与指针速度精细调节，面向竞技场景。</p></div>
+  <div class="card"><b>虚拟桌面</b><p>多工作区隔离与快速切换，交互无闪烁。</p></div>
+  <div class="card"><b>U 盘锁机</b><p>基于物理密钥的防盗机方案，拔出即锁。</p></div>
+  <div class="card"><b>系统封装工具</b><p>NTlite、注册表与 ISO 定制的一体化流程。</p></div>
+</div>
+
+<h2>技术栈</h2>
+<div class="list">
+  <div class="item"><span>C# / .NET</span> · 从 .NET 4 x86 到 x64 的迁移与重构</div>
+  <div class="item"><span>Win32 与注册表</span> · 系统定制、启动项与权限控制</div>
+  <div class="item"><span>本地 AI</span> · 推理环境部署与模型集成</div>
+  <div class="item"><span>视觉规范</span> · 卡片化布局、无闪烁状态机</div>
+</div>
+
+<h2>关于</h2>
+<p class="lead">团队负责人：沐锦绣。项目以工程实践为主，用于技术验证与内部部署，不含商业售卖内容。</p>
+
+<h2>联系</h2>
+<div class="list">
+  <div class="item">GitHub · <a href="https://github.com/MSTECH-CO">github.com/MSTECH-CO</a></div>
+  <div class="item">邮箱 · <a href="mailto:18004093437@189.cn">18004093437@189.cn</a></div>
+</div>
+
+<footer>
+  <span>© 2026 MStech</span>
+  <span>Mushi Wendian Technology Team</span>
+</footer>
+</main>
+</body>
+</html>
