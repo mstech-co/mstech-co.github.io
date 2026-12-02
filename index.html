@@ -8,67 +8,33 @@
 <meta name="theme-color" content="#06080f">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<meta name="author" content="MStech">
-<link rel="canonical" href="https://mstech-co.github.io/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2306080f'/%3E%3Cpath d='M16 46V19.5L32 35.5 48 19.5V46' fill='none' stroke='%234ff0c6' stroke-width='6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
-
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="MStech">
-<meta property="og:locale" content="zh_CN">
-<meta property="og:title" content="MStech · 系统、软件与定制化交付">
-<meta property="og:description" content="系统开发与部署、软件与工具链研发、维护运维、定制化技术服务。">
-<meta property="og:url" content="https://mstech-co.github.io/">
-<meta property="og:image" content="https://mstech-co.github.io/og-image.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Organization",
-  "name": "MStech",
-  "alternateName": "沐氏文电科技团队",
-  "url": "https://mstech-co.github.io/",
-  "description": "面向企业与团队的 Windows 系统开发、软件研发与定制化技术服务团队。",
-  "sameAs": ["https://github.com/MSTECH-CO"],
-  "email": "mjx.mskj@outlook.com",
-  "telephone": "+8618004093437"
-}
-</script>
-
 <style>
-/* ═══ 01 设计令牌 ═══ */
 :root{
-  --c-bg:#06080f;
-  --c-bg-deep:#04060b;
+  --c-bg:#06080f;--c-bg-deep:#04060b;
   --c-surface:rgba(14,19,30,.66);
   --c-line:rgba(120,160,210,.13);
   --c-line-strong:rgba(120,160,210,.28);
-  --c-text:#eaf0fa;
-  --c-text-dim:#98aac6;
-  --c-text-mute:#75869f;
-  --c-accent:#4ff0c6;
-  --c-accent-2:#6e8bff;
+  --c-text:#eaf0fa;--c-text-dim:#98aac6;--c-text-mute:#788aa3;
+  --c-accent:#4ff0c6;--c-accent-2:#6e8bff;
   --s-1:8px;--s-2:16px;--s-3:24px;--s-4:32px;--s-5:48px;--s-6:72px;
-  --layout-max:1120px;
-  --radius:16px;--radius-sm:11px;--radius-xs:8px;
-  --ease:cubic-bezier(.22,.75,.2,1);
-  --dur:.24s;
+  --layout-max:1080px;
+  --radius:16px;--radius-sm:11px;
+  --ease:cubic-bezier(.22,.75,.2,1);--dur:.22s;
   --font-sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"PingFang SC","Microsoft YaHei",sans-serif;
   --font-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Courier New",monospace;
+  --mark:url("data:image/webp;base64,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");
+  --qr:url("data:image/png;base64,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");
 }
-
-/* ═══ 02 基础 ═══ */
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;color-scheme:dark}
 body{
   margin:0;color:var(--c-text);font:16px/1.7 var(--font-sans);
   background:
-    radial-gradient(1000px 600px at 8% -18%,rgba(110,139,255,.18),transparent 62%),
-    radial-gradient(820px 480px at 96% -10%,rgba(79,240,198,.10),transparent 58%),
+    radial-gradient(1000px 600px at 8% -18%,rgba(110,139,255,.16),transparent 62%),
+    radial-gradient(820px 480px at 96% -10%,rgba(79,240,198,.09),transparent 58%),
     linear-gradient(180deg,var(--c-bg),var(--c-bg-deep));
-  min-height:100vh;display:flex;flex-direction:column;-webkit-font-smoothing:antialiased;overflow-x:hidden;
+  min-height:100vh;display:flex;flex-direction:column;overflow-x:hidden;-webkit-font-smoothing:antialiased;
 }
 h1,h2,h3,p,ul,ol{margin:0}
 ul,ol{padding:0;list-style:none}
@@ -76,362 +42,299 @@ a{color:inherit}
 ::selection{background:rgba(79,240,198,.22);color:#fff}
 :focus-visible{outline:2px solid var(--c-accent-2);outline-offset:3px;border-radius:6px}
 
-/* 背景网格（极淡） */
 .grid-bg{
-  position:fixed;inset:-30%;z-index:0;pointer-events:none;
+  position:fixed;inset:0;z-index:0;pointer-events:none;
   background-image:linear-gradient(rgba(140,180,230,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(140,180,230,.035) 1px,transparent 1px);
   background-size:52px 52px;
-  -webkit-mask-image:radial-gradient(60% 54% at 50% 18%,#000 0%,transparent 76%);
-  mask-image:radial-gradient(60% 54% at 50% 18%,#000 0%,transparent 76%);
-  animation:grid-drift 46s linear infinite;
+  -webkit-mask-image:radial-gradient(62% 52% at 50% 14%,#000 0%,transparent 74%);
+  mask-image:radial-gradient(62% 52% at 50% 14%,#000 0%,transparent 74%);
 }
-@keyframes grid-drift{to{transform:translate3d(52px,52px,0)}}
 
-/* ═══ 03 通用 ═══ */
+/* 语言：默认中文，data-lang="en" 时切英文 */
+html[data-lang="en"] [data-zh]{display:none}
+html:not([data-lang="en"]) [data-en]{display:none}
+
 .page{flex:1 0 auto;max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3) var(--s-4);position:relative;z-index:1}
 .mono{font-family:var(--font-mono)}
-.tagline{
-  display:inline-flex;align-items:center;gap:9px;padding:6px 13px;
-  border:1px solid var(--c-line-strong);border-radius:99px;
-  background:rgba(79,240,198,.04);
-  font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.9px;color:var(--c-accent);
-}
-.tagline .pulse{width:5px;height:5px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 10px var(--c-accent);animation:dot-pulse 2.4s ease-in-out infinite}
-@keyframes dot-pulse{0%,100%{opacity:.5;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
+.tagline{display:inline-flex;align-items:center;gap:9px;padding:6px 13px;border:1px solid var(--c-line-strong);border-radius:99px;background:rgba(79,240,198,.04);font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.9px;color:var(--c-accent)}
+.tagline .pulse{width:5px;height:5px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 10px var(--c-accent)}
 
-.head{padding:56px 0 36px}
-.head__row{display:flex;align-items:baseline;gap:14px;margin-bottom:14px}
+.head{padding:52px 0 30px}
+.head__row{display:flex;align-items:baseline;gap:14px;margin-bottom:13px}
 .head__idx{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.4px;color:var(--c-accent-2)}
 .head__en{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.4px;color:var(--c-text-mute)}
-.head h1,.head h2{font-size:clamp(28px,3.6vw,40px);line-height:1.18;letter-spacing:-.015em;font-weight:700}
-.head h2 em{font-style:normal;color:var(--c-accent);text-shadow:0 0 26px rgba(79,240,198,.34);white-space:nowrap}
-.head p.lead{margin-top:14px;color:var(--c-text-dim);font-size:15px;max-width:660px}
+.head h1,.head h2{font-size:clamp(27px,3.4vw,38px);line-height:1.2;letter-spacing:-.015em;font-weight:700}
+.head h2 em{font-style:normal;color:var(--c-accent);text-shadow:0 0 26px rgba(79,240,198,.3)}
+.head .lead{margin-top:13px;color:var(--c-text-dim);font-size:14.6px;max-width:660px}
 
-.btn{
-  position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;
-  padding:12px 22px;border-radius:var(--radius-sm);font-size:14px;text-decoration:none;
-  transition:transform var(--dur) var(--ease),border-color var(--dur),box-shadow var(--dur),background var(--dur);
-}
-.btn--primary{background:linear-gradient(135deg,var(--c-accent),#9cf8e2);color:#04120e;font-weight:700;box-shadow:0 10px 26px rgba(79,240,198,.20)}
-.btn--primary::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);transform:skewX(-18deg);animation:btn-sheen 6s ease-in-out infinite}
-@keyframes btn-sheen{0%,66%{left:-70%}100%{left:135%}}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:9px;overflow:hidden;padding:12px 22px;border-radius:var(--radius-sm);font-size:14px;text-decoration:none;transition:transform var(--dur) var(--ease),border-color var(--dur),color var(--dur)}
+.btn--primary{background:linear-gradient(135deg,var(--c-accent),#9cf8e2);color:#04120e;font-weight:700;box-shadow:0 10px 26px rgba(79,240,198,.19)}
 .btn--ghost{border:1px solid var(--c-line-strong);color:var(--c-text);background:rgba(255,255,255,.015)}
 .btn--ghost:hover{border-color:rgba(79,240,198,.5);color:var(--c-accent)}
 .btn:hover{transform:translateY(-1px)}
 
-/* ═══ 04 顶栏：右上角切换，高光跟随 ═══ */
-.header{
-  position:sticky;top:0;z-index:60;
-  background:rgba(6,8,15,.72);
-  -webkit-backdrop-filter:blur(20px) saturate(150%);backdrop-filter:blur(20px) saturate(150%);
-  border-bottom:1px solid var(--c-line);
-}
+/* 顶栏 */
+.header{position:sticky;top:0;z-index:60;background:rgba(6,8,15,.8);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-bottom:1px solid var(--c-line)}
 .nav-toggle{position:absolute;width:1px;height:1px;margin:0;padding:0;opacity:0;clip-path:inset(50%);overflow:hidden}
-.header__inner{max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3);height:66px;display:flex;align-items:center;gap:var(--s-1)}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;letter-spacing:2.5px;font-size:14px;color:var(--c-text)}
-.brand__mark{width:27px;height:27px;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c-accent-2),var(--c-accent));color:#04120e;font-weight:800;font-size:13px;letter-spacing:0}
-.brand__ver{font-family:var(--font-mono);font-size:10px;letter-spacing:.5px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:2px 6px;border-radius:5px;font-weight:400}
+.header__inner{max-width:var(--layout-max);margin:0 auto;padding:0 var(--s-3);height:64px;display:flex;align-items:center;gap:var(--s-1)}
+.brand{display:flex;align-items:center;gap:9px;text-decoration:none;font-weight:700;letter-spacing:2.5px;font-size:13.5px;color:var(--c-text);flex:0 0 auto}
+.brand__mark img{height:28px;width:auto;display:block}
+.mark-shot{display:block;width:58px;height:30px;background:var(--mark) center / contain no-repeat}
+.brand__ver{font-family:var(--font-mono);font-size:9.5px;letter-spacing:.5px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:2px 6px;border-radius:5px;font-weight:400}
 
 .tabs{position:relative;display:flex;gap:1px;margin-left:auto;padding:4px;border-radius:99px;border:1px solid var(--c-line);background:rgba(255,255,255,.018)}
-.tabs a{
-  position:relative;z-index:1;padding:8px 17px;border-radius:99px;text-decoration:none;
-  font-size:13px;letter-spacing:.04em;color:var(--c-text-dim);transition:color .22s var(--ease);
-}
+.tabs a{position:relative;z-index:1;padding:8px 16px;border-radius:99px;text-decoration:none;font-size:13px;letter-spacing:.04em;color:var(--c-text-dim);transition:color .2s var(--ease);white-space:nowrap}
 .tabs a:hover{color:var(--c-text)}
 .tabs a.is-active{color:#04120e;font-weight:600}
-.tabs__pill{
-  position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:0;border-radius:99px;z-index:0;
-  background:linear-gradient(130deg,var(--c-accent),#9cf8e2);
-  box-shadow:0 4px 16px rgba(79,240,198,.28);
-  transition:transform .3s var(--ease),width .3s var(--ease),opacity .2s;
-}
-.burger{display:none;width:42px;height:42px;margin-left:auto;cursor:pointer;border:1px solid var(--c-line);border-radius:var(--radius-sm);align-items:center;justify-content:center;transition:border-color .2s,background .2s}
-.burger:hover{border-color:var(--c-line-strong);background:rgba(120,160,210,.07)}
-.burger__bar{position:relative;display:block;width:16px;height:2px;background:var(--c-text);border-radius:2px;transition:background .22s}
-.burger__bar::before,.burger__bar::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--c-text);border-radius:2px;transition:transform .26s var(--ease)}
+.tabs__pill{position:absolute;top:4px;left:4px;height:calc(100% - 8px);width:0;border-radius:99px;z-index:0;background:linear-gradient(130deg,var(--c-accent),#9cf8e2);box-shadow:0 4px 14px rgba(79,240,198,.26);transition:transform .28s var(--ease),width .28s var(--ease),opacity .18s}
+
+.lang{display:flex;align-items:center;gap:2px;padding:3px;border:1px solid var(--c-line);border-radius:99px;background:rgba(255,255,255,.018);margin-left:8px;flex:0 0 auto}
+.lang button{appearance:none;-webkit-appearance:none;border:0;background:none;margin:0;cursor:pointer;font:inherit;font-size:11.5px;letter-spacing:.04em;line-height:1;padding:7px 10px;border-radius:99px;color:var(--c-text-dim);transition:background .2s,color .2s;-webkit-tap-highlight-color:transparent}
+.lang button:hover{color:var(--c-text)}
+.lang button.is-on{background:rgba(79,240,198,.16);color:var(--c-accent)}
+
+.burger{display:none;width:40px;height:40px;margin-left:auto;cursor:pointer;border:1px solid var(--c-line);border-radius:var(--radius-sm);align-items:center;justify-content:center}
+.burger__bar{position:relative;display:block;width:16px;height:2px;background:var(--c-text);border-radius:2px;transition:background .2s}
+.burger__bar::before,.burger__bar::after{content:"";position:absolute;left:0;width:16px;height:2px;background:var(--c-text);border-radius:2px;transition:transform .24s var(--ease)}
 .burger__bar::before{top:-6px}
 .burger__bar::after{top:6px}
-.nav-toggle:checked ~ .mobile-nav{display:block;animation:menu-in .24s var(--ease) both}
-@keyframes menu-in{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .nav-toggle:checked ~ .header__inner .burger__bar{background:transparent}
 .nav-toggle:checked ~ .header__inner .burger__bar::before{transform:translateY(6px) rotate(45deg)}
 .nav-toggle:checked ~ .header__inner .burger__bar::after{transform:translateY(-6px) rotate(-45deg)}
 .mobile-nav{display:none;border-top:1px solid var(--c-line);background:rgba(6,8,15,.985)}
+.nav-toggle:checked ~ .mobile-nav{display:block}
 .mobile-nav a{display:flex;align-items:center;justify-content:space-between;padding:14px 22px;color:var(--c-text-dim);text-decoration:none;font-size:14.5px;border-bottom:1px solid rgba(120,160,210,.06)}
 .mobile-nav a span{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.4px;color:var(--c-text-mute)}
 .mobile-nav a.is-active{color:var(--c-accent)}
-.mobile-nav a.is-active span{color:var(--c-accent)}
 
-/* ═══ 05 视图 ═══ */
+/* 视图 */
 .view{display:none}
-.view.is-active{display:block;animation:view-in .42s var(--ease) both}
-@keyframes view-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.view.is-active{display:block;animation:view-in .22s var(--ease) both}
+@keyframes view-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 
-/* ═══ 06 首页（封面式） ═══ */
-.hero{
-  display:grid;grid-template-columns:1.06fr .94fr;grid-template-rows:1fr auto;gap:36px 52px;
-  align-items:center;min-height:calc(100vh - 160px);padding:44px 0 4px;
-}
-.hero__status{
-  grid-column:1 / -1;display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;
-  border-top:1px solid var(--c-line);padding-top:15px;
-  font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.5px;color:var(--c-text-mute);
-}
+/* 首页 */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:1fr auto;gap:34px 48px;align-items:center;min-height:calc(100vh - 216px);padding:40px 0 4px}
+.hero__title{margin:20px 0 16px;font-size:clamp(32px,4.4vw,58px);line-height:1.14;letter-spacing:-.02em;font-weight:700}
+.hero__title em{font-style:normal;color:var(--c-accent);text-shadow:0 0 30px rgba(79,240,198,.34),0 0 70px rgba(110,139,255,.14)}
+.hero__lead{color:var(--c-text-dim);font-size:15.6px;max-width:470px}
+.hero__actions{display:flex;gap:10px;margin-top:28px;flex-wrap:wrap}
+.hero__status{grid-column:1 / -1;display:flex;justify-content:space-between;gap:8px 18px;flex-wrap:wrap;border-top:1px solid var(--c-line);padding-top:14px;font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.5px;color:var(--c-text-mute)}
 .hero__status i{font-style:normal;color:rgba(120,160,210,.3);margin:0 8px}
-.hero__title{margin:22px 0 18px;font-size:clamp(33px,4.6vw,62px);line-height:1.13;letter-spacing:-.02em;font-weight:700}
-.hero__title em{font-style:normal;color:var(--c-accent);text-shadow:0 0 30px rgba(79,240,198,.36),0 0 70px rgba(110,139,255,.16)}
-.hero__lead{color:var(--c-text-dim);font-size:16px;max-width:480px}
-.hero__actions{display:flex;gap:10px;margin-top:30px;flex-wrap:wrap}
-.hero__idx{margin-top:38px;display:flex;align-items:center;gap:0;flex-wrap:wrap;font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.7px;color:var(--c-text-mute)}
-.hero__idx a{text-decoration:none;padding:6px 0;transition:color .2s}
-.hero__idx a:hover{color:var(--c-accent)}
-.hero__idx i{font-style:normal;margin:0 12px;color:rgba(120,160,210,.35)}
 
 .console{position:relative}
-.console::before{content:"";position:absolute;inset:-40px -30px;border-radius:34px;background:radial-gradient(circle at 58% 34%,rgba(110,139,255,.20),transparent 66%);filter:blur(12px)}
-.console__panel{
-  position:relative;border:1px solid var(--c-line-strong);border-radius:var(--radius);overflow:hidden;
-  background:linear-gradient(180deg,rgba(17,23,36,.94),rgba(8,11,18,.96));
-  box-shadow:0 30px 70px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.055);
-}
-.console__bar{display:flex;align-items:center;gap:7px;padding:13px 16px;border-bottom:1px solid var(--c-line);background:rgba(255,255,255,.02)}
+.console::before{content:"";position:absolute;inset:-36px -26px;border-radius:32px;background:radial-gradient(circle at 58% 34%,rgba(110,139,255,.18),transparent 66%)}
+.console__panel{position:relative;border:1px solid var(--c-line-strong);border-radius:var(--radius);overflow:hidden;background:linear-gradient(180deg,rgba(17,23,36,.94),rgba(8,11,18,.96));box-shadow:0 28px 64px rgba(0,0,0,.48),inset 0 1px 0 rgba(255,255,255,.05)}
+.console__bar{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--c-line);background:rgba(255,255,255,.02)}
 .console__dot{width:8px;height:8px;border-radius:50%;background:#2f3c53}
 .console__title{margin-left:auto;font-family:var(--font-mono);font-size:10px;letter-spacing:1.7px;color:var(--c-text-mute)}
-.console__body{padding:20px 22px;font-family:var(--font-mono);font-size:12.8px;line-height:2.15;min-height:204px}
+.console__body{padding:18px 20px;font-family:var(--font-mono);font-size:12.6px;line-height:2.1;min-height:170px}
 .console__line{white-space:pre-wrap;word-break:break-word}
 .console__line--cmd{color:#9db3d2}
 .console__line--ok{color:var(--c-accent)}
 .console__line--alt{color:var(--c-accent-2)}
-.console__caret{display:inline-block;width:6px;height:13px;background:var(--c-accent);vertical-align:-1px;animation:caret-blink 1.05s steps(1,end) infinite}
-@keyframes caret-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+.console__caret{display:inline-block;width:6px;height:12px;background:var(--c-accent);vertical-align:-1px}
 .console__foot{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;border-top:1px solid var(--c-line);background:rgba(255,255,255,.015)}
-.console__tile{padding:14px 10px;text-align:center}
-.console__tile b{display:block;font-family:var(--font-mono);font-size:15px;line-height:1.4;color:var(--c-text)}
+.console__tile{padding:13px 10px;text-align:center}
+.console__tile b{display:block;font-family:var(--font-mono);font-size:14px;line-height:1.4;color:var(--c-text)}
 .console__tile span{font-family:var(--font-mono);font-size:9px;letter-spacing:1.3px;color:var(--c-text-mute)}
 
-/* ═══ 07 服务页 ═══ */
+/* 服务 */
 .svc{border-top:1px solid var(--c-line)}
-.svc__row{
-  position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:22px;align-items:start;
-  padding:28px 4px 28px 0;border-bottom:1px solid var(--c-line);
-  transition:background .22s,padding-left .22s;
-}
-.svc__row::before{content:"";position:absolute;left:0;top:20%;bottom:20%;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--c-accent),var(--c-accent-2));opacity:0;transition:opacity .22s}
-.svc__row:hover{background:linear-gradient(90deg,rgba(79,240,198,.05),transparent 58%);padding-left:14px}
+.svc__row{position:relative;display:grid;grid-template-columns:38px minmax(0,1fr);gap:20px;align-items:start;padding:26px 4px 26px 0;border-bottom:1px solid var(--c-line);transition:background .2s,padding-left .2s}
+.svc__row::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:2px;border-radius:2px;background:linear-gradient(180deg,var(--c-accent),var(--c-accent-2));opacity:0;transition:opacity .2s}
+.svc__row:hover{background:linear-gradient(90deg,rgba(79,240,198,.05),transparent 58%);padding-left:12px}
 .svc__row:hover::before{opacity:1}
-.svc__num{font-family:var(--font-mono);font-size:11px;letter-spacing:1.4px;color:var(--c-accent-2);align-self:start;padding-top:5px}
+.svc__num{font-family:var(--font-mono);font-size:11px;letter-spacing:1.4px;color:var(--c-accent-2);padding-top:5px}
 .svc__main{min-width:0}
 .svc__head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;margin-bottom:6px}
-.svc__title{font-size:18.5px;letter-spacing:.02em;font-weight:600}
-.svc__desc{font-size:13.5px;line-height:1.7;color:var(--c-text-dim);max-width:620px}
-.svc__pts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:10px;font-size:11.5px;color:var(--c-text-mute);font-family:var(--font-mono);letter-spacing:.06em}
-.svc__tag{font-family:var(--font-mono);font-size:10px;letter-spacing:1.7px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:5px 11px;border-radius:99px;white-space:nowrap;transition:color .22s,border-color .22s}
-.svc__row:hover .svc__tag{color:var(--c-accent);border-color:rgba(79,240,198,.3)}
+.svc__title{font-size:18px;letter-spacing:.02em;font-weight:600}
+.svc__desc{font-size:13.4px;line-height:1.7;color:var(--c-text-dim);max-width:600px}
+.svc__pts{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:9px;font-size:11px;color:var(--c-text-mute);font-family:var(--font-mono);letter-spacing:.06em}
+.svc__tag{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.6px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:4px 10px;border-radius:99px;white-space:nowrap}
 
-.block{padding-top:var(--s-6)}
-.block-head{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.block{padding-top:var(--s-5)}
+.block-head{display:flex;align-items:center;gap:12px;margin-bottom:18px}
 .block-head .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.2px;color:var(--c-accent)}
 .block-head .l{flex:1;height:1px;background:linear-gradient(90deg,var(--c-line-strong),transparent)}
 .flow{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.015)}
-.flow__step{padding:22px 20px;background:rgba(9,12,19,.6);transition:background .22s}
-.flow__step:hover{background:rgba(79,240,198,.05)}
+.flow__step{padding:20px 18px;background:rgba(9,12,19,.6)}
 .flow__num{font-family:var(--font-mono);font-size:10px;letter-spacing:1.5px;color:var(--c-accent-2)}
-.flow__title{margin:8px 0 5px;font-size:15.5px;font-weight:600}
-.flow__desc{font-size:12px;line-height:1.6;color:var(--c-text-mute)}
+.flow__title{margin:7px 0 4px;font-size:15px;font-weight:600}
+.flow__desc{font-size:11.8px;line-height:1.6;color:var(--c-text-mute)}
 
-/* ═══ 08 关于页 ═══ */
-.about{display:grid;grid-template-columns:1.08fr .92fr;gap:48px;align-items:center}
-.about__text p{color:var(--c-text-dim);font-size:15px;line-height:1.8;margin-bottom:16px}
-.about__text p:last-child{margin-bottom:0}
+/* 关于 */
+.about{display:grid;grid-template-columns:1.06fr .94fr;gap:44px;align-items:start}
+.about__text p{color:var(--c-text-dim);font-size:14.6px;line-height:1.8;margin-bottom:15px}
 .about__text strong{color:var(--c-text);font-weight:600}
-.about__tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:24px}
-.about__tags span{font-family:var(--font-mono);font-size:10px;letter-spacing:1.3px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:5px 10px;border-radius:99px}
-.meta-row{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:24px;border-top:1px solid var(--c-line);padding-top:20px}
-.meta-row b{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:1.6px;color:var(--c-text-mute);font-weight:400;margin-bottom:5px}
-.meta-row span{font-size:13px;color:var(--c-text-dim)}
+.about__tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:22px}
+.about__tags span{font-family:var(--font-mono);font-size:10px;letter-spacing:1.3px;color:var(--c-text-mute);border:1px solid var(--c-line);padding:5px 10px;border-radius:99px;background:rgba(255,255,255,.015)}
 .ways{display:grid;gap:1px;border:1px solid var(--c-line);border-radius:var(--radius);overflow:hidden;background:rgba(255,255,255,.015)}
-.way{display:flex;gap:14px;padding:16px 18px;background:rgba(9,12,19,.55);transition:background .22s}
-.way:hover{background:rgba(79,240,198,.045)}
-.way__k{font-family:var(--font-mono);font-size:10px;letter-spacing:1.3px;color:var(--c-accent-2);padding-top:3px;min-width:22px}
-.way__t{font-size:14px;font-weight:600;margin-bottom:3px}
-.way__d{font-size:12.4px;line-height:1.6;color:var(--c-text-mute)}
+.way{display:flex;gap:13px;padding:15px 17px;background:rgba(9,12,19,.55)}
+.way__k{font-family:var(--font-mono);font-size:10px;letter-spacing:1.3px;color:var(--c-accent-2);padding-top:3px}
+.way__t{font-size:13.6px;font-weight:600;margin-bottom:2px}
+.way__d{font-size:12.2px;line-height:1.6;color:var(--c-text-mute)}
+.meta-row{margin-top:48px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;border-top:1px solid var(--c-line);padding-top:18px}
+.meta-row b{display:block;font-family:var(--font-mono);font-size:9px;letter-spacing:1.6px;color:var(--c-text-mute);font-weight:400;margin-bottom:4px}
+.meta-row span{font-size:12.8px;color:var(--c-text-dim)}
 
-/* ═══ 09 联系页 ═══ */
-.contact-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:var(--s-2);align-items:stretch}
-.panel{border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);position:relative;overflow:hidden}
-.panel::before{content:"";position:absolute;top:0;left:20px;right:20px;height:1px;background:linear-gradient(90deg,rgba(110,139,255,.5),transparent 70%)}
-.panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px 13px;border-bottom:1px solid rgba(120,160,210,.08)}
-.panel__t{font-size:14px;font-weight:600;letter-spacing:.04em}
+/* 联系 */
+.contact-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:var(--s-2);align-items:stretch}
+.panel{position:relative;border:1px solid var(--c-line);border-radius:var(--radius);background:var(--c-surface);overflow:hidden}
+.panel::before{content:"";position:absolute;top:0;left:18px;right:18px;height:1px;background:linear-gradient(90deg,rgba(110,139,255,.5),transparent 70%)}
+.panel__head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 19px 12px;border-bottom:1px solid rgba(120,160,210,.08)}
+.panel__t{font-size:13.6px;font-weight:600;letter-spacing:.04em}
 .panel__en{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1.9px;color:var(--c-text-mute)}
-.contact{list-style:none}
-.contact li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:11px 20px;font-size:13px;border-bottom:1px solid rgba(120,160,210,.07)}
+.contact li{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:10px 19px;font-size:12.8px;border-bottom:1px solid rgba(120,160,210,.07)}
 .contact li:last-child{border:0}
 .contact__key{color:var(--c-text-mute);font-family:var(--font-mono);font-size:10.5px;letter-spacing:1.1px;white-space:nowrap}
 .contact__val{color:var(--c-text);font-weight:500;text-align:right;word-break:break-all}
 .contact__val a{color:var(--c-accent);text-decoration:none}
 .contact__val a:hover{text-decoration:underline}
 
-/* 二维码：统一浅色票根，避免大块纯白压在深底上 */
-.qr-ticket{
-  position:relative;padding:10px;border-radius:14px;background:#dbe4f3;
-  box-shadow:0 0 0 1px rgba(160,190,230,.24),0 14px 28px rgba(0,0,0,.42),0 0 34px rgba(79,240,198,.08);
-  flex:0 0 auto;
-}
-.qr-ticket::before,.qr-ticket::after{content:"";position:absolute;width:11px;height:11px;border-color:rgba(6,10,18,.38)}
-.qr-ticket::before{left:7px;top:7px;border-left:1px solid;border-top:1px solid;border-radius:4px 0 0 0}
-.qr-ticket::after{right:7px;bottom:7px;border-right:1px solid;border-bottom:1px solid;border-radius:0 0 4px 0}
-.qr-img{width:132px;height:132px;background:transparent url("data:image/png;base64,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") center / contain no-repeat;border-radius:7px;flex:0 0 auto}
-.qr-img--lg{width:122px;height:122px}
-.qr-img--sm{width:56px;height:56px}
-.qr-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px 20px;gap:13px}
-.qr-card__t{font-size:14.5px;font-weight:600}
-.qr-card__d{font-size:12px;color:var(--c-text-mute);line-height:1.65}
-.qr-card__code{font-family:var(--font-mono);font-size:9px;letter-spacing:1.5px;color:var(--c-accent);border-top:1px solid rgba(120,160,210,.08);padding-top:11px;width:100%}
+/* 二维码：官方企业微信码，放在浅色“通行证”托片上，深底不刺眼 */
+.qr-tile{position:relative;display:inline-block;padding:9px;border-radius:13px;background:linear-gradient(158deg,#f2fdfa 0%,#e2f6ee 56%,#d7efe6 100%);box-shadow:0 0 0 1px rgba(79,240,198,.22),0 0 22px rgba(79,240,198,.10),0 14px 30px rgba(0,0,0,.42),inset 0 0 0 1px rgba(255,255,255,.7)}
+.qr-tile img,.qr-shot{display:block;width:100%;height:auto;border-radius:7px}
+.qr-shot{aspect-ratio:1/1;background:var(--qr) center / contain no-repeat}
+.qr-card{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:22px 20px;gap:11px}
+.qr-card .qr-tile{width:236px}
+.qr-card__t{font-size:14px;font-weight:600}
+.qr-card__d{font-size:11.8px;color:var(--c-text-mute);line-height:1.65}
+.qr-card__code{width:100%;padding-top:10px;border-top:1px solid rgba(120,160,210,.08);font-family:var(--font-mono);font-size:8.5px;letter-spacing:1.5px;color:var(--c-accent)}
 
-/* 名片预览：与印刷版同一套版式，三栏一版到底 */
-.ncard{
-  position:relative;overflow:hidden;border-radius:18px;padding:28px 30px;
-  display:grid;grid-template-columns:1.06fr .92fr 1.14fr;gap:28px;align-items:center;
-  background:
-    radial-gradient(520px 300px at 4% -18%,rgba(110,139,255,.16),transparent 64%),
-    radial-gradient(360px 240px at 96% 120%,rgba(79,240,198,.07),transparent 62%),
-    linear-gradient(160deg,#0b1220,#070a12 60%,#070b14);
-  border:1px solid rgba(140,175,225,.16);
-  box-shadow:0 26px 56px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.04);
-}
-.ncard__brand{min-width:0}
-.ncard__mark{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:linear-gradient(140deg,var(--c-accent-2),var(--c-accent));color:#04120e;font-weight:800;font-size:14px;letter-spacing:0;margin-bottom:14px}
-.ncard__name{font-size:19px;font-weight:700;letter-spacing:.1em;line-height:1.35}
-.ncard__name em{font-style:normal;color:var(--c-accent)}
-.ncard__sub{margin-top:7px;font-family:var(--font-mono);font-size:9px;letter-spacing:3.4px;color:var(--c-text-mute)}
-.ncard__rule{height:1px;margin:16px 0 14px;background:linear-gradient(90deg,rgba(110,139,255,.4),transparent 78%)}
-.ncard__claim{font-size:17px;line-height:1.45;font-weight:600;letter-spacing:.04em;color:var(--c-text)}
-.ncard__claim em{font-style:normal;color:var(--c-accent)}
-.ncard__guard{display:flex;flex-wrap:wrap;gap:6px 12px;margin-top:14px;font-family:var(--font-mono);font-size:9px;letter-spacing:.08em;color:var(--c-text-mute)}
-.ncard__guard span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--c-accent);margin-right:6px;vertical-align:2px}
+/* 名片（与印刷版同一套版式） */
+.card-stage{margin-top:var(--s-5)}
+.card-cap{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.card-cap .k{font-family:var(--font-mono);font-size:10.5px;letter-spacing:2.2px;color:var(--c-accent)}
+.card-cap .l{flex:1;height:1px;background:linear-gradient(90deg,var(--c-line-strong),transparent)}
+.ncard{position:relative;display:grid;grid-template-columns:1.04fr .9fr 1.02fr;border-radius:16px;overflow:hidden;border:1px solid rgba(140,175,225,.18);background:
+    radial-gradient(520px 300px at 2% -20%,rgba(110,139,255,.16),transparent 64%),
+    radial-gradient(340px 240px at 98% 130%,rgba(79,240,198,.07),transparent 62%),
+    linear-gradient(160deg,#0b1220,#070a12 62%,#070b14);
+  box-shadow:0 24px 54px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.04)}
+.ncard::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--c-accent),rgba(110,139,255,.55) 42%,transparent 78%)}
+.nc{padding:26px 24px;min-width:0}
+.nc--mid{padding:26px 22px;border-left:1px solid rgba(120,160,210,.1);border-right:1px solid rgba(120,160,210,.1)}
+.nc__mark{height:44px;display:flex;align-items:center;margin-bottom:14px}
+.nc__mark img{height:44px;width:auto;display:block}
+.nc__mark .mark-shot{width:92px;height:46px}
+.nc__name{font-size:12.5px;font-weight:700;letter-spacing:3.2px;color:var(--c-text)}
+.nc__sub{margin-top:6px;font-family:var(--font-mono);font-size:9px;letter-spacing:2.6px;color:var(--c-text-mute)}
+.nc__rule{height:1px;margin:15px 0 13px;background:linear-gradient(90deg,rgba(110,139,255,.42),transparent 78%)}
+.nc__claim{font-size:16.5px;line-height:1.45;font-weight:600;letter-spacing:.03em}
+.nc__claim em{font-style:normal;color:var(--c-accent)}
+.nc__guard{display:flex;flex-wrap:wrap;gap:5px 11px;margin-top:13px;font-family:var(--font-mono);font-size:8.8px;letter-spacing:.08em;color:var(--c-text-mute)}
+.nc__guard span::before{content:"";display:inline-block;width:3px;height:3px;border-radius:50%;background:var(--c-accent);margin-right:5px;vertical-align:2px}
+.nc__k{font-family:var(--font-mono);font-size:9px;letter-spacing:2.4px;color:var(--c-accent-2);margin-bottom:10px}
+.nc__row{padding:8px 0;border-bottom:1px solid rgba(120,160,210,.1)}
+.nc__row:first-of-type{border-top:1px solid rgba(120,160,210,.1)}
+.nc__num{font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--c-accent-2)}
+.nc__n{display:block;margin-top:3px;font-size:13px;font-weight:600;letter-spacing:.03em}
+.nc__m{display:block;margin-top:2px;font-size:10px;color:var(--c-text-mute)}
+.nc__qrwrap{display:flex;flex-direction:column;align-items:center;gap:8px;margin-bottom:13px}
+.nc__qrwrap .qr-tile{width:130px}
+.nc__qrk{font-family:var(--font-mono);font-size:8px;letter-spacing:1.7px;color:var(--c-accent)}
+.nc__meta{display:grid;grid-template-columns:1fr 1fr;gap:8px 12px;border-top:1px solid rgba(120,160,210,.12);padding-top:12px}
+.nc__meta b{display:block;font-family:var(--font-mono);font-size:7.6px;letter-spacing:1.4px;font-weight:400;color:var(--c-accent-2);margin-bottom:1px}
+.nc__meta span{display:block;font-family:var(--font-mono);font-size:9px;line-height:1.45;color:var(--c-text-dim);overflow-wrap:anywhere}
+.cards__note{margin-top:11px;font-size:11.2px;color:var(--c-text-mute)}
 
-.ncard__svc{min-width:0}
-.ncard__k{font-family:var(--font-mono);font-size:9.5px;letter-spacing:2.6px;color:var(--c-accent-2);margin-bottom:12px}
-.ncard__row{padding:10px 0;border-bottom:1px solid rgba(120,160,210,.1)}
-.ncard__row:first-of-type{border-top:1px solid rgba(120,160,210,.1)}
-.ncard__num{font-family:var(--font-mono);font-size:9.5px;letter-spacing:1px;color:var(--c-accent-2)}
-.ncard__n{display:block;margin-top:4px;font-size:13.5px;font-weight:600;letter-spacing:.04em}
-.ncard__m{display:block;margin-top:3px;font-size:10.5px;color:var(--c-text-mute)}
-
-.ncard__side{min-width:0}
-.ncard__qrwrap{display:flex;flex-direction:column;align-items:center;gap:9px;margin-bottom:14px}
-.ncard__qrk{font-family:var(--font-mono);font-size:8.5px;letter-spacing:2px;color:var(--c-accent)}
-.ncard__meta{display:grid;grid-template-columns:1fr 1fr;gap:9px 14px;border-top:1px solid rgba(120,160,210,.12);padding-top:13px}
-.ncard__meta b{display:block;font-family:var(--font-mono);font-size:8px;letter-spacing:1.5px;font-weight:400;color:var(--c-accent-2);margin-bottom:2px}
-.ncard__meta span{display:block;font-family:var(--font-mono);font-size:9.5px;line-height:1.5;color:var(--c-text-dim);overflow-wrap:anywhere}
-.cards__note{margin-top:12px;font-size:11.5px;color:var(--c-text-mute)}
-
-/* ═══ 10 页脚（极小尺寸联系信息常驻最底层） ═══ */
-.footer{margin-top:0;border-top:1px solid var(--c-line);background:linear-gradient(180deg,transparent,rgba(8,11,18,.9))}
-.footer__inner{max-width:var(--layout-max);margin:0 auto;padding:22px var(--s-3) 26px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
-.footer__brand{font-size:12px;letter-spacing:2.2px;font-weight:700;color:var(--c-text)}
-.footer__brand span{display:block;margin-top:4px;font-family:var(--font-mono);font-size:9px;letter-spacing:1.1px;color:var(--c-text-mute);font-weight:400}
-.footer__mini{display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;letter-spacing:.04em;color:var(--c-text-mute)}
+/* 页脚 */
+.footer{flex:0 0 auto;border-top:1px solid var(--c-line);background:linear-gradient(180deg,transparent,rgba(8,11,18,.9))}
+.footer__inner{max-width:var(--layout-max);margin:0 auto;padding:20px var(--s-3) 24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.footer__brand{font-size:11.5px;letter-spacing:2.2px;font-weight:700}
+.footer__brand span{display:block;margin-top:4px;font-family:var(--font-mono);font-size:9px;letter-spacing:1px;color:var(--c-text-mute);font-weight:400}
+.footer__mini{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--font-mono);font-size:10px;color:var(--c-text-mute)}
 .footer__mini a{text-decoration:none;color:var(--c-text-mute);transition:color .18s}
 .footer__mini a:hover{color:var(--c-accent)}
 .footer__mini i{font-style:normal;color:rgba(120,160,210,.3)}
 .footer__mini .more{color:var(--c-accent)}
-.footer__meta{display:flex;align-items:center;gap:12px;font-family:var(--font-mono);font-size:9px;letter-spacing:1.2px;color:var(--c-text-mute)}
+.footer__meta{display:flex;align-items:center;gap:11px;font-family:var(--font-mono);font-size:9px;letter-spacing:1.2px;color:var(--c-text-mute)}
 .footer__live{display:inline-flex;align-items:center;gap:6px;color:var(--c-accent)}
-.footer__live i{width:4px;height:4px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 7px var(--c-accent);animation:dot-pulse 2.4s ease-in-out infinite}
+.footer__live i{width:4px;height:4px;border-radius:50%;background:var(--c-accent);box-shadow:0 0 7px var(--c-accent)}
 
-/* ═══ 11 响应式 ═══ */
+/* 响应式 */
 @media (max-width:1179px){
   .tabs{display:none}
   .burger{display:flex}
-  .header__inner{height:62px}
-  .hero{grid-template-columns:1fr;gap:40px;min-height:0;padding:44px 0 24px;text-align:center}
+  .header__inner{height:60px}
+  .hero{grid-template-columns:1fr;gap:36px;min-height:0;padding:40px 0 20px;text-align:center}
   .hero__title,.hero__lead{margin-left:auto;margin-right:auto}
-  .hero__actions,.hero__idx{justify-content:center}
-  .hero__idx{margin-top:30px}
-  .console{max-width:600px;width:100%;margin:0 auto}
-  .about{grid-template-columns:1fr;gap:30px}
-  .ncard{grid-template-columns:1.02fr .9fr 1.1fr;gap:18px;padding:24px}
-  .ncard__name{font-size:17px}
-  .ncard__claim{font-size:15px}
-  .ncard__qrwrap{margin-bottom:10px}
-  .ncard__meta{gap:8px 10px}
-  .ncard__meta span{font-size:9px}
+  .hero__actions{justify-content:center}
+  .console{max-width:580px;width:100%;margin:0 auto}
+  .about{grid-template-columns:1fr;gap:26px}
+  .ncard{grid-template-columns:1.02fr .9fr 1.02fr}
+  .nc{padding:22px 18px}
+  .nc__claim{font-size:15px}
   .flow{grid-template-columns:1fr 1fr}
 }
 @media (max-width:767px){
-  .header__inner{padding:0 18px;height:56px}
+  .header__inner{padding:0 16px;height:56px}
   .brand__ver{display:none}
-  .page{padding:0 18px}
-  .head{padding:32px 0 24px}
-  .head h1,.head h2{font-size:clamp(24px,6.8vw,29px);line-height:1.24}
-  .head p.lead{font-size:13.8px;line-height:1.75;margin-top:11px}
+  .page{padding:0 16px}
+  .head{padding:30px 0 22px}
+  .head h1,.head h2{font-size:clamp(23px,6.4vw,28px);line-height:1.26}
+  .head .lead{font-size:13.4px;line-height:1.75;margin-top:10px}
   .tagline{font-size:9px;padding:5px 10px;letter-spacing:1.4px}
-  .hero{padding:24px 0 16px;gap:32px;text-align:left}
-  .hero__title{font-size:clamp(26px,7.4vw,32px);margin:16px 0 12px;line-height:1.2}
-  .hero__lead{font-size:14.2px;line-height:1.75}
-  .hero__actions{margin-top:22px;gap:9px}
-  .btn{flex:1;padding:13px 12px;font-size:13.5px}
-  .hero__idx{margin-top:24px;font-size:9.5px;letter-spacing:1.3px;justify-content:flex-start}
-  .hero__idx i{margin:0 8px}
+  .hero{padding:22px 0 14px;gap:30px;text-align:left}
+  .hero__title{font-size:clamp(25px,7vw,30px);margin:14px 0 11px;line-height:1.22}
+  .hero__lead{font-size:13.8px;line-height:1.75}
+  .hero__actions{margin-top:20px;gap:9px}
+  .btn{flex:1;padding:13px 12px;font-size:13.4px}
   .console::before{display:none}
-  .console__body{padding:14px 14px 12px;font-size:11px;line-height:1.95;min-height:132px}
-  .console__tile{padding:11px 6px}
-  .console__tile b{font-size:13px}
-  .svc__row{grid-template-columns:24px minmax(0,1fr);gap:2px 12px;padding:17px 0;align-items:start}
-  .svc__num{width:auto;padding-top:4px;font-size:10px}
-  .svc__head{gap:10px;margin-bottom:5px}
-  .svc__tag{font-size:8.5px;padding:3px 8px;flex:0 0 auto}
-  .svc__title{font-size:15.8px}
-  .svc__desc{font-size:12.6px;line-height:1.7}
-  .svc__pts{font-size:10.5px;margin-top:8px}
-  .svc__row:hover{padding-left:4px}
-  .block{padding-top:var(--s-5)}
+  .console__body{padding:13px 13px 11px;font-size:10.8px;line-height:1.95;min-height:0}
+  .console__tile{padding:10px 6px}
+  .console__tile b{font-size:12.5px}
+  .svc__row{grid-template-columns:22px minmax(0,1fr);gap:2px 10px;padding:15px 0}
+  .svc__title{font-size:15.2px}
+  .svc__desc{font-size:12.2px}
+  .svc__tag{font-size:8px;padding:3px 7px}
+  .svc__pts{font-size:10px;margin-top:7px}
+  .block{padding-top:var(--s-4)}
   .flow{grid-template-columns:1fr 1fr}
-  .flow__step{padding:14px 13px}
-  .flow__title{font-size:13.6px}
-  .flow__desc{font-size:11px}
-  .about__text p{font-size:13.8px}
-  .meta-row{margin-top:32px;grid-template-columns:1fr 1fr;gap:14px 16px;padding-top:16px}
-  .way{padding:14px 15px}
-  .way__t{font-size:13.4px}
-  .way__d{font-size:11.8px}
+  .flow__step{padding:13px 12px}
+  .flow__title{font-size:13px}
+  .flow__desc{font-size:10.8px}
+  .about__text p{font-size:13.4px}
+  .meta-row{margin-top:28px;grid-template-columns:1fr 1fr;gap:13px 14px;padding-top:15px}
+  .way{padding:13px 13px}
+  .way__t{font-size:13px}
+  .way__d{font-size:11.4px}
   .contact-grid{grid-template-columns:1fr}
-  .contact li{padding:11px 15px;font-size:12.4px}
-  .panel__head{padding:14px 15px 11px}
-  .qr-card{padding:20px 15px 18px}
-  .qr-img--lg{width:132px;height:132px}
-  .ncard{grid-template-columns:1fr;padding:20px 18px;gap:18px}
-  .ncard__side{grid-column:auto}
-  .ncard__qrwrap{flex-direction:column;gap:9px}
-  .ncard__name{font-size:16px}
-  .ncard__claim{font-size:15px}
-  .ncard__row{padding:9px 0}
-  .ncard__qrwrap{margin-bottom:12px}
-  .ncard__meta{gap:9px 12px}
-  .ncard .qr-img{width:88px;height:88px}
-  .footer__inner{padding:18px;flex-direction:column;align-items:flex-start;gap:12px}
-  .footer__mini{flex-direction:column;align-items:flex-start;gap:5px;font-size:9.5px}
+  .contact li{padding:10px 14px;font-size:12px}
+  .panel__head{padding:13px 14px 10px}
+  .qr-card{padding:18px 14px 16px}
+  .qr-card .qr-tile{width:212px}
+  .card-stage{margin-top:var(--s-4)}
+  .ncard{grid-template-columns:1fr}
+  .nc{padding:18px 16px}
+  .nc--mid{border-left:0;border-right:0;border-top:1px solid rgba(120,160,210,.1);border-bottom:1px solid rgba(120,160,210,.1)}
+  .nc__mark{height:38px;margin-bottom:10px}
+  .nc__mark img{height:38px}
+  .nc__mark .mark-shot{width:78px;height:39px}
+  .nc__claim{font-size:15px}
+  .nc__row{padding:8px 0}
+  .nc__qrwrap{flex-direction:row;align-items:center;gap:12px;margin-bottom:10px}
+  .nc__qrwrap .qr-tile{width:104px;flex:0 0 auto}
+  .nc__qrk{writing-mode:horizontal-tb}
+  .footer__inner{padding:17px 16px;flex-direction:column;align-items:flex-start;gap:11px}
+  .footer__mini{flex-direction:column;align-items:flex-start;gap:4px;font-size:9.5px}
   .footer__mini i{display:none}
   .footer__meta{width:100%;justify-content:space-between}
 }
-
-/* ═══ 12 打印：只出名片 ═══ */
-@media print{
-  body{background:#fff;color:#111}
-  .header,.footer,.head,.view-head,.section-head,.cards__note,.panel,.qr-card,.console,.block-head{display:none!important}
-  .grid-bg{display:none}
-  .view{display:none!important}
-  #view-contact{display:block!important}
-  .cards{display:block;margin:0}
-  .ncard{break-inside:avoid;margin-bottom:10mm;box-shadow:none;border-color:#ddd}
-}
+@media (max-width:360px){.lang button{padding:6px 7px;font-size:11px}.brand{font-size:12px;letter-spacing:2px}}
 
 @media (prefers-reduced-motion:reduce){
-  .grid-bg,.console__caret,.tagline .pulse,.btn--primary::after,.footer__live i{animation:none!important}
   .view.is-active{animation:none}
   .tabs__pill{transition:none}
-  .svc__row:hover,.btn:hover{transform:none}
+}
+/* 打印：只出名片的字面版 */
+@media print{
+  body{background:#fff;color:#111}
+  .header,.footer,.grid-bg,.head,.card-cap,.cards__note{display:none!important}
+  .view{display:none!important}
+  #view-contact{display:block!important}
+  .contact-grid{display:none}
+  .ncard{break-inside:avoid;box-shadow:none;border-color:#ddd;background:#fff;color:#111}
 }
 </style>
 </head>
@@ -439,61 +342,56 @@ a{color:inherit}
 <div class="grid-bg" aria-hidden="true"></div>
 
 <header class="header">
-  <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="打开或关闭导航菜单">
+  <input class="nav-toggle" id="nav-toggle" type="checkbox" aria-label="菜单">
   <div class="header__inner">
-    <a class="brand" href="#home" data-go="home" aria-label="MStech 首页"><span class="brand__mark" aria-hidden="true">M</span>MSTECH<span class="brand__ver">v6.0</span></a>
+    <a class="brand" href="#home" data-go="home" aria-label="MStech"><span class="brand__mark" aria-hidden="true"><span class="mark-shot"></span></span>MSTECH<span class="brand__ver">v7.0</span></a>
     <nav class="tabs" aria-label="页面切换">
       <span class="tabs__pill" aria-hidden="true"></span>
-      <a href="#home" data-go="home" class="is-active">首页</a>
-      <a href="#services" data-go="services">服务</a>
-      <a href="#about" data-go="about">关于</a>
-      <a href="#contact" data-go="contact">联系</a>
+      <a href="#home" data-go="home" class="is-active"><span data-zh>首页</span><span data-en>Home</span></a>
+      <a href="#services" data-go="services"><span data-zh>服务</span><span data-en>Services</span></a>
+      <a href="#about" data-go="about"><span data-zh>关于</span><span data-en>About</span></a>
+      <a href="#contact" data-go="contact"><span data-zh>联系</span><span data-en>Contact</span></a>
     </nav>
+    <div class="lang" role="group" aria-label="语言切换">
+      <button type="button" data-set-lang="zh" class="is-on">中</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
     <label class="burger" for="nav-toggle" aria-label="菜单"><span class="burger__bar" aria-hidden="true"></span></label>
   </div>
-  <nav class="mobile-nav" aria-label="移动端页面切换">
-    <a href="#home" data-go="home">首页<span>HOME</span></a>
-    <a href="#services" data-go="services">服务方向<span>SERVICES</span></a>
-    <a href="#about" data-go="about">关于团队<span>ABOUT</span></a>
-    <a href="#contact" data-go="contact">联系方式<span>CONTACT</span></a>
+  <nav class="mobile-nav" aria-label="移动端导航">
+    <a href="#home" data-go="home"><span data-zh>首页</span><span data-en>Home</span><span>HOME</span></a>
+    <a href="#services" data-go="services"><span data-zh>服务方向</span><span data-en>Services</span><span>SERVICES</span></a>
+    <a href="#about" data-go="about"><span data-zh>关于团队</span><span data-en>About</span><span>ABOUT</span></a>
+    <a href="#contact" data-go="contact"><span data-zh>联系方式</span><span data-en>Contact</span><span>CONTACT</span></a>
   </nav>
 </header>
 
 <main class="page">
 
-  <!-- ═══ 首页：只留定位与能力面板，不放任何二级内容 ═══ -->
   <section class="view is-active" id="view-home" data-view="home" aria-label="首页">
     <div class="hero">
       <div>
         <p class="tagline"><span class="pulse" aria-hidden="true"></span>MSTECH · SYSTEM STUDIO</p>
-        <h1 class="hero__title">把系统与软件<br><em>一次交付到位</em></h1>
-        <p class="hero__lead">在 Windows 上做系统部署、软件研发与定制交付，全程本机运行，不依赖外部云服务。</p>
+        <h1 class="hero__title"><span data-zh>把系统与软件<br><em>一次交付到位</em></span><span data-en>Systems and software,<br><em>delivered right, first time</em></span></h1>
+        <p class="hero__lead"><span data-zh>在 Windows 上做系统部署、软件研发与定制交付，全程本机运行，不依赖外部云服务。</span><span data-en>Windows deployment, software engineering and custom delivery — built locally, with no external cloud dependency.</span></p>
         <div class="hero__actions">
-          <a class="btn btn--primary" href="#services" data-go="services">查看服务</a>
-          <a class="btn btn--ghost" href="#contact" data-go="contact">联系方式</a>
-        </div>
-        <div class="hero__idx" aria-label="服务索引">
-          <a href="#services" data-go="services">01 SYSTEM</a><i aria-hidden="true">/</i>
-          <a href="#services" data-go="services">02 SOFTWARE</a><i aria-hidden="true">/</i>
-          <a href="#services" data-go="services">03 OPS</a><i aria-hidden="true">/</i>
-          <a href="#services" data-go="services">04 CUSTOM</a>
+          <a class="btn btn--primary" href="#services" data-go="services"><span data-zh>查看服务</span><span data-en>View services</span></a>
+          <a class="btn btn--ghost" href="#contact" data-go="contact"><span data-zh>联系方式</span><span data-en>Contact</span></a>
         </div>
       </div>
 
       <div class="console">
         <div class="console__panel">
           <div class="console__bar">
-            <i class="console__dot" aria-hidden="true"></i>
-            <i class="console__dot" aria-hidden="true"></i>
-            <i class="console__dot" aria-hidden="true"></i>
+            <i class="console__dot" aria-hidden="true"></i><i class="console__dot" aria-hidden="true"></i><i class="console__dot" aria-hidden="true"></i>
             <span class="console__title">MSTECH CONSOLE</span>
           </div>
-          <div class="console__body" id="console">
+          <div class="console__body">
             <div class="console__line console__line--cmd">mstech@win:~$ mstech deliver --list</div>
             <div class="console__line console__line--ok">[ ok ] system deployment</div>
             <div class="console__line console__line--ok">[ ok ] software toolchain</div>
             <div class="console__line console__line--ok">[ ok ] maintenance &amp; ops</div>
-            <div class="console__line console__line--alt">[ ok ] custom engineering</div>
+            <div class="console__line console__line--alt">[ ok ] custom engineering<span class="console__caret" aria-hidden="true"></span></div>
           </div>
           <div class="console__foot">
             <div class="console__tile"><b>04</b><span>SERVICES</span></div>
@@ -510,45 +408,44 @@ a{color:inherit}
     </div>
   </section>
 
-  <!-- ═══ 服务页：服务条目只在这里出现 ═══ -->
   <section class="view" id="view-services" data-view="services" aria-label="服务方向">
     <div class="head">
       <div class="head__row"><span class="head__idx">01</span><span class="head__en">SERVICES</span></div>
-      <h2>四条服务主线，<em>按需组合</em></h2>
-      <p class="lead">可单条选用，也可按项目组合推进。</p>
+      <h2><span data-zh>四条服务主线，<em>按需组合</em></span><span data-en>Four service lines, <em>combined as needed</em></span></h2>
+      <p class="lead"><span data-zh>可单条选用，也可按项目组合推进。</span><span data-en>Pick one line, or run them together as a project.</span></p>
     </div>
 
     <ul class="svc">
       <li class="svc__row">
         <span class="svc__num">01</span>
         <div class="svc__main">
-          <div class="svc__head"><h3 class="svc__title">系统开发与部署</h3><span class="svc__tag">SYSTEM</span></div>
-          <p class="svc__desc">镜像定制、环境封装、批量装机与验收交付，输出可直接落地的标准化系统。</p>
-          <div class="svc__pts"><span>镜像定制</span><span>环境封装</span><span>批量部署</span><span>验收交付</span></div>
+          <div class="svc__head"><h3 class="svc__title"><span data-zh>系统开发与部署</span><span data-en>System build &amp; deployment</span></h3><span class="svc__tag">SYSTEM</span></div>
+          <p class="svc__desc"><span data-zh>镜像定制、环境封装、批量装机与验收交付，输出可直接落地的标准化系统。</span><span data-en>Custom images, environment packaging, batch provisioning and hand-over — a standardised system you can deploy directly.</span></p>
+          <div class="svc__pts"><span data-zh>镜像定制</span><span data-en>Custom image</span><span data-zh>环境封装</span><span data-en>Packaging</span><span data-zh>批量部署</span><span data-en>Batch rollout</span><span data-zh>验收交付</span><span data-en>Hand-over</span></div>
         </div>
       </li>
       <li class="svc__row">
         <span class="svc__num">02</span>
         <div class="svc__main">
-          <div class="svc__head"><h3 class="svc__title">软件研发与工具链</h3><span class="svc__tag">SOFTWARE</span></div>
-          <p class="svc__desc">桌面工具、内部系统与自动化脚本的开发维护，按需打通业务环节。</p>
-          <div class="svc__pts"><span>桌面工具</span><span>内部系统</span><span>自动化脚本</span><span>持续迭代</span></div>
+          <div class="svc__head"><h3 class="svc__title"><span data-zh>软件研发与工具链</span><span data-en>Software &amp; toolchain</span></h3><span class="svc__tag">SOFTWARE</span></div>
+          <p class="svc__desc"><span data-zh>桌面工具、内部系统与自动化脚本的开发维护，按需打通业务环节。</span><span data-en>Desktop tools, internal systems and automation scripts — built and maintained to fit your workflow.</span></p>
+          <div class="svc__pts"><span data-zh>桌面工具</span><span data-en>Desktop tools</span><span data-zh>内部系统</span><span data-en>Internal systems</span><span data-zh>自动化脚本</span><span data-en>Automation</span><span data-zh>持续迭代</span><span data-en>Iteration</span></div>
         </div>
       </li>
       <li class="svc__row">
         <span class="svc__num">03</span>
         <div class="svc__main">
-          <div class="svc__head"><h3 class="svc__title">系统维护与运维</h3><span class="svc__tag">OPS</span></div>
-          <p class="svc__desc">日常巡检、故障定位、性能调优与长期维护支持，保障系统持续可用。</p>
-          <div class="svc__pts"><span>日常巡检</span><span>故障定位</span><span>性能调优</span><span>长期支持</span></div>
+          <div class="svc__head"><h3 class="svc__title"><span data-zh>系统维护与运维</span><span data-en>Maintenance &amp; operations</span></h3><span class="svc__tag">OPS</span></div>
+          <p class="svc__desc"><span data-zh>日常巡检、故障定位、性能调优与长期维护支持，保障系统持续可用。</span><span data-en>Routine inspection, fault isolation, performance tuning and long-term support — keeping systems available.</span></p>
+          <div class="svc__pts"><span data-zh>日常巡检</span><span data-en>Inspection</span><span data-zh>故障定位</span><span data-en>Diagnosis</span><span data-zh>性能调优</span><span data-en>Tuning</span><span data-zh>长期支持</span><span data-en>Long-term support</span></div>
         </div>
       </li>
       <li class="svc__row">
         <span class="svc__num">04</span>
         <div class="svc__main">
-          <div class="svc__head"><h3 class="svc__title">定制化技术服务</h3><span class="svc__tag">CUSTOM</span></div>
-          <p class="svc__desc">按业务场景定制方案，从需求评估、实现到交付全程跟进。</p>
-          <div class="svc__pts"><span>需求评估</span><span>方案设计</span><span>实现开发</span><span>交付跟进</span></div>
+          <div class="svc__head"><h3 class="svc__title"><span data-zh>定制化技术服务</span><span data-en>Custom engineering</span></h3><span class="svc__tag">CUSTOM</span></div>
+          <p class="svc__desc"><span data-zh>按业务场景定制方案，从需求评估、实现到交付全程跟进。</span><span data-en>Scenario-driven solutions, followed through from assessment to delivery.</span></p>
+          <div class="svc__pts"><span data-zh>需求评估</span><span data-en>Assessment</span><span data-zh>方案设计</span><span data-en>Design</span><span data-zh>实现开发</span><span data-en>Build</span><span data-zh>交付跟进</span><span data-en>Delivery</span></div>
         </div>
       </li>
     </ul>
@@ -556,261 +453,284 @@ a{color:inherit}
     <div class="block">
       <div class="block-head"><span class="k">PROCESS</span><span class="l" aria-hidden="true"></span></div>
       <ol class="flow">
-        <li class="flow__step"><span class="flow__num">01</span><h3 class="flow__title">需求确认</h3><p class="flow__desc">场景、规模与验收口径。</p></li>
-        <li class="flow__step"><span class="flow__num">02</span><h3 class="flow__title">方案评估</h3><p class="flow__desc">实现路径与周期评估。</p></li>
-        <li class="flow__step"><span class="flow__num">03</span><h3 class="flow__title">开发部署</h3><p class="flow__desc">按阶段推进，过程可追溯。</p></li>
-        <li class="flow__step"><span class="flow__num">04</span><h3 class="flow__title">验收交接</h3><p class="flow__desc">交付即验收，附使用说明。</p></li>
+        <li class="flow__step"><span class="flow__num">01</span><h3 class="flow__title"><span data-zh>需求确认</span><span data-en>Scope</span></h3><p class="flow__desc"><span data-zh>场景、规模与验收口径。</span><span data-en>Use case, scale and acceptance.</span></p></li>
+        <li class="flow__step"><span class="flow__num">02</span><h3 class="flow__title"><span data-zh>方案评估</span><span data-en>Plan</span></h3><p class="flow__desc"><span data-zh>实现路径与周期评估。</span><span data-en>Approach and timeline.</span></p></li>
+        <li class="flow__step"><span class="flow__num">03</span><h3 class="flow__title"><span data-zh>开发部署</span><span data-en>Build</span></h3><p class="flow__desc"><span data-zh>按阶段推进，过程可追溯。</span><span data-en>Staged, traceable progress.</span></p></li>
+        <li class="flow__step"><span class="flow__num">04</span><h3 class="flow__title"><span data-zh>验收交接</span><span data-en>Hand-over</span></h3><p class="flow__desc"><span data-zh>交付即验收，附使用说明。</span><span data-en>Verified delivery with documentation.</span></p></li>
       </ol>
     </div>
   </section>
 
-  <!-- ═══ 关于页：团队背景与工作方式，只在这里出现 ═══ -->
   <section class="view" id="view-about" data-view="about" aria-label="关于团队">
     <div class="head">
       <div class="head__row"><span class="head__idx">02</span><span class="head__en">ABOUT</span></div>
-      <h2>一支做<em>系统与软件交付</em>的团队</h2>
-      <p class="lead">MStech（沐氏文电科技团队）长期从事 Windows 平台的系统开发、软件研发与工具链建设。</p>
+      <h2><span data-zh>一支做<em>系统与软件交付</em>的团队</span><span data-en>A team built around <em>system and software delivery</em></span></h2>
+      <p class="lead"><span data-zh>MStech（沐氏文电科技团队）长期从事 Windows 平台的系统开发、软件研发与工具链建设。</span><span data-en>MStech (Mushi Wendian Tech) has long worked on Windows system engineering, software development and toolchain building.</span></p>
     </div>
 
     <div class="about">
       <div class="about__text">
-        <p>服务对象以企业与团队为主，常见场景包括环境标准化、内部工具建设、老旧系统迁移与长期维护。</p>
-        <p><strong>以工程化方式推进每个项目：</strong>需求可确认、过程可追溯、交付可验收。系统与工具均在本机运行，运行时不调用云端接口。</p>
-        <div class="about__tags">
-          <span>WINDOWS</span><span>部署自动化</span><span>工具链开发</span><span>运维支持</span><span>定制工程</span>
-        </div>
+        <p><span data-zh>服务对象以企业与团队为主，常见场景包括环境标准化、内部工具建设、老旧系统迁移与长期维护。</span><span data-en>Work is mostly with companies and teams: standardising environments, building internal tools, migrating legacy systems and keeping them maintained.</span></p>
+        <p><span data-zh><strong>以工程化方式推进每个项目：</strong>需求可确认、过程可追溯、交付可验收。系统与工具均在本机运行，运行时不调用云端接口。</span><span data-en><strong>Every project runs the same way:</strong> scope confirmed, process traceable, delivery verifiable. Systems and tools run locally, calling no cloud APIs at runtime.</span></p>
+        <div class="about__tags"><span>WINDOWS</span><span data-zh>部署自动化</span><span data-en>Deployment</span><span data-zh>工具链开发</span><span data-en>Toolchain</span><span data-zh>运维支持</span><span data-en>Operations</span><span data-zh>定制工程</span><span data-en>Custom build</span></div>
       </div>
       <div class="ways">
-        <div class="way"><span class="way__k">01</span><div><p class="way__t">先评估，再动手</p><p class="way__d">需求与边界先谈清楚，避免返工与超范围。</p></div></div>
-        <div class="way"><span class="way__k">02</span><div><p class="way__t">交付物可验收</p><p class="way__d">每个阶段有明确产物、说明与验收标准。</p></div></div>
-        <div class="way"><span class="way__k">03</span><div><p class="way__t">本地优先</p><p class="way__d">工具与系统在本机运行，不依赖外部服务。</p></div></div>
-        <div class="way"><span class="way__k">04</span><div><p class="way__t">长期可维护</p><p class="way__d">代码结构、命名与文档保持后续可接手。</p></div></div>
+        <div class="way"><span class="way__k">01</span><div><p class="way__t"><span data-zh>先评估，再动手</span><span data-en>Assess before building</span></p><p class="way__d"><span data-zh>需求与边界先谈清楚，避免返工与超范围。</span><span data-en>Scope and boundaries agreed first, no rework.</span></p></div></div>
+        <div class="way"><span class="way__k">02</span><div><p class="way__t"><span data-zh>交付物可验收</span><span data-en>Verifiable output</span></p><p class="way__d"><span data-zh>每个阶段有明确产物、说明与验收标准。</span><span data-en>Each stage has concrete output and a check.</span></p></div></div>
+        <div class="way"><span class="way__k">03</span><div><p class="way__t"><span data-zh>本地优先</span><span data-en>Local first</span></p><p class="way__d"><span data-zh>工具与系统在本机运行，不依赖外部服务。</span><span data-en>Runs on your machine, no outside services.</span></p></div></div>
+        <div class="way"><span class="way__k">04</span><div><p class="way__t"><span data-zh>长期可维护</span><span data-en>Maintainable long term</span></p><p class="way__d"><span data-zh>代码结构、命名与文档保持后续可接手。</span><span data-en>Structure, naming and docs stay handover-ready.</span></p></div></div>
       </div>
     </div>
 
     <div class="meta-row">
-      <div><b>FOCUS</b><span>Windows 系统与软件</span></div>
-      <div><b>CLIENTS</b><span>企业与团队</span></div>
-      <div><b>MODE</b><span>项目制交付</span></div>
+      <div><b>FOCUS</b><span data-zh>Windows 系统与软件</span><span data-en>Windows systems &amp; software</span></div>
+      <div><b>CLIENTS</b><span data-zh>企业与团队</span><span data-en>Companies and teams</span></div>
+      <div><b>MODE</b><span data-zh>项目制交付</span><span data-en>Project-based</span></div>
     </div>
   </section>
 
-  <!-- ═══ 联系页：联系方式与名片只在这里出现 ═══ -->
   <section class="view" id="view-contact" data-view="contact" aria-label="联系我们">
     <div class="head">
       <div class="head__row"><span class="head__idx">03</span><span class="head__en">CONTACT</span></div>
-      <h2>联系方式与<em>名片</em></h2>
-      <p class="lead">全部联系方式集中在本页，名片可直接截图转发，或按 Ctrl/Cmd + P 只打印名片。</p>
+      <h2><span data-zh>联系方式与<em>名片</em></span><span data-en>Contact details and <em>business card</em></span></h2>
+      <p class="lead"><span data-zh>全部联系方式集中在本页，名片可直接截图转发，或按 Ctrl/Cmd + P 只打印名片。</span><span data-en>Everything you need is on this page. Screenshot the card to forward, or press Ctrl/Cmd + P to print just the card.</span></p>
     </div>
 
     <div class="contact-grid">
       <div class="panel">
-        <div class="panel__head"><span class="panel__t">联系方式</span><span class="panel__en">DIRECT</span></div>
+        <div class="panel__head"><span class="panel__t"><span data-zh>联系方式</span><span data-en>Direct</span></span><span class="panel__en">DIRECT</span></div>
         <ul class="contact">
           <li><span class="contact__key">EMAIL</span><span class="contact__val"><a href="mailto:mjx.mskj@outlook.com?subject=MStech%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">mjx.mskj@outlook.com</a></span></li>
           <li><span class="contact__key">TEL</span><span class="contact__val"><a href="tel:+8618004093437">18004093437</a></span></li>
-          <li><span class="contact__key">WECHAT</span><span class="contact__val">企业微信 · 见右侧二维码</span></li>
+          <li><span class="contact__key">WECHAT</span><span class="contact__val"><span data-zh>企业微信 · 见右侧二维码</span><span data-en>WeCom · scan the code</span></span></li>
           <li><span class="contact__key">QQ</span><span class="contact__val">3989374110</span></li>
-          <li><span class="contact__key">DIANGE</span><span class="contact__val">电鸽 60040291</span></li>
+          <li><span class="contact__key">DIANGE</span><span class="contact__val"><span data-zh>电鸽 60040291</span><span data-en>DianGe 60040291</span></span></li>
           <li><span class="contact__key">GITHUB</span><span class="contact__val"><a href="https://github.com/MSTECH-CO" target="_blank" rel="noopener">github.com/MSTECH-CO</a></span></li>
           <li><span class="contact__key">WEB</span><span class="contact__val"><a href="https://mstech-co.github.io/" target="_blank" rel="noopener">mstech-co.github.io</a></span></li>
-          <li><span class="contact__key">STATUS</span><span class="contact__val">接受项目咨询 · 工作日在线</span></li>
+          <li><span class="contact__key">STATUS</span><span class="contact__val"><span data-zh>接受项目咨询 · 工作日在线</span><span data-en>Open for enquiries · weekdays</span></span></li>
         </ul>
       </div>
 
       <div class="panel qr-card">
-        <div class="qr-ticket"><div class="qr-img qr-img--lg" role="img" aria-label="企业微信二维码"></div></div>
-        <p class="qr-card__t">扫码添加企业微信</p>
-        <p class="qr-card__d">直接对接需求<br>系统开发 / 软件研发 / 定制化交付</p>
+        <div class="qr-tile"><span class="qr-shot" role="img" aria-label="企业微信二维码"></span></div>
+        <p class="qr-card__t"><span data-zh>扫码添加企业微信</span><span data-en>Scan to add on WeCom</span></p>
+        <p class="qr-card__d"><span data-zh>直接对接需求<br>系统开发 / 软件研发 / 定制化交付</span><span data-en>Talk to us directly<br>Systems / software / custom delivery</span></p>
         <span class="qr-card__code">WECHAT WORK · SCAN TO CONNECT</span>
       </div>
     </div>
 
-    <div class="cards">
+    <div class="card-stage">
+      <div class="card-cap"><span class="k">BUSINESS CARD</span><span class="l" aria-hidden="true"></span><span class="head__en"><span data-zh>名片</span><span data-en>CARD</span></span></div>
+
       <div class="ncard">
-        <div class="ncard__brand">
-          <span class="ncard__mark" aria-hidden="true">M</span>
-          <p class="ncard__name">沐氏文电<em>科技团队</em></p>
-          <p class="ncard__sub">M S T E C H</p>
-          <div class="ncard__rule" aria-hidden="true"></div>
-          <p class="ncard__claim">把系统与软件<br><em>一次交付到位</em></p>
-          <div class="ncard__guard"><span>过程可追溯</span><span>交付可验收</span><span>本地运行</span></div>
+        <div class="nc">
+          <span class="nc__mark" aria-hidden="true"><span class="mark-shot"></span></span>
+          <p class="nc__name">MSTECH</p>
+          <p class="nc__sub"><span data-zh>系统 · 软件 · 定制交付</span><span data-en>SYSTEM · SOFTWARE · CUSTOM</span></p>
+          <div class="nc__rule" aria-hidden="true"></div>
+          <p class="nc__claim"><span data-zh>把系统与软件<br><em>一次交付到位</em></span><span data-en>Systems and software,<br><em>delivered right, first time</em></span></p>
+          <div class="nc__guard"><span data-zh>过程可追溯</span><span data-en>Traceable</span><span data-zh>交付可验收</span><span data-en>Verifiable</span><span data-zh>本地运行</span><span data-en>Local-first</span></div>
         </div>
 
-        <div class="ncard__svc">
-          <p class="ncard__k">SERVICES</p>
-          <div class="ncard__row"><span class="ncard__num">01</span><span class="ncard__n">系统开发与部署</span><span class="ncard__m">镜像定制 · 批量装机</span></div>
-          <div class="ncard__row"><span class="ncard__num">02</span><span class="ncard__n">软件研发与工具链</span><span class="ncard__m">桌面工具 · 内部系统</span></div>
-          <div class="ncard__row"><span class="ncard__num">03</span><span class="ncard__n">定制化技术服务</span><span class="ncard__m">按场景定制 · 全程跟进</span></div>
+        <div class="nc nc--mid">
+          <p class="nc__k">SERVICES</p>
+          <div class="nc__row"><span class="nc__num">01</span><span class="nc__n"><span data-zh>系统开发与部署</span><span data-en>System build &amp; deploy</span></span><span class="nc__m"><span data-zh>镜像定制 · 批量装机</span><span data-en>Image · batch rollout</span></span></div>
+          <div class="nc__row"><span class="nc__num">02</span><span class="nc__n"><span data-zh>软件研发与工具链</span><span data-en>Software &amp; toolchain</span></span><span class="nc__m"><span data-zh>桌面工具 · 内部系统</span><span data-en>Desktop tools · internal</span></span></div>
+          <div class="nc__row"><span class="nc__num">03</span><span class="nc__n"><span data-zh>定制化技术服务</span><span data-en>Custom engineering</span></span><span class="nc__m"><span data-zh>按场景定制 · 全程跟进</span><span data-en>Scenario-driven · full follow-through</span></span></div>
         </div>
 
-        <div class="ncard__side">
-          <div class="ncard__qrwrap">
-            <div class="qr-ticket"><div class="qr-img" role="img" aria-label="企业微信二维码"></div></div>
-            <span class="ncard__qrk">SCAN TO CONNECT</span>
+        <div class="nc">
+          <div class="nc__qrwrap">
+            <div class="qr-tile"><span class="qr-shot" role="img" aria-label="企业微信二维码"></span></div>
+            <span class="nc__qrk">SCAN TO CONNECT</span>
           </div>
-          <div class="ncard__meta">
+          <div class="nc__meta">
             <div><b>MAIL</b><span>mjx.mskj@outlook.com</span></div>
             <div><b>TEL</b><span>18004093437</span></div>
             <div><b>QQ</b><span>3989374110</span></div>
-            <div><b>DIANGE</b><span>电鸽 60040291</span></div>
+            <div><b>DIANGE</b><span>60040291</span></div>
             <div><b>WEB</b><span>mstech-co.github.io</span></div>
             <div><b>GIT</b><span>MSTECH-CO</span></div>
           </div>
         </div>
       </div>
+      <p class="cards__note"><span data-zh>名片与印刷版同一套版式，竖版 / 横版 PNG 已随包提供，可直接送印。</span><span data-en>The same layout as the printed card; vertical and horizontal PNGs are included and print-ready.</span></p>
     </div>
-    <p class="cards__note">名片与印刷版同一套版式，竖版 / 横版 PNG 已随包提供，可直接送印。</p>
   </section>
 
 </main>
 
 <footer class="footer">
   <div class="footer__inner">
-    <div>
-      <p class="footer__brand">MSTECH<span>沐氏文电科技 · 系统 / 软件 / 服务</span></p>
-    </div>
+    <div><p class="footer__brand">MSTECH<span><span data-zh>沐氏文电科技 · 系统 / 软件 / 服务</span><span data-en>Mushi Wendian Tech · systems / software / service</span></span></p></div>
     <div class="footer__mini" aria-label="联系方式速览">
-      <a href="mailto:mjx.mskj@outlook.com?subject=MStech%20%E9%A1%B9%E7%9B%AE%E5%92%A8%E8%AF%A2">mjx.mskj@outlook.com</a>
+      <a href="mailto:mjx.mskj@outlook.com">mjx.mskj@outlook.com</a>
       <i aria-hidden="true">·</i>
       <a href="tel:+8618004093437">18004093437</a>
       <i aria-hidden="true">·</i>
       <a href="https://github.com/MSTECH-CO" target="_blank" rel="noopener">github.com/MSTECH-CO</a>
       <i aria-hidden="true">·</i>
-      <a class="more" href="#contact" data-go="contact">全部联系方式 →</a>
+      <a class="more" href="#contact" data-go="contact"><span data-zh>全部联系方式 →</span><span data-en>All contact →</span></a>
     </div>
     <div class="footer__meta">
       <span class="footer__live"><i aria-hidden="true"></i>ONLINE</span>
-      <span>v6.0 · 2026.12</span>
+      <span>v7.0 · 2026.12</span>
     </div>
   </div>
 </footer>
 
-<script>document.documentElement.classList.add('js');</script>
 <script>
-(() => {
-  'use strict';
+(function(){
+'use strict';
+var VIEWS = ['home','services','about','contact'];
+var tabs = Array.prototype.slice.call(document.querySelectorAll('.tabs a'));
+var pill = document.querySelector('.tabs__pill');
+var toggle = document.getElementById('nav-toggle');
+var current = '';
 
-  const VIEWS = ['home', 'services', 'about', 'contact'];
-  const TITLES = {
-    home: 'MStech · 系统开发 · 软件研发 · 定制化交付',
-    services: '服务方向 · MStech',
-    about: '关于团队 · MStech',
-    contact: '联系方式 · MStech'
-  };
-  const root = document.documentElement;
-  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const tabs = [...document.querySelectorAll('.tabs a')];
-  const pill = document.querySelector('.tabs__pill');
-  const toggle = document.getElementById('nav-toggle');
-  let current = '';
+function movePill(){
+  if(!pill || !tabs.length) return;
+  var active = null;
+  for(var i=0;i<tabs.length;i++){ if(tabs[i].classList.contains('is-active')) active = tabs[i]; }
+  if(!active || !active.offsetWidth){ pill.style.opacity='0'; return; }
+  pill.style.opacity='1';
+  pill.style.width = active.offsetWidth + 'px';
+  pill.style.transform = 'translateX(' + (active.offsetLeft - 4) + 'px)';
+}
 
-  /* 高光胶囊严格跟随当前页 */
-  const movePill = () => {
-    if (!pill || !tabs.length) return;
-    const active = tabs.find((a) => a.classList.contains('is-active'));
-    if (!active || active.offsetWidth === 0) { pill.style.opacity = '0'; return; }
-    pill.style.opacity = '1';
-    pill.style.width = active.offsetWidth + 'px';
-    pill.style.transform = `translateX(${active.offsetLeft - 4}px)`;
-  };
-
-  const show = (name, opts) => {
-    const next = VIEWS.includes(name) ? name : 'home';
-    if (next === current && !(opts && opts.force)) { movePill(); return; }
-    current = next;
-
-    document.querySelectorAll('.view').forEach((v) => {
-      v.classList.toggle('is-active', v.dataset.view === next);
-    });
-    tabs.forEach((a) => a.classList.toggle('is-active', a.dataset.go === next));
-    document.querySelectorAll('.mobile-nav a').forEach((a) => a.classList.toggle('is-active', a.dataset.go === next));
-    document.title = TITLES[next];
-
-    if (toggle) toggle.checked = false;
-    if (history.replaceState) history.replaceState(null, '', '#' + next);
-    if (!(opts && opts.keepScroll)) window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-
-    movePill();
-  };
-
-  /* 站内跳转统一走视图切换，不刷新页面 */
-  document.addEventListener('click', (e) => {
-    const link = e.target.closest('[data-go]');
-    if (!link) return;
-    const target = link.dataset.go;
-    if (!VIEWS.includes(target)) return;
-    e.preventDefault();
-    show(target);
-  });
-
-  window.addEventListener('hashchange', () => {
-    const id = location.hash.replace('#', '');
-    if (VIEWS.includes(id) && id !== current) show(id, { force: true });
-  });
-  window.addEventListener('resize', movePill);
-
-  /* 顶栏阅读进度 */
-  const bar = document.querySelector('.scroll-progress');
-  if (bar) {
-    let ticking = false;
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        const p = root.scrollTop / Math.max(1, root.scrollHeight - root.clientHeight);
-        bar.style.transform = `scaleX(${Math.min(1, Math.max(0, p))})`;
-        ticking = false;
-      });
-    }, { passive: true });
+function paint(next){
+  var views = document.querySelectorAll('.view');
+  for(var i=0;i<views.length;i++){
+    var on = views[i].getAttribute('data-view') === next;
+    views[i].classList.toggle('is-active', on);
+    if(on) views[i].removeAttribute('inert'); else views[i].setAttribute('inert','');
   }
-
-  /* 控制台打字（只在首页首次进入播放一次） */
-  const consoleBody = document.getElementById('console');
-  const LINES = [
-    ['mstech@win:~$ mstech deliver --list', 'cmd'],
-    ['[ ok ] system deployment', 'ok'],
-    ['[ ok ] software toolchain', 'ok'],
-    ['[ ok ] maintenance & ops', 'ok'],
-    ['[ ok ] custom engineering', 'alt']
-  ];
-  let typed = false;
-  const typeConsole = () => {
-    if (!consoleBody || typed) return;
-    typed = true;
-    if (reduceMotion) return;
-    consoleBody.textContent = '';
-    const caret = document.createElement('span');
-    caret.className = 'console__caret';
-    caret.setAttribute('aria-hidden', 'true');
-    consoleBody.append(caret);
-    let line = 0, char = 0;
-    const tick = () => {
-      if (line >= LINES.length) { setTimeout(() => caret.remove(), 300); return; }
-      let row = consoleBody.querySelector(`[data-line="${line}"]`);
-      if (!row) {
-        row = document.createElement('div');
-        row.className = 'console__line console__line--' + LINES[line][1];
-        row.dataset.line = line;
-        consoleBody.insertBefore(row, caret);
-      }
-      char += 1;
-      row.textContent = LINES[line][0].slice(0, char);
-      if (char >= LINES[line][0].length) { line += 1; char = 0; setTimeout(tick, 280); }
-      else setTimeout(tick, 7 + Math.random() * 9);
-    };
-    setTimeout(tick, 240);
-  };
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && toggle && toggle.checked) { toggle.checked = false; toggle.focus(); }
+  tabs.forEach(function(a){
+    var on = a.getAttribute('data-go') === next;
+    a.classList.toggle('is-active', on);
+    if(on) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current');
   });
-
-  const initial = location.hash.replace('#', '');
-  show(VIEWS.includes(initial) ? initial : 'home', { force: true, keepScroll: true });
+  var mlinks = document.querySelectorAll('.mobile-nav a');
+  for(var j=0;j<mlinks.length;j++){
+    var m = mlinks[j].getAttribute('data-go') === next;
+    mlinks[j].classList.toggle('is-active', m);
+  }
+  if(toggle) toggle.checked = false;
   movePill();
-  window.addEventListener('load', movePill);
-  setTimeout(typeConsole, 240);
+}
+
+function show(name, opts){
+  opts = opts || {};
+  var next = VIEWS.indexOf(name) > -1 ? name : 'home';
+  var same = next === current;
+  current = next;
+  paint(next);
+  if(!opts.silent){
+    var url = '#' + next;
+    if(location.hash !== url){
+      try{ history.pushState({view:next}, '', url); }catch(e){ location.hash = next; }
+    }
+  }
+  if(!opts.keepScroll && !same) window.scrollTo(0,0);
+}
+
+document.addEventListener('click', function(e){
+  var link = e.target.closest ? e.target.closest('[data-go]') : null;
+  if(!link) return;
+  var target = link.getAttribute('data-go');
+  if(VIEWS.indexOf(target) < 0) return;
+  e.preventDefault();
+  show(target);
+});
+
+window.addEventListener('popstate', function(e){
+  var st = e.state && e.state.view;
+  var hash = location.hash.replace('#','');
+  var target = VIEWS.indexOf(st) > -1 ? st : hash;
+  if(VIEWS.indexOf(target) > -1) show(target, {silent:true});
+});
+window.addEventListener('hashchange', function(){
+  var id = location.hash.replace('#','');
+  if(VIEWS.indexOf(id) > -1 && id !== current) show(id, {silent:true});
+});
+
+(function(){
+  for(var i=0;i<tabs.length;i++){
+    (function(idx){
+      tabs[idx].addEventListener('keydown', function(e){
+        var dir = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if(!dir){
+          if(e.key === 'Home' || e.key === 'End'){
+            e.preventDefault();
+            var t0 = tabs[e.key === 'Home' ? 0 : tabs.length-1];
+            show(t0.getAttribute('data-go')); t0.focus();
+          }
+          return;
+        }
+        e.preventDefault();
+        var t = tabs[(idx + dir + tabs.length) % tabs.length];
+        show(t.getAttribute('data-go')); t.focus();
+      });
+    })(i);
+  }
+})();
+
+document.addEventListener('click', function(e){
+  if(toggle && toggle.checked && !e.target.closest('.header')) toggle.checked = false;
+});
+document.addEventListener('keydown', function(e){
+  if(e.key === 'Escape' && toggle && toggle.checked){ toggle.checked = false; toggle.focus(); }
+});
+
+var rt = 0;
+window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(movePill, 80); });
+if(document.fonts && document.fonts.ready) document.fonts.ready.then(movePill);
+
+var initial = location.hash.replace('#','');
+show(VIEWS.indexOf(initial) > -1 ? initial : 'home', {silent:true, keepScroll:true});
+movePill();
+window.addEventListener('load', movePill);
+})();
+</script>
+
+<script>
+(function(){
+'use strict';
+var root = document.documentElement;
+var TITLES = {
+  zh:{home:'MStech · 系统开发 · 软件研发 · 定制化交付',services:'服务方向 · MStech',about:'关于团队 · MStech',contact:'联系方式 · MStech'},
+  en:{home:'MStech · Systems · Software · Custom delivery',services:'Services · MStech',about:'About · MStech',contact:'Contact · MStech'}
+};
+var lang = 'zh';
+try{ if(localStorage.getItem('mstech-lang') === 'en') lang = 'en'; }catch(e){}
+
+function apply(next, silent){
+  lang = next === 'en' ? 'en' : 'zh';
+  root.setAttribute('data-lang', lang);
+  root.setAttribute('lang', lang === 'en' ? 'en' : 'zh-CN');
+  var btns = document.querySelectorAll('.lang button');
+  for(var i=0;i<btns.length;i++){
+    var on = btns[i].getAttribute('data-set-lang') === lang;
+    btns[i].classList.toggle('is-on', on);
+    btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+  var view = (location.hash || '#home').replace('#','');
+  var t = TITLES[lang][view] || TITLES[lang].home;
+  if(document.title !== t) document.title = t;
+  if(!silent){ try{ localStorage.setItem('mstech-lang', lang); }catch(e){} }
+}
+
+var btns = document.querySelectorAll('.lang button');
+for(var i=0;i<btns.length;i++){
+  btns[i].addEventListener('click', function(e){
+    e.preventDefault();
+    apply(this.getAttribute('data-set-lang'));
+  }, false);
+}
+apply(lang, true);
+
+window.addEventListener('hashchange', function(){ apply(lang, true); });
+window.addEventListener('popstate', function(){ apply(lang, true); });
 })();
 </script>
 </body>
