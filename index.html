@@ -4,7 +4,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>MSTech · 沐氏文电科技团队官网</title>
+<title>沐氏文电科技团队官网</title>
 <meta name="description" content="MStech（沐氏文电科技团队）专注 Windows 平台的系统开发与部署、软件研发与工具链、系统维护与运维、定制化技术服务。全程本机运行，不依赖外部云服务。">
 <meta name="theme-color" content="#05070b">
 <meta name="color-scheme" content="dark">
@@ -1132,6 +1132,15 @@ body[data-view="contact"] .contact .card-stage .bcimg{
   body[data-view="contact"] .contact .card-stage .bcimg{width:100%!important}
 }
 
+
+/* 37 版式对齐：服务/关于页标题与首页左对齐（120px），不再左右错位 */
+.ph__l{padding-left:0}
+.ph__l::before{left:-20px}
+@media (max-width:999px){
+  .ph__l{padding-left:0}
+  .ph__l::before{left:-12px}
+}
+
 </style>
 </head>
 <body>
@@ -1862,6 +1871,7 @@ body[data-view="contact"] .contact .card-stage .bcimg{
         var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         scrollToY(from + dist * e);
         if (p < 1) {
+          dress();
           raf(step);
         } else {
           animating = false;
@@ -1913,10 +1923,39 @@ body[data-view="contact"] .contact .card-stage .bcimg{
       }
     });
 
+    /* 屏幕级淡入淡出：滚动时离屏的那一屏渐隐并轻微位移，换页不再硬切 */
+    var dressOn = false;
+    function dress() {
+      var v = activeView();
+      if (!v) { return; }
+      var use = FINE && window.innerWidth > 899 && !REDUCED && !document.body.classList.contains('no-dress');
+      var H = window.innerHeight || 1;
+      var list = v.querySelectorAll('.screen');
+      var tg = (typeof pages === 'function') ? pages() : [];
+      for (var i = 0; i < list.length; i++) {
+        var s = list[i];
+        var w = s.querySelector('.wrap');
+        if (!w) { continue; }
+        if (!use) {
+          if (w.style.opacity) { w.style.opacity = ''; w.style.transform = ''; }
+          continue;
+        }
+        var t = tg[i];
+        if (i === 0) { t = 0; }
+        var k = (window.scrollY - (typeof t === 'number' ? t : 0)) / H;
+        k = k < -1 ? -1 : (k > 1 ? 1 : k);
+        var a = 1 - Math.abs(k) * 0.82;
+        w.style.opacity = a.toFixed(3);
+        w.style.transform = 'translate3d(0,' + (k * 30).toFixed(1) + 'px,0)';
+      }
+      dressOn = use;
+    }
+
     var scrollRaf = 0;
+    setTimeout(dress, 80);
     window.addEventListener('scroll', function () {
       if (scrollRaf) { return; }
-      scrollRaf = raf(function () { scrollRaf = 0; syncDots(); });
+      scrollRaf = raf(function () { scrollRaf = 0; syncDots(); dress(); });
     }, { passive: true });
 
     return {
