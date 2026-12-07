@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MSTech 官网 · 单文件完整版 v13.9（内嵌图片与音频） -->
+<!-- MSTech 官网 · 单文件完整版 v13.11（内嵌图片与音频） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
 <style>html,body{background:#05070b}html{color:#e6edf5}
@@ -1490,6 +1490,71 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   from{opacity:0;transform:translateX(-50%) scaleX(.15)}
   to{opacity:1;transform:translateX(-50%) scaleX(1)}
 }
+
+/* 74 窗口缩放：缩放过程里关掉一切过渡/动画。
+   原来一边拖窗口，卡片的 transition 和页内动画会跟着新尺寸重算一遍，
+   叠起来就是"猛地跳一下"的感觉。缩放期间直接跳到终态，松手再恢复。 */
+html.is-resizing .view.is-active{transition:none!important}
+html.is-resizing .view.is-active *,
+html.is-resizing .view.is-active *::before,
+html.is-resizing .view.is-active *::after{transition:none!important;animation:none!important}
+html.is-resizing{scroll-behavior:auto!important}
+
+/* 75 平板/窄窗那一档：一行放得下就让它放，别在右半边留一大片空 */
+@media (max-width:999px){
+  .hero__lead{max-width:62ch}
+  html[data-lang="en"] .hero__lead{max-width:56ch}
+}
+
+/* ------------------------------------------------------------------
+   77 平板 / 手机这一档的排版整理
+   目标：不再"一条一条往下堆"，把横向空间用起来，密度接近桌面版
+   ------------------------------------------------------------------ */
+
+/* 服务页：平板宽度完全放得下两列，改成 2×2，卡片顺带收紧内边距 */
+@media (min-width:700px) and (max-width:999px){
+  .svc{grid-template-columns:1fr 1fr;gap:12px}
+  .svc__row{padding:20px 20px}
+  .svc__desc{font-size:12.9px;line-height:1.82;margin-top:10px}
+  .about{grid-template-columns:1fr 1fr;gap:26px}
+  .about__text p{font-size:12.9px;line-height:1.9}
+  /* FOCUS / CLIENTS / MODE 三行并回一排，别占三整行 */
+  .meta-row{grid-template-columns:repeat(3,1fr)}
+  .meta-row>div{padding:0 0 0 18px!important;border-left:1px solid var(--line)!important;border-top:0!important}
+  .meta-row>div:first-child{padding-left:0!important;border-left:0!important}
+}
+
+/* 要点标签：四个一排排下来太占地方，统一按两列网格铺，2×2 一块 */
+@media (max-width:999px){
+  .svc__pts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:14px}
+  .svc__pts span{white-space:normal;text-align:left}
+  .ph__r{font-size:12.6px;line-height:1.75}
+}
+
+/* 手机：标题和正文的行宽稍微收一点，别顶到边 */
+@media (max-width:639px){
+  .ph h2{font-size:23px;line-height:1.32}
+  .svc__row{padding:18px 16px}
+  .svc__pts{gap:5px}
+  .svc__pts span{font-size:10.2px;padding:3px 8px}
+  .about__text p{font-size:12.9px;line-height:1.9}
+}
+
+/* 联系页名片：641–899 这一段原来用横版（4:3），缩到 768 宽字已经看不清，
+   直接用竖版名片，和手机端一致，占屏更满、字更清楚 */
+@media (min-width:641px) and (max-width:899px){
+  html:not([data-lang="en"]) .bcimg--desk{display:none!important}
+  html[data-lang="en"] .bcimg--desk-en{display:none!important}
+  html:not([data-lang="en"]) .bcimg--pad{display:none!important}
+  html:not([data-lang="en"]) .bcimg--phone{display:block!important}
+  html[data-lang="en"] .bcimg--pad-en{display:none!important}
+  html[data-lang="en"] .bcimg--phone-en{display:block!important}
+  /* 竖版名片按"宽或高谁先到"缩放，保证整个名片一屏能看完，不上下截断 */
+  body[data-view="contact"] .contact .card-stage .bcimg{
+    width:min(calc(100vw - 32px), calc((100svh - var(--hdr) - 44px) * 0.5629))!important;
+    max-height:none!important;height:auto!important;margin:0 auto
+  }
+}
 </style>
 <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 </head>
@@ -1911,7 +1976,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   <div class="footer__base">
     <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
     <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.9 · 2026.12</span>
+    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.11 · 2026.12</span>
   </div>
 </footer>
 
@@ -2377,7 +2442,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
     }
 
     function enabled() {
-      return FINE && window.innerWidth > 899 && pages().length > 1;
+      return FINE && window.innerWidth > 999 && pages().length > 1;
     }
 
     function buildDots(n) {
@@ -2484,7 +2549,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 
     /* 屏级淡出：只处理当前视图，且只在桌面宽屏启用 */
     function dress() {
-      var use = FINE && window.innerWidth > 899 && !REDUCED;
+      var use = FINE && window.innerWidth > 999 && !REDUCED;
       var H = window.innerHeight || 1;
       var y = window.scrollY;
 
@@ -2521,6 +2586,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
 
     return {
       invalidate: function () { offsets = null; },
+      current: function () { return nearest(); },
       refresh: function () { offsets = null; measure(); syncDots(); dress(); },
       go: goTo,
       offsets: function () { return pages(); }
@@ -2533,11 +2599,30 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   }
 
   /* 启动 ------------------------------------------------------------------- */
+  /* 缩放时保住"当前在第几屏"：
+     原来只做 invalidate + scheduleSync，滚动位置是绝对像素，
+     一旦宽度跨过断点（1000 / 640）整页重排，那个像素点已经指向别的内容，
+     紧接着滚轮又把它吸到最近的屏，于是看起来"猛跳一下"。
+     现在松手时按旧的屏序号重新落位，人还是停在原来那一屏。 */
   var resizeTimer = 0;
+  function relayoutKeepScreen() {
+    var idx = pager.current();
+    pager.invalidate();
+    syncMetrics();
+    var list = pager.offsets();
+    var to = list[Math.max(0, Math.min(list.length - 1, idx))] || 0;
+    if (Math.abs(window.scrollY - to) > 1) { scrollToY(to); }
+    pager.refresh();
+  }
   window.addEventListener('resize', function () {
+    root.classList.add('is-resizing');
     clearTimeout(resizeTimer);
-    resizeTimer = setTimeout(function () { pager.invalidate(); scheduleSync(); }, 90);
-  });
+    resizeTimer = setTimeout(function () {
+      resizeTimer = 0;
+      root.classList.remove('is-resizing');
+      relayoutKeepScreen();
+    }, 130);
+  }, { passive: true });
 
   var initial = location.hash.replace('#', '');
   try { if (localStorage.getItem('mstech-lang') === 'en') { state.lang = 'en'; } } catch (e) {}
@@ -3003,9 +3088,13 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   });
 
   /* 音乐待启提示：浏览器拦下自动播放时，告诉用户只需一次点击 */
-  var tipEl = null, tipTimer = 0;
+  var tipEl = null, tipTimer = 0, tipHide = 0;
   function tipText() {
     var en = (document.documentElement.getAttribute('data-lang') === 'en');
+    /* 窄屏上这条提示会压住正文，说短一点，一行放得下 */
+    if (window.innerWidth < 640) {
+      return en ? 'Tap to play music' : '\u70b9\u51fb\u9875\u9762 \u00b7 \u64ad\u653e\u80cc\u666f\u97f3\u4e50';
+    }
     return en ? 'Music ready \u00b7 click anywhere to start'
               : '\u80cc\u666f\u97f3\u4e50\u5df2\u5c31\u7eea \u00b7 \u70b9\u51fb\u9875\u9762\u4efb\u610f\u5904\u5f00\u59cb\u64ad\u653e';
   }
@@ -3020,6 +3109,9 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
     tipEl.innerHTML = '<i aria-hidden="true"></i><span>' + tipText() + '</span>';
     clearTimeout(tipTimer);
     tipTimer = setTimeout(function () { tipEl.classList.add('is-on'); }, 30);
+    /* 12 秒后自己退场，别一直压着内容；点顶部 BGM 仍然能随时开始 */
+    clearTimeout(tipHide);
+    tipHide = setTimeout(function () { if (!on) { tipEl.classList.remove('is-on'); } }, 12000);
   }
   function hideTip() {
     if (!tipEl) { return; }
