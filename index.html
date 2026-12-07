@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MSTech 官网 · 单文件完整版 v13.8（内嵌图片与音频） -->
+<!-- MSTech 官网 · 单文件完整版 v13.9（内嵌图片与音频） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
 <style>html,body{background:#05070b}html{color:#e6edf5}
@@ -1911,7 +1911,7 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
   <div class="footer__base">
     <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
     <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.8 · 2026.12</span>
+    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.9 · 2026.12</span>
   </div>
 </footer>
 
@@ -2260,60 +2260,80 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
     reset();
     termBody.classList.remove('is-booting');
 
-    var i = 0;
-    function nextLine() {
-      if (!alive()) { return; }
-      if (i >= lines.length) {
-        var cur = typeCursor();
-        if (cur.parentNode) { cur.parentNode.removeChild(cur); }
-        if (caret) { caret.style.opacity = ''; }
-        if (termPanel) { termPanel.classList.add('is-ready'); }
-        return;
-      }
-      var line = lines[i++];
-      var metas = $$('.console__meta', line);
-      /* 先无动画置零，再让行淡入，杜绝旧译文闪一下 */
-      metas.forEach(function (m) { m.style.transition = 'none'; m.style.opacity = '0'; });
-      line.style.transition = 'opacity .14s linear';
-      line.style.opacity = '1';
-      function showMeta() {
-        setTimeout(function () {
-          if (!alive()) { return; }
-          metas.forEach(function (m) {
-            m.style.transition = 'opacity .2s linear';
-            m.style.opacity = '1';
-          });
-        }, 60);
-      }
-      var parts = $$('[data-type]', line);
-      if (!parts.length) { showMeta(); setTimeout(nextLine, 50); return; }
+    /* 整条打字过程预先排成一条"虚拟时间轴"，再由一个 ticker 按真实经过的时间批量兑现。
+       好处：① 不依赖帧率，机器慢也只是每帧多吐几个字，总时长恒定；
+              ② 某一帧被别的事情占住（比如音频解码），恢复时一次追赶，不会越拖越长；
+              ③ 每帧只改几次文本节点，重排次数从 300+ 降到 60 以内。 */
+    var CHAR = 2.2;      /* 每字 2.2ms ≈ 450 字/秒 */
+    var GAP_PART = 14;   /* 一行里两段（英文 / 中文）之间的停顿 */
+    var GAP_LINE = 24;   /* 行与行之间的停顿 */
+    var q = [], vt = 0;
+    function at(dt, fn) { vt += dt; q.push({ t: vt, fn: fn }); }
 
-      var k = 0;
-      function nextPart() {
+    lines.forEach(function (line) {
+      var metas = $$('.console__meta', line);
+      var parts = $$('[data-type]', line);
+      at(10, function () {
         if (!alive()) { return; }
-        if (k >= parts.length) { showMeta(); setTimeout(nextLine, 58); return; }
-        var el = parts[k++];
+        metas.forEach(function (m) { m.style.transition = 'none'; m.style.opacity = '0'; });
+        line.style.transition = 'opacity .14s linear';
+        line.style.opacity = '1';
+      });
+      var reveal = function () {
+        if (!alive()) { return; }
+        metas.forEach(function (m) { m.style.transition = 'opacity .2s linear'; m.style.opacity = '1'; });
+      };
+      if (!parts.length) { at(GAP_LINE, reveal); return; }
+      parts.forEach(function (el, pi) {
         var full = el.dataset.full || '';
-        var tn = document.createTextNode('');
-        el.textContent = '';
-        el.appendChild(tn);
-        el.appendChild(typeCursor());
-        var n = 0;
-        (function step() {
+        var tn = null;
+        at(0, function () {
           if (!alive()) { return; }
-          n++;
-          tn.nodeValue = full.slice(0, n);
-          if (n >= full.length) { setTimeout(nextPart, 46); return; }
-          setTimeout(step, 7);
-        })();
+          tn = document.createTextNode('');
+          el.textContent = '';
+          el.appendChild(tn);
+          el.appendChild(typeCursor());
+        });
+        for (var c = 1; c <= full.length; c++) {
+          (function (c) {
+            at(CHAR, function () {
+              if (!alive() || !tn) { return; }
+              tn.nodeValue = full.slice(0, c);
+            });
+          })(c);
+        }
+        if (pi < parts.length - 1) { at(GAP_PART, function () {}); }
+      });
+      at(GAP_LINE, reveal);
+    });
+    at(0, function () {
+      if (!alive()) { return; }
+      var cur = typeCursor();
+      if (cur.parentNode) { cur.parentNode.removeChild(cur); }
+      if (caret) { caret.style.opacity = ''; }
+      if (termPanel) { termPanel.classList.add('is-ready'); }
+    });
+
+    var t0 = 0;
+    function tick() {
+      if (!alive()) { return; }
+      if (!t0) { t0 = performance.now(); }
+      var el = performance.now() - t0;
+      while (q.length && q[0].t <= el) {
+        var item = q.shift();
+        try { item.fn(); } catch (e) {}
       }
-      nextPart();
+      if (!q.length) { return; }
+      setTimeout(tick, 16);
     }
 
-    /* 等首屏真正画完再开始打字，别和第一次绘制抢主线程 */
-    var kick = function () { setTimeout(nextLine, 50); };
-    if (window.requestAnimationFrame) { requestAnimationFrame(function () { requestAnimationFrame(kick); }); }
-    else { kick(); }
+    /* 等首屏画完再开始，但必须给个硬兜底：
+       rAF 在后台标签页、低帧率机器上可能几百毫秒才回调一次，
+       原来连着等两帧，等于把开头几百毫秒白扔了。 */
+    var started = false;
+    function go() { if (started || !alive()) { return; } started = true; tick(); }
+    if (window.requestAnimationFrame) { requestAnimationFrame(function () { setTimeout(go, 40); }); }
+    setTimeout(go, 140);
   }
 
   /* 09 逐屏分页 ------------------------------------------------------------ */
@@ -2977,11 +2997,9 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
       localName = (rec.name || 'local').replace(/\.[^.]+$/, '');
     }
     if (current === 'local' && !localBlob) { current = META['piano'] ? 'piano' : ORDER[0]; }
+    /* 这里原来会立刻解码当前曲目（不进缓存就白白占了主线程 ~180ms）。
+       现在只渲染列表，解码交给真正开始播放的那一次，避免和终端打字抢线程。 */
     render();
-    if (want && ensureCtx()) {
-      if (ctx.state === 'suspended') { ctx.resume(); }
-      decode(current, function () { if (!on && want) { start(); } });
-    }
   });
 
   /* 音乐待启提示：浏览器拦下自动播放时，告诉用户只需一次点击 */
@@ -3008,8 +3026,19 @@ html{overflow-y:scroll;scrollbar-gutter:stable}
     tipEl.classList.remove('is-on');
   }
 
-  /* 页面打开就尝试一次自动播放；被拦下则等第一个手势（点击/滚轮/按键/触摸）自动接上 */
-  start(1.4);
+  /* 自动播放尝试必须等首页终端敲完再发起：
+     里面有一次音频解码 + 建立音源，实测一口气占主线程 ~180ms，
+     如果它落在终端打字中途，就会看到"打到一半卡一下"。
+     真的等不到（比如开了减少动效）就 2.6s 后兜底开始。 */
+  (function afterTyping(fn) {
+    var t0 = Date.now();
+    (function wait() {
+      var panel = document.querySelector('#view-home .console__panel');
+      var done = !panel || panel.classList.contains('is-ready') || (Date.now() - t0) > 2600;
+      if (!done) { setTimeout(wait, 120); return; }
+      fn();
+    })();
+  })(function () { start(1.4); });
   if (want && (!ctx || ctx.state !== 'running')) {
     setTimeout(function () { if (want && !on) { showTip(); } }, 900);
   }
