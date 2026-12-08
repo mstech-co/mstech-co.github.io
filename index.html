@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- MSTech 官网 · 单文件完整版 v13.11（内嵌图片与音频） -->
+<!-- MSTech 官网 · 单文件完整版 v13.13（内嵌图片与音频） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
 <style>html,body{background:#05070b}html{color:#e6edf5}
@@ -1234,7 +1234,7 @@ body[data-view="contact"] .contact .card-stage .bcimg{
 
 
 /* 41 BGM 面板：分组 + 滚动列表 */
-.bgm-list{max-height:min(58vh,392px);overflow-y:auto;overscroll-behavior:contain;
+.bgm-list{max-height:min(calc(100svh - 250px),552px);overflow-y:auto;overscroll-behavior:contain;
   margin:2px -2px 0;padding:0 2px;scrollbar-width:thin;scrollbar-color:rgba(140,176,220,.28) transparent}
 .bgm-list::-webkit-scrollbar{width:4px}
 .bgm-list::-webkit-scrollbar-thumb{background:rgba(140,176,220,.26);border-radius:2px}
@@ -1555,6 +1555,60 @@ html.is-resizing{scroll-behavior:auto!important}
     max-height:none!important;height:auto!important;margin:0 auto
   }
 }
+
+  /* 78 · 音乐面板窄屏重排 + 列表可滚动提示 ------------------------------- */
+  @media (max-width:999px){
+    .bgm-panel{
+      position:fixed; left:auto; right:12px; top:calc(var(--hdr) + 10px);
+      width:min(420px, calc(100vw - 24px)); translate:0 0 !important;
+      max-height:calc(100svh - var(--hdr) - 76px);
+      display:flex; flex-direction:column;
+      padding:10px 10px 9px; border-radius:16px;
+    }
+    .bgm-panel__hd{ padding:2px 4px 9px; }
+    .bgm-list{ flex:1 1 auto; min-height:0; max-height:none; margin:2px 0 0; padding:0 2px 2px; }
+    .bgm-panel__ft{ flex:0 0 auto; margin-top:8px; }
+    .bgm-item{ padding:11px 8px; }
+    .bgm-item__txt b{ font-size:13.5px; }
+    .bgm-item__txt em{ font-size:9px; }
+    .bgm-grp{ padding:11px 8px 5px; }
+    .bgm-panel__note{ font-size:9px; }
+  }
+  /* 列表下面还有内容时，底部渐隐 —— 一眼看出"还能往下滚" */
+  .bgm-list.is-scroll{
+    -webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.12));
+    mask-image:linear-gradient(180deg,#000 calc(100% - 28px),rgba(0,0,0,.12));
+  }
+
+  /* 79 · 细节修整：滚动条、音乐提示条位置 ------------------------------- */
+  /* 深色页面上浏览器默认亮色滚动条非常显眼，统一压暗成细条 */
+  html{
+    overflow-anchor:none;   /* 切页时内容高度突变，禁止浏览器自动锚定滚动位置 */
+    scrollbar-width:thin;
+    scrollbar-color:rgba(140,176,220,.3) #070b11;
+  }
+  ::-webkit-scrollbar{ width:8px; height:8px; }
+  ::-webkit-scrollbar-track{ background:#070b11; }
+  ::-webkit-scrollbar-thumb{
+    background:rgba(140,176,220,.28); border-radius:4px;
+    border:2px solid #070b11;
+  }
+  ::-webkit-scrollbar-thumb:hover{ background:rgba(63,233,192,.45); }
+
+  /* 音乐提示条原来居中贴底，会压在页脚/hero 按钮上；
+     收到右下角，只占一角，不再遮挡正文 */
+  #bgm-tip{
+    left:auto; right:18px; bottom:18px; transform:none;
+    padding:9px 14px; font-size:11px;
+    max-width:calc(100vw - 36px);
+  }
+  #bgm-tip.is-on{ transform:none; }
+  @media (max-width:639px){
+    #bgm-tip{
+      left:12px; right:12px; bottom:calc(12px + env(safe-area-inset-bottom,0px));
+      justify-content:center; font-size:11.4px; padding:8px 12px;
+    }
+  }
 </style>
 <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 </head>
@@ -1976,7 +2030,7 @@ html.is-resizing{scroll-behavior:auto!important}
   <div class="footer__base">
     <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
     <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.11 · 2026.12</span>
+    <span class="live"><i aria-hidden="true"></i>ONLINE · v13.13 · 2026.12</span>
   </div>
 </footer>
 
@@ -2026,9 +2080,17 @@ html.is-resizing{scroll-behavior:auto!important}
   var state = { view: 'home', lang: 'zh' };
   var smoothLocked = false;
 
+  /* 所有滚动都由 rAF 自己补间，这里必须强制瞬时定位。
+     否则 CSS 的 scroll-behavior:smooth 会让"切页归零"变成一段 500ms 的
+     自我滚动 —— 用户看到的就是从底部一路刷回顶部，也就是"来回甩"。 */
   function scrollToY(y) {
-    if (!smoothLocked) { root.style.scrollBehavior = 'auto'; smoothLocked = true; }
-    window.scrollTo(0, y);
+    root.style.scrollBehavior = 'auto';
+    if (document.body) { document.body.style.scrollBehavior = 'auto'; }
+    try {
+      window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+    } catch (e) {
+      window.scrollTo(0, y);
+    }
   }
 
   /* 元素在文档中的纵向位置：用 offsetTop 链，不受 transform 动画影响 */
@@ -2506,6 +2568,174 @@ html.is-resizing{scroll-behavior:auto!important}
       raf(step);
     }
 
+    /* ---- 触屏翻页：平板 / 手机一次滑动翻一整页 --------------------------
+       桌面靠滚轮逐屏，触屏原来只有原生滚动，滚到哪算哪，没有"翻页"的完整感。
+       这里用同一套缓动，把一次纵向滑动变成"翻一屏"：
+       - 停靠点 = 视口高度整数倍，再把 .screen 顶部就近吸附上去（避免卡片被切一半）
+       - 手势期间接管滚动（preventDefault），避免原生惯性 + JS 补间互相打架
+       - 面板 / 菜单 / 输入框里的滑动不接管，否则 BGM 列表就滑不动了 */
+    var TOUCH = ('ontouchstart' in window) ||
+                !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches);
+    var tStops = null;
+
+    function pageStops() {
+      if (tStops) { return tStops; }
+      var vh = window.innerHeight || 1;
+      var view = activeView();
+      var max = Math.max(0, (document.documentElement.scrollHeight || 0) - vh);
+
+      function tidy(list) {
+        var out = [];
+        list.forEach(function (v) {
+          v = Math.round(Math.min(max, Math.max(0, v)));
+          if (!out.length || v - out[out.length - 1] > 24) { out.push(v); }
+        });
+        return out;
+      }
+
+      /* 有多块分屏的页面（目前是首页）：直接用分屏顶，一屏一屏对齐 */
+      var pgs = [];
+      $$('[data-pg]', view).forEach(function (el, i) {
+        if (i === 0) { return; }                 /* 第一块 = 首屏，对齐文档顶部 */
+        pgs.push(Math.round(docTop(el)));
+      });
+      pgs.sort(function (a, b) { return a - b; });
+      var pg = tidy(pgs);
+      if (pg.length > 1) {
+        var out0 = [0];
+        pg.forEach(function (t) { if (t > 24) { out0.push(t); } });
+        /* 末尾离最后一屏太近就并进去，不单独做一个"只挪一点点"的碎页 */
+        if (max - out0[out0.length - 1] > vh * 0.34) { out0.push(max); }
+        else { out0[out0.length - 1] = max; }
+        tStops = tidy(out0);
+        return tStops;
+      }
+
+      /* 单块长内容页（服务/关于/联系）：网格打底，再就近吸到内容块边界，
+         翻过去正好落在卡片顶上，不会把一张卡横切成两半 */
+      var grid = [0];
+      for (var gy = vh; gy <= max + 1; gy += vh) { grid.push(Math.min(max, Math.round(gy))); }
+      if (grid[grid.length - 1] < max - 8) { grid.push(max); }
+
+      /* 页头是浮在内容上的，卡片顶贴 0 会被导航栏遮住半行，
+         所以边界值统一减掉页头高度，翻页后卡片顶正好落在导航栏下沿 */
+      var hdrH = header ? Math.round(header.offsetHeight) : 0;
+      var tops = [];
+      $$('.svc__row, .card, .about__blk, .brief, .meta-row, .footer', view).forEach(function (el) {
+        var t = Math.round(docTop(el)) - hdrH;
+        if (t > 16 && t < max - 6) { tops.push(t); }
+      });
+      tops.sort(function (a, b) { return a - b; });
+      var edges = [];
+      tops.forEach(function (t) {
+        if (!edges.length || t - edges[edges.length - 1] > 30) { edges.push(t); }
+      });
+
+      var out = [0];
+      for (var i = 1; i < grid.length; i++) {
+        var base = grid[i];
+        var last = out[out.length - 1];
+        var pick = base, bd = vh * 0.4;
+        for (var e = 0; e < edges.length; e++) {
+          var t = edges[e];
+          /* 只允许向前对齐（与上一屏重叠没问题），绝不允许越过一整屏，
+             否则上一屏底部到新屏顶部之间会漏掉一段内容 */
+          if (t <= last + 8 || t > last + vh - 6) { continue; }
+          var d = Math.abs(t - base);
+          if (d < bd) { bd = d; pick = t; }
+        }
+        if (pick - last < vh * 0.46) { pick = base; }
+        if (pick - last < 24) { continue; }
+        out.push(pick);
+      }
+      if (out[out.length - 1] < max - 24) {
+        if (out.length > 1 && max - out[out.length - 1] < vh * 0.34) { out[out.length - 1] = max; }
+        else { out.push(max); }
+      }
+      tStops = tidy(out);
+      return tStops;
+    }
+
+    function touchOn() {
+      return TOUCH && !REDUCED &&
+        document.documentElement.scrollHeight > (window.innerHeight || 1) * 1.25;
+    }
+
+    function turnTo(y) {
+      var from = window.scrollY;
+      var dist = y - from;
+      if (Math.abs(dist) < 2) { return; }
+      if (animating) { return; }
+      animating = true;
+      var duration = Math.min(520, 320 + Math.abs(dist) * 0.12);
+      var start = performance.now();
+      function step(now) {
+        var p = Math.min(1, (now - start) / duration);
+        var e = 1 - Math.pow(1 - p, 3);
+        scrollToY(from + dist * e);
+        if (p < 1) { raf(step); }
+        else { animating = false; root.style.scrollBehavior = ''; smoothLocked = false; }
+      }
+      raf(step);
+    }
+
+    function inOverlay(node) {
+      return !!(node && node.closest &&
+        node.closest('.bgm-panel, .mobile-nav, input, textarea, select, [data-noswipe]'));
+    }
+
+    var tY = 0, tX = 0, tT = 0, tAxis = 0, tSkip = true, tMoved = false;
+
+    document.addEventListener('touchstart', function (e) {
+      if (e.touches.length !== 1 || !touchOn()) { tSkip = true; return; }
+      if (header && header.classList.contains('is-open')) { tSkip = true; return; }
+      if (inOverlay(e.target)) { tSkip = true; return; }
+      tSkip = false; tAxis = 0; tMoved = false;
+      tY = e.touches[0].clientY;
+      tX = e.touches[0].clientX;
+      tT = performance.now();
+    }, { passive: true });
+
+    document.addEventListener('touchmove', function (e) {
+      if (tSkip || e.touches.length !== 1 || !touchOn()) { return; }
+      var dy = tY - e.touches[0].clientY;
+      var dx = tX - e.touches[0].clientX;
+      if (!tAxis) {
+        if (Math.abs(dy) < 7 && Math.abs(dx) < 7) { return; }
+        tAxis = Math.abs(dy) > Math.abs(dx) * 1.15 ? 1 : -1;
+        if (tAxis < 0) { tSkip = true; return; }   /* 横向手势交还给浏览器 */
+      }
+      tMoved = true;
+      if (e.cancelable) { e.preventDefault(); }
+    }, { passive: false });
+
+    document.addEventListener('touchend', function (e) {
+      if (tSkip || !tMoved) { tSkip = true; tMoved = false; return; }
+      tSkip = true; tMoved = false;
+      if (animating || !e.changedTouches || !e.changedTouches.length) { return; }
+
+      var dy = tY - e.changedTouches[0].clientY;
+      var dt = Math.max(1, performance.now() - tT);
+      var fast = Math.abs(dy) / dt > 0.5;
+      if (Math.abs(dy) < 12) { return; }
+      if (Math.abs(dy) < 30 && !fast) { return; }
+
+      var list = pageStops();
+      var y = window.scrollY;
+      var best = 0, dist = Infinity;
+      for (var i = 0; i < list.length; i++) {
+        var d = Math.abs(list[i] - y);
+        if (d < dist) { dist = d; best = i; }
+      }
+      var target = best;
+      if (dy > 0) {
+        target = (list[best] - y > 20) ? best : Math.min(list.length - 1, best + 1);
+      } else {
+        target = (y - list[best] > 20) ? best : Math.max(0, best - 1);
+      }
+      turnTo(list[target]);
+    }, { passive: true });
+
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey) { return; }
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { return; }
@@ -2585,9 +2815,9 @@ html.is-resizing{scroll-behavior:auto!important}
     window.addEventListener('scroll', onScroll, { passive: true });
 
     return {
-      invalidate: function () { offsets = null; },
+      invalidate: function () { offsets = null; tStops = null; },
       current: function () { return nearest(); },
-      refresh: function () { offsets = null; measure(); syncDots(); dress(); },
+      refresh: function () { offsets = null; tStops = null; measure(); syncDots(); dress(); },
       go: goTo,
       offsets: function () { return pages(); }
     };
@@ -2783,6 +3013,7 @@ html.is-resizing{scroll-behavior:auto!important}
     });
     localDel = list.querySelector('.bgm-del');
     if (localDel) { localDel.addEventListener('click', removeLocal); }
+    syncScrollHint();
     var countEl = document.getElementById('bgm-count');
     if (countEl) { countEl.textContent = (ORDER.length + (localBlob ? 1 : 0)) + ' TRACKS'; }
     paint();
@@ -3041,6 +3272,11 @@ html.is-resizing{scroll-behavior:auto!important}
     else if (r.right > window.innerWidth - pad) { dx = window.innerWidth - pad - r.right; }
     panel.style.translate = dx.toFixed(1) + 'px 0';
   }
+  function syncScrollHint() {
+    if (!list) { return; }
+    var more = list.scrollHeight - list.clientHeight - list.scrollTop > 12;
+    list.classList.toggle('is-scroll', more);
+  }
   function openPanel() {
     wrap.classList.add('is-open');
     btn.setAttribute('aria-expanded', 'true');
@@ -3052,7 +3288,9 @@ html.is-resizing{scroll-behavior:auto!important}
         list.scrollTop = Math.max(0, top - 8);
       }
     }
+    syncScrollHint();
   }
+  list.addEventListener('scroll', function () { syncScrollHint(); }, { passive: true });
   function closePanel() {
     wrap.classList.remove('is-open');
     btn.setAttribute('aria-expanded', 'false');
@@ -3074,6 +3312,34 @@ html.is-resizing{scroll-behavior:auto!important}
   window.addEventListener('resize', function () {
     if (wrap.classList.contains('is-open')) { clampPanel(); }
   });
+
+  /* ---------- 静默预热 ----------------------------------------------------
+     首屏和首页终端都完成之后，再趁空闲把短曲解码进内存。
+     这样点歌是"立刻出声"，而不是"点了等半秒"。
+     原则：一屏只做一首、idle 调度、正在放歌就停手，不和画面抢线程。 */
+  var warmQ = null;
+  function scheduleWarm() {
+    var run = function () { warmNext(); };
+    if (window.requestIdleCallback) { requestIdleCallback(run, { timeout: 1600 }); }
+    else { setTimeout(run, 280); }
+  }
+  function warmNext() {
+    if (!warmQ) { return; }
+    if (on || document.hidden || !AC) { warmQ = null; return; }
+    var id = warmQ.shift();
+    if (!id) { warmQ = null; return; }
+    /* 长曲走 <audio> 流式播放，本来就不该预解码成 PCM，跳过 */
+    if (bufs[id] || (META[id] && META[id].dur > 45)) { scheduleWarm(); return; }
+    if (!ensureCtx()) { warmQ = null; return; }
+    decode(id, function () { scheduleWarm(); });
+  }
+  function warmStart() {
+    if (on || !ORDER.length) { return; }
+    warmQ = ORDER.slice();
+    var at = warmQ.indexOf(current);
+    if (at > 0) { warmQ.splice(at, 1); warmQ.unshift(current); }
+    scheduleWarm();
+  }
 
   /* ---------- 启动 ---------- */
   dbGet(function (rec) {
@@ -3130,7 +3396,11 @@ html.is-resizing{scroll-behavior:auto!important}
       if (!done) { setTimeout(wait, 120); return; }
       fn();
     })();
-  })(function () { start(1.4); });
+  })(function () {
+    start(1.4);
+    /* 等这一轮播放/提示稳定，再静默预热其余曲目 */
+    setTimeout(warmStart, 1100);
+  });
   if (want && (!ctx || ctx.state !== 'running')) {
     setTimeout(function () { if (want && !on) { showTip(); } }, 900);
   }
