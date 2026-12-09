@@ -1,7 +1,9 @@
 <!doctype html>
-<!-- MSTech 官网 · 单文件完整版 v13.19（内嵌图片与音频） -->
+<!-- MSTech 官网 · 单文件完整版 v13.20（内嵌图片与音频） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
+<script>window.__MT_VER='13.20';window.__MT_BUILD='2026-12-09 17:49';</script>
+
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
 html.is-first .view.is-active{animation:none!important}
@@ -1718,6 +1720,29 @@ html.is-resizing{scroll-behavior:auto!important}
   .bcimg--desk, .bcimg--desk-en{ aspect-ratio: 2352 / 1322; }
   .bcimg--pad, .bcimg--pad-en{ aspect-ratio: 1520 / 1140; }
   .bcimg--phone, .bcimg--phone-en{ aspect-ratio: 716 / 1272; }
+
+  /* 81 · 窄视口下分屏补足高度 ---------------------------------------------
+     平板（768×1024）时每屏实测只有 881 / 845 / 702，比视口矮，
+     翻到第二屏会露出下一屏 179px —— 这就是"第二页第三页混在一起"。
+     补到至少一屏高，翻页结束就正好停在整屏边界。 */
+  @media (max-width: 1279px){
+    .screen{ min-height: 100vh; min-height: 100svh; }
+  }
+
+  /* 82 · 窄屏：屏幕外的分屏先不排版 ------------------------------------
+     手机首帧实测 1.2s，其中 640ms 是首次布局 —— 三块分屏一次性全排了。
+     把第二块之后的 .screen 标成 content-visibility:auto，首帧只排第一块。
+     measure() 会在滚到跟前时重新量，停靠点仍然按真实位置算。 */
+  @media (max-width: 1279px){
+    .screen + .screen{ content-visibility: auto; contain-intrinsic-size: auto 900px; }
+  }
+
+  /* 83 · 手机：屏顶别被浮动页头压住 --------------------------------------
+     页头是 fixed 的，滚动后仍浮在最上面；分屏顶部只留了 26px，
+     翻页停稳时第一行字会被压在页头底下（看起来像被切了一刀）。 */
+  @media (max-width: 639px){
+    .screen{ padding-top: 76px; }
+  }
 </style>
 <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 </head>
@@ -2681,6 +2706,7 @@ html.is-resizing{scroll-behavior:auto!important}
   var pager = (function () {
     var dots = null;
     var animating = false;
+    var animToken = 0;
     var acc = 0, accTime = 0;
     var offsets = null;          /* 当前视图的分屏偏移缓存 */
     var dressList = [];          /* 当前视图的 screen / wrap 组合缓存 */
@@ -2771,11 +2797,13 @@ html.is-resizing{scroll-behavior:auto!important}
       if (REDUCED) { scrollToY(to); return; }
       if (animating) { return; }
       animating = true;
+      var tk = ++animToken;
 
-      var duration = Math.min(560, 300 + Math.abs(dist) * 0.14);
+      var duration = Math.min(460, 250 + Math.abs(dist) * 0.10);
       var start = performance.now();
 
       function step(now) {
+        if (tk !== animToken) { return; }
         var p = Math.min(1, (now - start) / duration);
         var e = p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
         scrollToY(from + dist * e);
@@ -2819,9 +2847,20 @@ html.is-resizing{scroll-behavior:auto!important}
       var desk = [0];
       pages().forEach(function (t) { if (t > 24) { desk.push(t); } });
       if (desk.length > 1) {
-        if (max - desk[desk.length - 1] > vh * 0.34) { desk.push(max); }
-        else { desk[desk.length - 1] = max; }
-        tStops = tidy(desk);
+        var tail = max;
+        var seq = [];
+        for (var s = 0; s < desk.length; s++) {
+          seq.push(desk[s]);
+          var nx = (s < desk.length - 1) ? desk[s + 1] : tail;
+          /* 这一屏明显比视口长（手机上的简报卡就是）：补一个"屏底对齐"点。
+             否则一次滑动只翻到上半屏，下半截再也看不到 —— 用户会觉得内容被吞了。 */
+          if (nx - desk[s] > vh * 1.2) {
+            seq.push(Math.round(nx - vh));
+          }
+        }
+        if (tail - desk[desk.length - 1] > vh * 0.34) { seq.push(tail); }
+        else { seq[seq.length - 1] = tail; }
+        tStops = tidy(seq);
         return tStops;
       }
 
@@ -2881,9 +2920,11 @@ html.is-resizing{scroll-behavior:auto!important}
       if (Math.abs(dist) < 2) { return; }
       if (animating) { return; }
       animating = true;
-      var duration = Math.min(440, 280 + Math.abs(dist) * 0.10);
+      var tk = ++animToken;
+      var duration = Math.min(380, 240 + Math.abs(dist) * 0.08);
       var start = performance.now();
       function step(now) {
+        if (tk !== animToken) { return; }
         var p = Math.min(1, (now - start) / duration);
         var e = 1 - Math.pow(1 - p, 3);
         scrollToY(from + dist * e);
@@ -2899,53 +2940,74 @@ html.is-resizing{scroll-behavior:auto!important}
     }
 
     var tY = 0, tX = 0, tT = 0, tAxis = 0, tSkip = true, tMoved = false;
+    var tBase = 0, tLast = 0, tMax = 0;
 
     document.addEventListener('touchstart', function (e) {
       if (e.touches.length !== 1 || !touchOn()) { tSkip = true; return; }
       if (header && header.classList.contains('is-open')) { tSkip = true; return; }
       if (inOverlay(e.target)) { tSkip = true; return; }
       tSkip = false; tAxis = 0; tMoved = false;
-      tY = e.touches[0].clientY;
+      tY = tLast = e.touches[0].clientY;
       tX = e.touches[0].clientX;
       tT = performance.now();
+      tBase = window.scrollY;
+      tMax = Math.max(0, (document.documentElement.scrollHeight || 0) - (window.innerHeight || 1));
+      /* 手指按下就接管：正在跑的补间立刻作废，否则两股力抢同一根滚动条 */
+      if (animating) { animToken++; animating = false; root.style.scrollBehavior = ''; smoothLocked = false; }
     }, { passive: true });
 
+    /* 跟手：手指移多少，页面走多少。不再"手指不动、松手跳屏" */
     document.addEventListener('touchmove', function (e) {
       if (tSkip || e.touches.length !== 1 || !touchOn()) { return; }
       var dy = tY - e.touches[0].clientY;
       var dx = tX - e.touches[0].clientX;
       if (!tAxis) {
-        if (Math.abs(dy) < 7 && Math.abs(dx) < 7) { return; }
+        if (Math.abs(dy) < 8 && Math.abs(dx) < 8) { return; }
         tAxis = Math.abs(dy) > Math.abs(dx) * 1.15 ? 1 : -1;
         if (tAxis < 0) { tSkip = true; return; }   /* 横向手势交还给浏览器 */
       }
-      tMoved = true;
       if (e.cancelable) { e.preventDefault(); }
+      tMoved = true;
+      tLast = e.touches[0].clientY;
+      var to = tBase + (tY - tLast);
+      if (to < 0) { to = 0; }
+      if (to > tMax) { to = tMax; }
+      scrollToY(to);
     }, { passive: false });
 
     document.addEventListener('touchend', function (e) {
       if (tSkip || !tMoved) { tSkip = true; tMoved = false; return; }
       tSkip = true; tMoved = false;
-      if (animating || !e.changedTouches || !e.changedTouches.length) { return; }
+      if (!e.changedTouches || !e.changedTouches.length) { return; }
 
-      var dy = tY - e.changedTouches[0].clientY;
-      var dt = Math.max(1, performance.now() - tT);
-      var fast = Math.abs(dy) / dt > 0.5;
-      if (Math.abs(dy) < 12) { return; }
-      if (Math.abs(dy) < 30 && !fast) { return; }
-
-      var list = pageStops();
       var y = window.scrollY;
+      var vh = window.innerHeight || 1;
+      var moved = y - tBase;                     /* 手指往上划 => 页面前进 => 正 */
+      var dt = Math.max(1, performance.now() - tT);
+      var v = moved / dt;                        /* px/ms，越大越"甩" */
+      var list = pageStops();
+
       var best = 0, dist = Infinity;
       for (var i = 0; i < list.length; i++) {
         var d = Math.abs(list[i] - y);
         if (d < dist) { dist = d; best = i; }
       }
       var target = best;
-      if (dy > 0) {
-        target = (list[best] - y > 20) ? best : Math.min(list.length - 1, best + 1);
-      } else {
-        target = (y - list[best] > 20) ? best : Math.max(0, best - 1);
+      /* 划过一屏的 16%，或者甩得够快，就认这一下是"翻页"，否则回弹到最近一屏 */
+      var commit = Math.abs(moved) > vh * 0.16 || Math.abs(v) > 0.35;
+
+      if (commit) {
+        target = -1;
+        if (moved > 0) {
+          for (i = 0; i < list.length; i++) { if (list[i] > y + 8) { target = i; break; } }
+        } else {
+          for (i = list.length - 1; i >= 0; i--) { if (list[i] < y - 8) { target = i; break; } }
+        }
+        if (target < 0) { target = best; }
+        /* 刚好贴着边界但甩得很猛：再送一屏，避免"力气花了还是没翻过去" */
+        if (Math.abs(list[target] - y) < vh * 0.30 && Math.abs(v) > 0.6) {
+          target = Math.max(0, Math.min(list.length - 1, target + (moved > 0 ? 1 : -1)));
+        }
       }
       turnTo(list[target]);
     }, { passive: true });
@@ -3549,6 +3611,9 @@ html.is-resizing{scroll-behavior:auto!important}
   }
   function warmStart() {
     if (on || !ORDER.length) { return; }
+    /* 手机与低核设备：逐首 decode 会连着占 300ms 以上主线程，手指刚落下就掉帧。
+       这些设备只在真正播放时解码当前那一首，不做后台预热。 */
+    if (window.innerWidth < 1000 || (navigator.hardwareConcurrency || 8) <= 4) { return; }
     warmQ = ORDER.slice();
     var at = warmQ.indexOf(current);
     if (at > 0) { warmQ.splice(at, 1); warmQ.unshift(current); }
@@ -3690,4 +3755,5 @@ html.is-resizing{scroll-behavior:auto!important}
 </script>
 </body>
 </html>
+
 
