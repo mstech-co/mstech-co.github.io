@@ -2689,6 +2689,13 @@ html.is-resizing{scroll-behavior:auto!important}
       return FINE && window.innerWidth > 999 && pages().length > 1;
     }
 
+    /* 滚轮 / 键盘的接管不再绑定窗口宽度：
+       窄窗口（平板 / 手机尺寸）用鼠标滚轮时，也应该像桌面一样一次翻一屏。
+       分屏圆点仍然只在宽版显示，避免窄窗口右下角多出一列点。 */
+    function wheelOn() {
+      return FINE && pages().length > 1;
+    }
+
     function buildDots(n) {
       if (!dots) {
         dots = document.createElement('div');
@@ -2775,21 +2782,14 @@ html.is-resizing{scroll-behavior:auto!important}
         return out;
       }
 
-      /* 有多块分屏的页面（目前是首页）：直接用分屏顶，一屏一屏对齐 */
-      var pgs = [];
-      $$('[data-pg]', view).forEach(function (el, i) {
-        if (i === 0) { return; }                 /* 第一块 = 首屏，对齐文档顶部 */
-        pgs.push(Math.round(docTop(el)));
-      });
-      pgs.sort(function (a, b) { return a - b; });
-      var pg = tidy(pgs);
-      if (pg.length > 1) {
-        var out0 = [0];
-        pg.forEach(function (t) { if (t > 24) { out0.push(t); } });
-        /* 末尾离最后一屏太近就并进去，不单独做一个"只挪一点点"的碎页 */
-        if (max - out0[out0.length - 1] > vh * 0.34) { out0.push(max); }
-        else { out0[out0.length - 1] = max; }
-        tStops = tidy(out0);
+      /* 有多块分屏的页面（目前是首页）：直接复用桌面端那套 offsets，
+         保证手机 / 平板滑一下落在和电脑端同一屏，不多也不少 */
+      var desk = [0];
+      pages().forEach(function (t) { if (t > 24) { desk.push(t); } });
+      if (desk.length > 1) {
+        if (max - desk[desk.length - 1] > vh * 0.34) { desk.push(max); }
+        else { desk[desk.length - 1] = max; }
+        tStops = tidy(desk);
         return tStops;
       }
 
@@ -2849,7 +2849,7 @@ html.is-resizing{scroll-behavior:auto!important}
       if (Math.abs(dist) < 2) { return; }
       if (animating) { return; }
       animating = true;
-      var duration = Math.min(520, 320 + Math.abs(dist) * 0.12);
+      var duration = Math.min(440, 280 + Math.abs(dist) * 0.10);
       var start = performance.now();
       function step(now) {
         var p = Math.min(1, (now - start) / duration);
@@ -2921,7 +2921,7 @@ html.is-resizing{scroll-behavior:auto!important}
     window.addEventListener('wheel', function (e) {
       if (e.ctrlKey) { return; }
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) { return; }
-      if (!enabled()) { return; }
+      if (!wheelOn()) { return; }
 
       var list = pages();
       var index = nearest();
@@ -2944,7 +2944,7 @@ html.is-resizing{scroll-behavior:auto!important}
 
     document.addEventListener('keydown', function (e) {
       if (e.altKey || e.ctrlKey || e.metaKey) { return; }
-      if (!enabled()) { return; }
+      if (!wheelOn()) { return; }
       var list = pages();
       var index = nearest();
 
