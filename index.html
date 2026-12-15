@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.35';window.__MT_BUILD='2026-12-15 20:20';</script>
+<script>window.__MT_VER='13.35';window.__MT_BUILD='2026-12-15 21:55';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -717,7 +717,7 @@ aria-haspopup="true" aria-controls="bgm-panel" aria-label="背景音乐">
 <div class="footer__base">
 <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
 <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-<span class="live"><i aria-hidden="true"></i>ONLINE · v13.14 · 2026.12</span>
+<span class="live" id="verBadge"><i aria-hidden="true"></i>ONLINE · v13.35 · 2026.12</span>
 </div>
 </footer>
 
@@ -2552,6 +2552,7 @@ else { go(); }
   setTimeout(apply, 700);
 })();
 </script>
+<script>(function(){try{var b=document.getElementById('verBadge');if(b&&typeof __MT_VER!=="undefined"){b.innerHTML=b.innerHTML.replace(/v\d+(?:\.\d+)+/,"v"+__MT_VER);}}catch(e){}})();</script>
 </body>
 </html>
 
