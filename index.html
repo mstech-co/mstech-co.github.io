@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.39';window.__MT_BUILD='2026-12-16 00:18';</script>
+<script>window.__MT_VER='13.40';window.__MT_BUILD='2026-12-16 10:35';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -33,6 +33,7 @@ html.is-first .reveal{transition:none!important}
 .view .hero{gap:18px}
 .screen{min-height:calc(100svh - var(--hdr))!important}
 section.screen.mt-np{min-height:calc(100svh - var(--hdr))!important;padding:64px 0 18px}
+
 section.screen.mt-np>.wrap{justify-content:center}
 .screen[data-np-hide="1"]{display:none!important}
 }
@@ -99,6 +100,134 @@ section.screen.mt-np>.wrap{justify-content:center}
 }
 
 
+/* v13.40 手机端紧凑排版：先压内容，不拆语义块 */
+@media (max-width:639px){
+.screen{padding:66px 0 22px}
+.ph{padding-bottom:10px;margin-bottom:12px}
+.ph .k{margin-bottom:6px;font-size:9px}
+.ph h2{font-size:21px;line-height:1.28}
+.ph__r{font-size:11.6px;line-height:1.6}
+.scope{padding:8px 0}
+.scope a{font-size:11.5px;padding:0 9px}
+.bulletin{padding:12px 14px;border-radius:12px;margin-top:10px}
+.bulletin__grid{padding-top:10px;gap:14px}
+.bulletin__mast{padding-bottom:8px}
+.bl__title{font-size:16.5px;line-height:1.42}
+.bl__text{font-size:11.4px;line-height:1.7;margin-top:8px}
+.bl__text p+p{margin-top:6px}
+.bl-list li{padding:8px 0}
+.bl-list h4{font-size:11.8px;line-height:1.45}
+.bl-list p{font-size:10.6px;line-height:1.6;margin-top:3px}
+.cases__head{padding-bottom:8px;margin-bottom:10px}
+.cases__title{font-size:19px}
+.cases__grid{gap:8px}
+.case{padding:12px;border-radius:10px}
+.case h3{font-size:12.6px;line-height:1.45}
+.case p{font-size:10.6px;line-height:1.6;margin-top:6px}
+.case__foot{padding-top:9px}
+.case__metric{font-size:13px}
+.stats{margin-top:10px}
+.stat{padding:8px 0}
+.stat b{font-size:19px}
+.stat span{font-size:10px}
+.svc{gap:8px}
+.svc__row{padding:12px 13px;border-radius:10px}
+.svc__title{font-size:15px}
+.svc__desc{font-size:11.6px;line-height:1.65;margin-top:5px}
+.svc__pts{margin-top:8px;padding-top:8px;gap:4px 10px}
+.svc__pts span{font-size:9.6px}
+.block{margin-top:12px}
+.flow{margin-top:8px}
+.flow__step{padding-top:8px}
+.flow__title{font-size:12px}
+.flow__desc{font-size:9.8px;line-height:1.55}
+.cta{margin-top:10px;padding-top:8px}
+.cta p{font-size:11.4px;line-height:1.55}
+.about__text p{font-size:11.8px;line-height:1.72}
+.about__text p+p{margin-top:9px}
+.about__tags{margin-top:10px}
+.ways{padding-top:10px;margin-top:14px}
+.way{padding-bottom:8px}
+.way__t{font-size:12.2px}
+.way__d{font-size:10.6px;line-height:1.55}
+.meta-row{margin-top:12px;padding-top:10px}
+.meta-row>div{padding:8px 0!important}
+.meta-row span{font-size:11.4px}
+}
+@media (max-width:639px){
+.bulletin{padding:10px 12px}
+.bl__title{font-size:15.5px;line-height:1.38}
+.bl__text{font-size:10.8px;line-height:1.62;margin-top:6px}
+.bl__foot{margin-top:9px;padding-top:7px}
+.bl-list li{padding:6px 0}
+.bl-list h4{font-size:11.2px}
+.bl-list p{font-size:10.2px;line-height:1.55}
+.bl-item__meta{font-size:9px}
+.case{padding:10px}
+.case h3{font-size:12.2px}
+.case p{font-size:10.2px;line-height:1.55;margin-top:5px}
+.case__tags span{font-size:9px;padding:2px 6px}
+.cases__grid{gap:7px}
+.stats{margin-top:8px}
+.stat{padding:7px 0}
+.stat b{font-size:18px}
+.stat span{font-size:9.8px}
+.scope{padding:6px 0}
+.scope a{font-size:11px;padding:0 8px}
+.svc__row{padding:10px 12px}
+.svc__title{font-size:14.4px}
+.svc__desc{font-size:11.2px;line-height:1.6;margin-top:4px}
+.svc__pts{margin-top:6px;padding-top:6px}
+.svc__pts span{font-size:9.2px}
+.flow__desc{font-size:9.4px;line-height:1.5}
+}
+
+@media (max-width:639px){
+.bl__text{font-size:10.4px;line-height:1.58}
+.bl-list p{font-size:9.8px;line-height:1.52}
+.bl-list li{padding:5px 0}
+.bulletin{margin-top:6px}
+.case{padding:9px}
+.case h3{font-size:11.8px}
+.case p{font-size:9.9px}
+.stat{padding:6px 0}
+.stat span{font-size:9.4px}
+.svc__row{padding:9px 11px}
+.svc__desc{font-size:10.9px;line-height:1.56}
+}
+
+@media (max-width:639px){
+.bl__text{font-size:10.1px;line-height:1.55;margin-top:5px}
+.bl-list li{padding:4px 0}
+.case h3{font-size:11.4px}
+.stats .stat span{font-size:9px}
+}
+@media (min-width:641px) and (max-width:999px){
+.ph{padding-bottom:12px;margin-bottom:16px}
+.ph h2{font-size:26px}
+.svc{gap:10px}
+.svc__row{padding:16px 18px}
+.svc__title{font-size:16px}
+.svc__desc{font-size:12.2px;line-height:1.7;margin-top:7px}
+.svc__pts{margin-top:10px;padding-top:9px}
+.svc__pts span{font-size:10px}
+.block{margin-top:14px}
+.flow__step{padding-top:10px}
+.cta{margin-top:12px;padding-top:10px}
+}
+
+@media (max-width:639px){
+.bl__text{margin-top:4px}
+.case p{margin-top:4px}
+.stats{margin-top:6px}
+.case__foot{padding-top:7px}
+}
+
+@media (max-width:639px){
+.bulletin__grid{padding-top:8px}
+.bl-list p{line-height:1.5}
+.bulletin__mast{padding-bottom:6px}
+}
 </script></style>
 <script>document.documentElement.className=document.documentElement.className.replace("no-js","js");</script>
 <style id="mst-pg-touch">
@@ -112,6 +241,7 @@ section.screen.mt-np>.wrap{justify-content:center}
   .pg-dots button.is-on{height:26px}
 }
 </style>
+
 </head>
 <body>
 <div id="boot" role="status" aria-label="MSTech 正在启动">
@@ -732,7 +862,7 @@ aria-haspopup="true" aria-controls="bgm-panel" aria-label="背景音乐">
 <div class="footer__base">
 <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
 <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-<span class="live" id="verBadge"><i aria-hidden="true"></i>ONLINE · v13.39 · 2026.12</span>
+<span class="live" id="verBadge"><i aria-hidden="true"></i>ONLINE · v13.40 · 2026.12</span>
 </div>
 </footer>
 
@@ -828,25 +958,9 @@ a.classList.toggle('is-active', a.getAttribute('data-go') === next);
 
 /* v13.39 窄屏结构重排：把过高的 .screen 按可视高度拆成多个"整屏"段。
    只在 <=999px 生效；桌面端完全不动，且可逆（回到宽屏自动还原）。 */
-function mtGap() { return 16; }
-
-function mtGroups(els, cap, depth, host) {
-  var out = [], cur = [], acc = 0, GAP = 16;
-  for (var i = 0; i < els.length; i++) {
-    var e = els[i];
-    var h = e.getBoundingClientRect().height;
-    if (h > cap && depth < 3 && e.children && e.children.length >= 2) {
-      if (cur.length) { out.push({ host: host, items: cur }); cur = []; acc = 0; }
-      var inner = mtGroups([].slice.call(e.children), cap, depth + 1, e);
-      for (var q = 0; q < inner.length; q++) { out.push(inner[q]); }
-      continue;
-    }
-    var need = h + (cur.length ? GAP : 0);
-    if (cur.length && acc + need > cap) { out.push({ host: host, items: cur }); cur = []; acc = 0; need = h; }
-    cur.push(e); acc += need;
-  }
-  if (cur.length) { out.push({ host: host, items: cur }); }
-  return out;
+function mtSplittable(el) {
+  if (!el || !el.classList) { return false; }
+  return el.classList.contains('svc') || el.classList.contains('cases') || el.classList.contains('cases__grid');
 }
 
 function mtNarrowSplit() {
@@ -858,80 +972,94 @@ function mtNarrowSplit() {
   document.body.appendChild(probe);
   var avail = Math.round(probe.getBoundingClientRect().height);
   probe.parentNode.removeChild(probe);
-  if (!avail || avail < 200) { avail = Math.round((window.innerHeight || 800) - 64); }
-  if (avail < 300) { return; }
+  if (!avail || avail < 200) { return; }
   if (!window.__mtNpMoves) { window.__mtNpMoves = []; }
-  [].slice.call(act.querySelectorAll('.mt-np')).forEach(function (sec) { sec.style.minHeight = ''; });
   act.setAttribute('data-np-view', '1');
+
   var screens = [].slice.call(act.querySelectorAll('.screen'));
   for (var si = 0; si < screens.length; si++) {
     var sc = screens[si];
-    if (sc.getAttribute('data-np-src') || sc.getAttribute('data-np-made')) { continue; }
+    if (sc.getAttribute('data-np-src') || sc.classList.contains('mt-np')) { continue; }
     var wrap = sc.querySelector('.wrap');
-    if (!wrap || wrap.children.length < 1) { continue; }
-    if (sc.querySelector('.card-stage') || sc.className.indexOf('screen--one') > -1) { continue; }
+    if (!wrap) { continue; }
+    if (sc.querySelector('.card-stage')) { continue; }
+
+    /* 组织拆分单位：可切容器按卡片切，其余整块不可切 */
+    var units = [];
     var kids = [].slice.call(wrap.children);
-    var cap = avail * 0.94;
-    var hostBase = null;
-    /* 只有一个超高的包裹层时，直接拆它的子级（如 cases 整块） */
-    if (kids.length === 1 && kids[0].getBoundingClientRect().height > cap && kids[0].children.length >= 2) {
-      hostBase = kids[0];
-      kids = [].slice.call(hostBase.children);
+    for (var ki = 0; ki < kids.length; ki++) {
+      var ch = kids[ki];
+      if (ch.getBoundingClientRect().height <= 4) { continue; }
+      if (mtSplittable(ch) && ch.children.length >= 2) {
+        var subs = [].slice.call(ch.children);
+        for (var sj = 0; sj < subs.length; sj++) {
+          if (subs[sj].getBoundingClientRect().height <= 4) { continue; }
+          units.push({ el: subs[sj], shell: ch.className });
+        }
+      } else {
+        units.push({ el: ch, shell: null });
+      }
     }
-    kids = kids.filter(function (el) { return el.getBoundingClientRect().height > 4; });
+    if (units.length < 2) { continue; }
     var total = 0;
-    for (var k = 0; k < kids.length; k++) { total += kids[k].getBoundingClientRect().height; }
-    if (total <= avail * 0.96) { continue; }
-    var groups = mtGroups(kids, cap, hostBase ? 1 : 0, hostBase);
-    if (groups.length < 2) { continue; }
-    /* 合并过短的分组，避免出现只有一两行的一页 */
+    for (var ui = 0; ui < units.length; ui++) { total += units[ui].el.getBoundingClientRect().height; }
+    /* 只超一点点就不拆，避免把一段切成两个半空页 */
+    if (total <= avail * 1.06) { continue; }
+
+    var cap = avail * 0.96, GAP = 16;
+    var groups = [], cur = [], acc = 0;
+    for (var gi = 0; gi < units.length; gi++) {
+      var u = units[gi], uh = u.el.getBoundingClientRect().height;
+      if (cur.length && acc + GAP + uh > cap) { groups.push(cur); cur = []; acc = 0; }
+      cur.push(u);
+      acc += (cur.length > 1 ? GAP : 0) + uh;
+    }
+    if (cur.length) { groups.push(cur); }
+    /* 合并过矮的组，避免出现只剩一两行的一页 */
     var merged = [];
-    for (var gi = 0; gi < groups.length; gi++) {
-      var grp = groups[gi], gh = 0;
-      for (var gk = 0; gk < grp.items.length; gk++) { gh += grp.items[gk].getBoundingClientRect().height; }
+    for (var mi = 0; mi < groups.length; mi++) {
+      var grp = groups[mi], gh = 0;
+      for (var gj = 0; gj < grp.length; gj++) { gh += grp[gj].el.getBoundingClientRect().height + (gj ? GAP : 0); }
       if (merged.length) {
         var prev = merged[merged.length - 1];
-        if (prev.host === grp.host && prev.h + 16 + gh <= cap) { prev.items = prev.items.concat(grp.items); prev.h += 16 + gh; continue; }
-        if (prev.h < cap * 0.58 && prev.h + 16 + gh <= cap * 1.06) { prev.items = prev.items.concat(grp.items); prev.h += 16 + gh; continue; }
+        if (prev.h < cap * 0.55 && prev.h + GAP + gh <= avail * 1.08) {
+          prev.items = prev.items.concat(grp); prev.h += GAP + gh; continue;
+        }
       }
-      merged.push({ host: grp.host, items: grp.items.slice(), h: gh });
+      merged.push({ items: grp.slice(), h: gh });
     }
     groups = merged;
     if (groups.length < 2) { continue; }
+
     sc.setAttribute('data-np-src', '1');
     var parent = sc.parentNode;
-    var lastCls = sc.className;
     for (var g = 0; g < groups.length; g++) {
-      var grp = groups[g];
       var sec = document.createElement('section');
-      var cls = 'screen mt-np';
-      if (g === groups.length - 1) {
-        if (lastCls.indexOf('screen--last') > -1) { cls += ' screen--last'; }
-        if (lastCls.indexOf('screen--tail') > -1) { cls += ' screen--tail'; }
-      }
-      sec.className = cls;
+      sec.className = 'screen mt-np';
       sec.setAttribute('data-np-made', '1');
-
       var w = document.createElement('div');
       w.className = wrap.className;
       w.setAttribute('data-np-wrap', '1');
-      var root = w;
-      if (grp.host) {
-        var shell = document.createElement(grp.host.tagName.toLowerCase());
-        shell.className = grp.host.className;
-        shell.setAttribute('data-np-shell', '1');
-        w.appendChild(shell);
-        root = shell;
-      }
-      for (var it = 0; it < grp.items.length; it++) {
-        var mv = grp.items[it];
-        if (!window.__mtNpMoves) { window.__mtNpMoves = []; }
-        window.__mtNpMoves.push({ el: mv, parent: mv.parentNode });
-        root.appendChild(mv);
-      }
       sec.appendChild(w);
+      var root = w, rootCls = null;
+      var git = groups[g].items || groups[g];
+      for (var it = 0; it < git.length; it++) {
+        var item = git[it];
+        if (item.shell) {
+          if (rootCls !== item.shell) {
+            var shell = document.createElement('div');
+            shell.className = item.shell;
+            shell.setAttribute('data-np-shell', '1');
+            w.appendChild(shell);
+            root = shell; rootCls = item.shell;
+          }
+        } else {
+          root = w; rootCls = null;
+        }
+        window.__mtNpMoves.push({ el: item.el, parent: item.el.parentNode });
+        root.appendChild(item.el);
+      }
       parent.insertBefore(sec, sc);
-
     }
     sc.setAttribute('data-np-hide', '1');
     sc.style.display = 'none';
