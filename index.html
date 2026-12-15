@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.40';window.__MT_BUILD='2026-12-16 10:35';</script>
+<script>window.__MT_VER='13.40';window.__MT_BUILD='2026-12-16 11:10';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -1617,9 +1617,32 @@ return out;
 为什么不像桌面那样直接按小节位置：手机上一节常常只有半屏高（.screen 在
 窄屏改成 min-height:0），直接按小节切会变成"这一下翻 174px、下一 844px"，
 手感忽大忽小；也会因为某些节比一屏还高，中间那段永远落不到。 */
+/* v13.40：窄屏按"整段一屏"重排后，停靠点 = 每段顶边（段比一屏高时补一个段底对齐点） */
+function npStops(vh, max, view, hdrH) {
+if (typeof hdrH !== 'number') { hdrH = header ? Math.round(header.offsetHeight) : 0; }
+var per = [0];
+[].slice.call(view.querySelectorAll('.screen')).forEach(function (el) {
+var cs = window.getComputedStyle(el);
+if (cs.display === 'none') { return; }
+var r = el.getBoundingClientRect();
+if (r.height < 24) { return; }
+var t = Math.round(docTop(el)) - hdrH, h = Math.round(r.height);
+if (t > 12 && t < max - 12) { per.push(t); }
+if (h > vh * 1.02) { var b2 = t + h - vh; if (b2 > 12 && b2 < max - 12) { per.push(b2); } }
+});
+per = per.sort(function (a, b) { return a - b; });
+var out = [0];
+per.forEach(function (v) { if (v - out[out.length - 1] > 40) { out.push(v); } });
+if (out[out.length - 1] !== max) { out.push(max); }
+return out;
+}
+
 function touchStops(vh, max, view) {
 if (max <= 1) { return [0]; }
 var hdrH = header ? Math.round(header.offsetHeight) : 0;
+/* v13.40：窄屏已按"整段一屏"重排时，停靠点直接取每段顶边，
+   这样翻一页就是一整段，不会再出现半页 */
+if (window.innerWidth <= 999 && view) { return npStops(vh, max, view, hdrH); }
 var sel = '.screen, .wrap > *, .hero, .hero__actions, .console, .svc__row, ' +
 '.card, .about__blk, .brief, .meta-row, .footer, .cases__grid > *';
 var tops = [], bots = [], boxes = [];
@@ -1687,6 +1710,7 @@ for (var _z = 0; _z < (view ? view.querySelectorAll('.wrap').length : 0); _z++) 
 var _w = view.querySelectorAll('.wrap')[_z];
 if (_w && _w.__mtz) { _w.style.zoom = ''; _w.style.width = ''; _w.__mtz = 0; }
 }
+if (window.innerWidth <= 999 && view) { return npStops(vh, max, view); }
 if (touchOn()) { return tidyStops(touchStops(vh, max, view), max); }
 
 /* 首页这类分屏页：直接取真实元素位置（与电脑端同一套），
