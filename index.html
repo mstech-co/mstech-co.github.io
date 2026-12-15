@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.39';window.__MT_BUILD='2026-12-16 00:05';</script>
+<script>window.__MT_VER='13.39';window.__MT_BUILD='2026-12-16 00:18';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -32,7 +32,7 @@ html.is-first .reveal{transition:none!important}
 .view .hero>.console .console__body{padding:14px 16px}
 .view .hero{gap:18px}
 .screen{min-height:calc(100svh - var(--hdr))!important}
-section.screen.mt-np{min-height:0;padding:64px 0 18px}
+section.screen.mt-np{min-height:calc(100svh - var(--hdr))!important;padding:64px 0 18px}
 section.screen.mt-np>.wrap{justify-content:center}
 .screen[data-np-hide="1"]{display:none!important}
 }
@@ -853,17 +853,15 @@ function mtNarrowSplit() {
   if (window.innerWidth > 999) { mtNarrowRestore(); return; }
   var act = document.querySelector('.view.is-active');
   if (!act) { return; }
-  var hh = (typeof header !== 'undefined' && header) ? Math.round(header.offsetHeight) : 0;
-  if (!hh || hh > 120) { hh = 58; }
-  var vp = Math.round(document.documentElement.clientHeight || window.innerHeight || 0);
-  var avail = vp - hh;
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;visibility:hidden;height:calc(100svh - var(--hdr))';
+  document.body.appendChild(probe);
+  var avail = Math.round(probe.getBoundingClientRect().height);
+  probe.parentNode.removeChild(probe);
+  if (!avail || avail < 200) { avail = Math.round((window.innerHeight || 800) - 64); }
   if (avail < 300) { return; }
   if (!window.__mtNpMoves) { window.__mtNpMoves = []; }
-  [].slice.call(act.querySelectorAll('.mt-np')).forEach(function (sec) {
-    var w = sec.querySelector('[data-np-wrap]');
-    sec.style.minHeight = avail + 'px';
-    if (w) { var real = Math.round(w.scrollHeight + 82); if (real > avail + 2) { sec.style.minHeight = real + 'px'; } }
-  });
+  [].slice.call(act.querySelectorAll('.mt-np')).forEach(function (sec) { sec.style.minHeight = ''; });
   act.setAttribute('data-np-view', '1');
   var screens = [].slice.call(act.querySelectorAll('.screen'));
   for (var si = 0; si < screens.length; si++) {
@@ -913,7 +911,7 @@ function mtNarrowSplit() {
       }
       sec.className = cls;
       sec.setAttribute('data-np-made', '1');
-      sec.style.minHeight = avail + 'px';
+
       var w = document.createElement('div');
       w.className = wrap.className;
       w.setAttribute('data-np-wrap', '1');
@@ -933,8 +931,7 @@ function mtNarrowSplit() {
       }
       sec.appendChild(w);
       parent.insertBefore(sec, sc);
-      var realH = Math.round(sec.scrollHeight);
-      if (realH > avail + 2) { sec.style.minHeight = realH + 'px'; }
+
     }
     sc.setAttribute('data-np-hide', '1');
     sc.style.display = 'none';
