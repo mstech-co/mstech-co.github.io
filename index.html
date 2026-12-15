@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.41';window.__MT_BUILD='2026-12-16 13:20';</script>
+<script>window.__MT_VER='13.42';window.__MT_BUILD='2026-12-16 01:30';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -862,7 +862,7 @@ aria-haspopup="true" aria-controls="bgm-panel" aria-label="背景音乐">
 <div class="footer__base">
 <span>© 2026 MSTech · <span data-zh>沐氏文电科技团队</span><span data-en>Mushi Wendian Tech Team</span></span>
 <span>WINDOWS / DEPLOY / TOOLCHAIN / OPS</span>
-<span class="live" id="verBadge"><i aria-hidden="true"></i>ONLINE · v13.41 · 2026.12</span>
+<span class="live" id="verBadge"><i aria-hidden="true"></i>ONLINE · v13.42 · 2026.12</span>
 </div>
 </footer>
 
@@ -960,7 +960,24 @@ a.classList.toggle('is-active', a.getAttribute('data-go') === next);
    只在 <=999px 生效；桌面端完全不动，且可逆（回到宽屏自动还原）。 */
 function mtSplittable(el) {
   if (!el || !el.classList) { return false; }
-  return el.classList.contains('svc') || el.classList.contains('cases') || el.classList.contains('cases__grid');
+  return el.classList.contains('svc') || el.classList.contains('cases') ||
+         el.classList.contains('cases__grid') || el.classList.contains('hero') ||
+         el.classList.contains('bulletin') || el.classList.contains('bulletin__grid');
+}
+
+/* 把容器递归摊平成可独立成屏的单元，保留每层的 shell class 以便还原 */
+function mtFlatten(el, shellCls, depth, out) {
+  if (!el || !el.children) { return; }
+  if (depth > 2 || !mtSplittable(el) || el.children.length < 2) {
+    out.push({ el: el, shell: shellCls });
+    return;
+  }
+  var shell = el.className;
+  for (var i = 0; i < el.children.length; i++) {
+    var c = el.children[i];
+    if (c.getBoundingClientRect().height <= 4) { continue; }
+    mtFlatten(c, shell && !shellCls ? shell : (shellCls || shell), depth + 1, out);
+  }
 }
 
 function mtNarrowSplit() {
@@ -991,39 +1008,46 @@ function mtNarrowSplit() {
       var ch = kids[ki];
       if (ch.getBoundingClientRect().height <= 4) { continue; }
       if (mtSplittable(ch) && ch.children.length >= 2) {
-        var subs = [].slice.call(ch.children);
-        for (var sj = 0; sj < subs.length; sj++) {
-          if (subs[sj].getBoundingClientRect().height <= 4) { continue; }
-          units.push({ el: subs[sj], shell: ch.className });
-        }
+        mtFlatten(ch, null, 1, units);
       } else {
         units.push({ el: ch, shell: null });
       }
     }
     if (units.length < 2) { continue; }
-    var total = 0;
-    for (var ui = 0; ui < units.length; ui++) { total += units[ui].el.getBoundingClientRect().height; }
-    /* 只超一点点就不拆，避免把一段切成两个半空页 */
-    if (total <= avail * 1.06) { continue; }
-
-    var cap = avail * 0.96, GAP = 16;
-    var groups = [], cur = [], acc = 0;
-    for (var gi = 0; gi < units.length; gi++) {
-      var u = units[gi], uh = u.el.getBoundingClientRect().height;
-      if (cur.length && acc + GAP + uh > cap) { groups.push(cur); cur = []; acc = 0; }
-      cur.push(u);
-      acc += (cur.length > 1 ? GAP : 0) + uh;
+    /* 用真实几何量每一块的占位（含 margin / gap），只按自身高度求和会低估 → 切完仍溢出 */
+    var wr = wrap.getBoundingClientRect();
+    var ws = getComputedStyle(wrap);
+    var wPadT = parseFloat(ws.paddingTop) || 0, wPadB = parseFloat(ws.paddingBottom) || 0;
+    for (var ui = 0; ui < units.length; ui++) {
+      var ru = units[ui].el.getBoundingClientRect();
+      units[ui].t = ru.top - wr.top - wPadT;
+      units[ui].b = ru.bottom - wr.top - wPadT;
     }
-    if (cur.length) { groups.push(cur); }
+    var cst = getComputedStyle(sc);
+    var padY = (parseFloat(cst.paddingTop) || 0) + (parseFloat(cst.paddingBottom) || 0);
+    var room = avail - padY - wPadT - wPadB;
+    var contentH = units[units.length - 1].b - units[0].t;
+    /* 只超一点点就不拆，避免把一段切成两个半空页 */
+    if (contentH <= room * 1.005) { continue; }
+
+    var cap = room * 0.99;
+    var groups = [], cur = [units[0]], startTop = units[0].t;
+    for (var gi = 1; gi < units.length; gi++) {
+      if (units[gi].b - startTop > cap) { groups.push(cur); cur = [units[gi]]; startTop = units[gi].t; }
+      else { cur.push(units[gi]); }
+    }
+    groups.push(cur);
     /* 合并过矮的组，避免出现只剩一两行的一页 */
     var merged = [];
     for (var mi = 0; mi < groups.length; mi++) {
-      var grp = groups[mi], gh = 0;
-      for (var gj = 0; gj < grp.length; gj++) { gh += grp[gj].el.getBoundingClientRect().height + (gj ? GAP : 0); }
+      var grp = groups[mi];
+      var gh = grp[grp.length - 1].b - grp[0].t;
       if (merged.length) {
         var prev = merged[merged.length - 1];
-        if (prev.h < cap * 0.55 && prev.h + GAP + gh <= avail * 1.08) {
-          prev.items = prev.items.concat(grp); prev.h += GAP + gh; continue;
+        var combine = grp[grp.length - 1].b - prev.items[0].t;
+        /* 前一组太矮，或本组太矮（半页尾巴），能塞回去就塞回去 */
+        if ((prev.h < cap * 0.55 || gh < cap * 0.5) && combine <= room * 1.005) {
+          prev.items = prev.items.concat(grp); prev.h = combine; continue;
         }
       }
       merged.push({ items: grp.slice(), h: gh });
@@ -2882,7 +2906,8 @@ else { go(); }
 <script>(function(){try{var b=document.getElementById('verBadge');if(b&&typeof __MT_VER!=="undefined"){b.innerHTML=b.innerHTML.replace(/v\d+(?:\.\d+)+/,"v"+__MT_VER);}}catch(e){}})();</script>
 <style id="mst-enfix">
 @media (max-width:999px){
-#view-home .screen,#view-services .screen,#view-about .screen{justify-content:center!important;padding-top:26px!important;padding-bottom:22px!important}
+#view-home .screen,#view-services .screen,#view-about .screen{justify-content:flex-start!important;padding-top:24px!important;padding-bottom:20px!important}
+#view-home .screen>.wrap,#view-services .screen>.wrap,#view-about .screen>.wrap{justify-content:flex-start!important}
 html[data-lang="en"] #view-home .screen,html[data-lang="en"] #view-services .screen,html[data-lang="en"] #view-about .screen{padding-top:24px!important;padding-bottom:18px!important}
 }
 /* v13.40-1 英文窄屏密度修正：仅手机（<=639px），桌面与中文不受影响 */
@@ -2900,6 +2925,36 @@ html[data-lang="en"] .meta-row{margin-top:10px;padding-top:9px}
 html[data-lang="en"] .meta-row>div{padding:5px 0!important}
 html[data-lang="en"] .meta-row b{margin-bottom:2px}
 html[data-lang="en"] .meta-row span{font-size:11.4px}
+}
+@media (max-width:639px){
+#view-services .svc__row{padding:20px 16px 18px}
+#view-services .block{margin-top:34px}
+#view-services .flow__step{padding:16px 0 0}
+#view-services .flow__step:nth-child(n+3){padding-top:16px}
+#view-services .cta{margin-top:40px;padding:20px 16px 18px;border:1px solid var(--line-2);border-radius:14px;background:var(--panel-grad);gap:14px}
+#view-services .cta p{font-size:12.4px;line-height:1.75}
+#view-services .cta__link{display:inline-flex;align-items:center;justify-content:center;width:100%;height:42px;border-radius:9px;background:rgba(63,233,192,.1);border:1px solid rgba(63,233,192,.34);color:var(--acc);font-size:13px;letter-spacing:.02em}
+#view-services .cta__link i{font-size:14px}
+}
+@media (max-width:639px){
+html[data-lang="en"] #view-services .svc__title{font-size:12.8px}
+html[data-lang="en"] #view-services .svc__row{padding:12px 14px 11px}
+html[data-lang="en"] #view-services .svc__desc{font-size:11.1px;line-height:1.62;margin-top:5px}
+html[data-lang="en"] #view-services .svc__pts{margin-top:7px;padding-top:7px;gap:4px}
+html[data-lang="en"] #view-services .svc__pts span{font-size:9.4px;padding:2px 7px}
+html[data-lang="en"] #view-services .block{margin-top:15px}
+html[data-lang="en"] #view-services .flow__step{padding:9px 0 0}
+html[data-lang="en"] #view-services .flow__step:nth-child(n+3){padding-top:9px}
+html[data-lang="en"] #view-services .flow__title{font-size:12.2px;margin-bottom:2px}
+html[data-lang="en"] #view-services .flow__desc{font-size:10px;line-height:1.42}
+html[data-lang="en"] #view-services .cta{margin-top:15px;padding:12px 13px 12px;gap:10px}
+html[data-lang="en"] #view-services .cta p{font-size:11.4px;line-height:1.6}
+html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
+}
+</style>
+<style id="mst-np-polish">
+@media (max-width:999px){
+  .hero__strip{display:none!important}
 }
 </style>
 </body>
