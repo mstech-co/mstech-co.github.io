@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.44';window.__MT_BUILD='2026-12-16 09:40';</script>
+<script>window.__MT_VER='13.45';window.__MT_BUILD='2026-12-16 10:20';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -1170,6 +1170,9 @@ function mtNarrowSplit() {
     var total = units[units.length - 1].b - units[0].t;
     if (total <= room + 2) { continue; }                 /* 一屏装得下：交给贴边兜底 */
 
+    /* 单模块整屏：只有一块内容时绝不切开，靠压间距 / 等比缩放装进一屏 */
+    if (units.length === 1) { continue; }
+
     /* 只在单块本身超屏时切 */
     var flat = [];
     for (var ui = 0; ui < units.length; ui++) { mtNpCut(units[ui], room, flat, 1); }
@@ -1301,7 +1304,7 @@ function mtNarrowSplit() {
     }
     if (sp > room) {
       /* 压间距仍差一点的极短屏：整屏等比缩到刚好放下（等比，不拉伸、不变形） */
-      var z = Math.max(0.88, (room - 2) / sp);
+      var z = Math.max(0.80, (room - 2) / sp);
       vw.style.zoom = z.toFixed(4);
       vw.style.width = (100 / z).toFixed(3) + '%';
       window.__mtNpQ.push({ zoomEl: vw });
