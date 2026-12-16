@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.45';window.__MT_BUILD='2026-12-16 10:20';</script>
+<script>window.__MT_VER='13.46';window.__MT_BUILD='2026-12-16 12:20';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -1002,7 +1002,7 @@ function mtNpSqueeze(w, t) {
     }
     w.__mtNpItems = items;
   }
-  var km = 0.62 * t, kp = 0.46 * t;   /* margin 最多压 62%，padding 最多压 46% */
+  var km = 0.72 * t, kp = 0.55 * t;   /* margin 最多压 72%，padding 最多压 55% */
   for (var j = 0; j < items.length; j++) {
     var c = items[j];
     if (c.vm) { c.e.style.setProperty('margin-top', (c.vm * (1 - km)).toFixed(2) + 'px', 'important'); }
@@ -1284,6 +1284,11 @@ function mtNarrowSplit() {
     if (!did) { break; }
   }
 
+  /* v13.46：拆出来的屏里，.reveal 元素因为被搬了家，IntersectionObserver 可能不再触发，
+     会停在 opacity:0 / translateY(10px) —— 表现就是"整页没字"或者"整体偏下几像素"。
+     窄屏分屏完成后统一置为已入场。 */
+  [].slice.call(act.querySelectorAll('.reveal')).forEach(function (el) { el.classList.add('is-in'); });
+
   /* 收尾3：贴边 + 逐档压间距，让略超一屏的整块干净装进一屏 */
   var vs3 = visList();
   for (var q3 = 0; q3 < vs3.length; q3++) {
@@ -1295,23 +1300,37 @@ function mtNarrowSplit() {
     var pad = sp <= avail - 22 ? 6 : 0;
     vs.style.setProperty('padding-top', pad + 'px', 'important');
     vs.style.setProperty('padding-bottom', pad + 'px', 'important');
-    if (sp <= room) { continue; }
+    /* 目标就是"整屏可视高度"，不是再留 16px：先压间距，压到 0 padding 为止 */
+    /* 目标留 10px 安全余量：内容块居中时上下各留 5px，绝不压到下一屏头上 */
+    var goal = avail - 10;
+    if (sp <= goal) { continue; }
     var t = 0;
-    while (sp > room && t < 1) {
-      t += 0.25;
+    while (sp > goal && t < 1) {
+      t += 0.2;
       mtNpSqueeze(vw, t);
       sp = mtNpSpan(vw);
     }
-    if (sp > room) {
-      /* 压间距仍差一点的极短屏：整屏等比缩到刚好放下（等比，不拉伸、不变形） */
-      var z = Math.max(0.80, (room - 2) / sp);
-      vw.style.zoom = z.toFixed(4);
-      vw.style.width = (100 / z).toFixed(3) + '%';
-      window.__mtNpQ.push({ zoomEl: vw });
+    /* v13.46：彻底删掉 zoom 兜底。
+       实测新版 Chrome 里 zoom 会把整块宽度一起缩，正文按更窄的宽度重排 → 反而更高，
+       屏幕被撑出视口，就是"翻上去显示不全"。改用"排版密度档"：只收紧行高与块间距，
+       宽度不动、字号不放大，视觉比例保持，且绝不会横向裁切。 */
+    if (sp > goal) {
+      vw.classList.add('mt-npd');
       sp = mtNpSpan(vw);
     }
-    if (sp > avail) { vs.classList.add('mt-npov'); }
-    if (sp > room) {
+    if (sp > goal) {
+      vw.classList.add('mt-npd2');
+      sp = mtNpSpan(vw);
+    }
+    if (sp > goal && t < 1) {
+      t = 1;
+      mtNpSqueeze(vw, 1);
+      sp = mtNpSpan(vw);
+    }
+    if (sp > avail) {
+      /* 实在装不下（极短屏 + 长内容）：让这块自己长高，npStops 会补一个"块底对齐"停靠点，
+         下半截一定能滚到，且上下都不裁切 */
+      vs.classList.add('mt-npov');
       vs.style.setProperty('padding-top', '0px', 'important');
       vs.style.setProperty('padding-bottom', '0px', 'important');
     }
@@ -1325,6 +1344,8 @@ function mtNarrowRestore() {
   [].slice.call(document.querySelectorAll('.mt-npz,.mt-npov,.mt-npad')).forEach(function (s) {
     s.classList.remove('mt-npz'); s.classList.remove('mt-npov'); s.classList.remove('mt-npad');
   });
+  [].slice.call(document.querySelectorAll('.mt-npd')).forEach(function (s) { s.classList.remove('mt-npd'); });
+  [].slice.call(document.querySelectorAll('.mt-npd2')).forEach(function (s) { s.classList.remove('mt-npd2'); });
   if (!views.length) { return; }
   views.forEach(function (v) {
     var moves = window.__mtNpMoves || [];
@@ -1786,7 +1807,9 @@ return pages();
 }
 function dotsOn() {
 if (dotList().length < 2) { return false; }
-if (TOUCH && touchOn()) { return true; }
+/* v13.46：窄屏（手机 / 平板）不再显示右侧那一列翻页小竖条。
+   它在手机上就是"边上碍眼的滑块"，而且触屏本来就是整屏翻页，不需要这列点。
+   桌面（>999px）保持原样。 */
 return FINE && window.innerWidth > 999;
 }
 function syncDots() {
@@ -1874,22 +1897,34 @@ return out;
 窄屏改成 min-height:0），直接按小节切会变成"这一下翻 174px、下一 844px"，
 手感忽大忽小；也会因为某些节比一屏还高，中间那段永远落不到。 */
 /* v13.40：窄屏按"整段一屏"重排后，停靠点 = 每段顶边（段比一屏高时补一个段底对齐点） */
+/* v13.46：停靠点只认"分屏顶边"，绝不再把文档末尾（页脚下方）当成一页。
+   旧版最后会补一个 max = 文档底，那一页正好把最后一屏切掉一半、下面接页脚，
+   看起来就是"翻上去只显示半页 / 翻不上去"。 */
 function npStops(vh, max, view, hdrH) {
-if (typeof hdrH !== 'number') { hdrH = header ? Math.round(header.offsetHeight) : 0; }
-var per = [0];
+/* 页头滚动后会收缩到 56px，停靠点按收缩后的高度算，翻上去正好贴住页头，不多露一条缝 */
+hdrH = Math.min(typeof hdrH === 'number' ? hdrH : (header ? Math.round(header.offsetHeight) : 0), 56);
+var per = [];
 [].slice.call(view.querySelectorAll('.screen')).forEach(function (el) {
 var cs = window.getComputedStyle(el);
 if (cs.display === 'none') { return; }
 var r = el.getBoundingClientRect();
 if (r.height < 24) { return; }
 var t = Math.round(docTop(el)) - hdrH, h = Math.round(r.height);
-if (t > 12 && t < max - 12) { per.push(t); }
-if (h > vh * 1.02) { var b2 = t + h - vh; if (b2 > 12 && b2 < max - 12) { per.push(b2); } }
+if (t < 0) { t = 0; }
+per.push(t);
+/* 这一块比一屏高（极端短屏才会发生）：补一个"块底对齐"点，保证下半截看得到 */
+if (h > vh + 2) {
+var b2 = t + h - vh;
+if (b2 > t + 8 && b2 <= max) { per.push(b2); }
+}
 });
-per = per.sort(function (a, b) { return a - b; });
+per.sort(function (a, b) { return a - b; });
 var out = [0];
-per.forEach(function (v) { if (v - out[out.length - 1] > 40) { out.push(v); } });
-if (out[out.length - 1] !== max) { out.push(max); }
+per.forEach(function (v) {
+if (v <= out[out.length - 1] + 24) { return; }
+if (v > max) { return; }
+out.push(v);
+});
 return out;
 }
 
@@ -3186,6 +3221,14 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
 </style>
 <style id="mst-np-polish">
 @media (max-width:999px){
+  /* v13.46：窄屏一律不要滚动条。手机浏览器的浮层轨道 + 桌面式 8px 灰条
+     在暗色页面上非常碍眼，是用户说的"边上那个滑块"之一（另一个是右侧翻页小竖条，
+     已在 dotsOn() 里对窄屏关掉）。桌面端保持原样。 */
+  html{scrollbar-width:none!important;scrollbar-gutter:auto!important;overflow-y:auto!important}
+  html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;height:0!important;background:transparent!important}
+  html::-webkit-scrollbar-thumb{background:transparent!important}
+  body{-ms-overflow-style:none}
+  .pg-dots{display:none!important}
   .hero__strip{display:none!important}
   /* R1 页头滚动收缩：整条导航一起缩，而不是只缩 logo */
   .header__inner{transition:transform .32s var(--ease);transform-origin:50% 50%}
@@ -3233,7 +3276,8 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
   @media (max-width:639px){
     .scope{padding:8px 0!important}
     /* 服务页"流程 + CTA"这一屏：把节奏拉开，整屏铺满而不是堆在上半截 */
-    #view-services .block{margin-top:40px!important}
+    /* v13.46：整块一屏后靠"居中"取平衡，不再用 40px 上边距硬顶（会显得上重下轻） */
+    #view-services .block{margin-top:0!important}
     #view-services .flow__step{padding-top:26px!important}
     #view-services .flow__step:nth-child(n+3){padding-top:26px!important}
     #view-services .cta{margin-top:30px!important;padding:22px 16px 20px!important;gap:14px!important}
@@ -3241,6 +3285,87 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
   }
   section.screen.mt-np>.wrap{justify-content:center!important}
   section.screen.mt-np>.wrap>*{flex:0 0 auto!important}
+  /* v13.46：排版密度档。压间距还差一点时给整块挂 .mt-npd，
+     只收紧行高与卡片内留白（宽度、字号总量都不变），比缩放更自然、也绝不横向裁切 */
+  .wrap.mt-npd .bl__title{font-size:16px!important;line-height:1.3!important}
+  .wrap.mt-npd .bl__text p{font-size:11.8px!important;line-height:1.44!important}
+  .wrap.mt-npd .bl-list li{padding:6px 0!important}
+  .wrap.mt-npd .bl-list li h4{font-size:12.4px!important;line-height:1.38!important}
+  .wrap.mt-npd .bl-list li p{font-size:11px!important;line-height:1.4!important}
+  .wrap.mt-npd .case{padding:11px 11px 9px!important}
+  .wrap.mt-npd .case h3{font-size:12.9px!important;line-height:1.4!important}
+  .wrap.mt-npd .case p{font-size:10.9px!important;line-height:1.42!important}
+  .wrap.mt-npd .case__foot{padding-top:8px!important}
+  .wrap.mt-npd .svc__row{padding:12px 11px!important}
+  .wrap.mt-npd .svc__title{font-size:16px!important}
+  .wrap.mt-npd .svc__desc{font-size:11.9px!important;line-height:1.54!important;margin-top:6px!important}
+  .wrap.mt-npd .svc__pts{margin-top:6px!important;padding-top:6px!important}
+  .wrap.mt-npd .about__text p{font-size:12.2px!important;line-height:1.5!important}
+  .wrap.mt-npd .way__d{font-size:11px!important;line-height:1.42!important}
+  .wrap.mt-npd .flow__desc{font-size:10.4px!important;line-height:1.42!important}
+  .wrap.mt-npd .stat b{font-size:19px!important}
+  .wrap.mt-npd .stat span{font-size:10.4px!important}
+  /* v13.46 第二档：只有极窄 + 英文/长文案才用得到，服务线整体再收一档，仍然不改宽度 */
+  .wrap.mt-npd2 .ph{padding-bottom:7px!important;margin-bottom:9px!important}
+  .wrap.mt-npd2 .ph h2{font-size:19px!important;line-height:1.28!important}
+  .wrap.mt-npd2 .ph__r{font-size:10.6px!important;line-height:1.5!important}
+  .wrap.mt-npd2 .svc__row{padding:10px 10px!important}
+  .wrap.mt-npd2 .svc__title{font-size:14.6px!important;line-height:1.3!important}
+  .wrap.mt-npd2 .svc__desc{font-size:11px!important;line-height:1.42!important;margin-top:5px!important}
+  .wrap.mt-npd2 .svc__pts{margin-top:5px!important;padding-top:5px!important;gap:3px!important}
+  .wrap.mt-npd2 .svc__pts span{font-size:9.6px!important}
+  .wrap.mt-npd2 .svc__row{padding:8px 9px!important}
+  .wrap.mt-npd2 .svc__desc{line-height:1.36!important}
+  .wrap.mt-npd2 .ph{padding-bottom:5px!important;margin-bottom:7px!important}
+  .wrap.mt-npd2 .ph .k{font-size:8.4px!important;margin-bottom:4px!important}
+  .wrap.mt-npd2 .ph h2{font-size:17px!important;line-height:1.26!important}
+  .wrap.mt-npd2 .ph__r{font-size:10px!important;line-height:1.44!important}
+  .wrap.mt-npd2 .svc__desc{font-size:10.5px!important;line-height:1.34!important}
+  .wrap.mt-npd2 .svc__title{font-size:14px!important}
+  .wrap.mt-npd2 .bl__title{font-size:15px!important}
+  .wrap.mt-npd2 .bl__text p{font-size:11.2px!important;line-height:1.42!important}
+  .wrap.mt-npd2 .bl-list li{padding:5px 0!important}
+  .wrap.mt-npd2 .bl-list li h4{font-size:11.9px!important;line-height:1.34!important}
+  .wrap.mt-npd2 .bl-list li p{font-size:10.6px!important;line-height:1.36!important}
+  .wrap.mt-npd2 .case h3{font-size:12.4px!important}
+  .wrap.mt-npd2 .case p{font-size:10.4px!important;line-height:1.38!important}
+  .wrap.mt-npd2 .about__text p{font-size:11.8px!important;line-height:1.46!important}
+  .wrap.mt-npd2 .way__t{font-size:12px!important}
+  .wrap.mt-npd2 .way__d{font-size:10.4px!important;line-height:1.38!important}
+  .wrap.mt-npd2 .flow__desc{font-size:9.8px!important;line-height:1.38!important}
+  /* v13.46：矮屏（≤730px 高，如 375×667 / 390×664 / 小屏安卓）再降一档字号与行高，
+     让"简报 / 案例 / 关于"这类整块内容靠排版就装进一屏，尽量不触发等比缩放 */
+  @media (max-height:730px){
+    .bulletin{padding:12px 12px 11px!important;margin-top:10px!important}
+    .bulletin__mast{padding-bottom:7px!important;margin-bottom:8px!important}
+    .bl__title{font-size:16.4px!important;line-height:1.32!important}
+    .bl__text p{font-size:12px!important;line-height:1.52!important;margin-top:7px!important}
+    .bl__foot{padding-top:7px!important;font-size:9.4px!important}
+    .bl-list li{padding:7px 0!important}
+    .bl-list li h4{font-size:12.8px!important;line-height:1.4!important}
+    .bl-list li p{font-size:11.4px!important;line-height:1.46!important}
+    .bl-item__meta{margin-bottom:2px!important}
+    .case{padding:12px 12px 10px!important}
+    .case h3{font-size:13.2px!important;line-height:1.42!important}
+    .case p{font-size:11.2px!important;line-height:1.5!important;margin-top:6px!important}
+    .case__foot{padding-top:9px!important}
+    .cases__head{padding-bottom:10px!important;margin-bottom:10px!important}
+    .stats{margin-top:10px!important}
+    .stat{padding:10px 0!important}
+    .stat b{font-size:20px!important}
+    .svc__row{padding:13px 12px!important}
+    .svc__title{font-size:16.4px!important}
+    .svc__desc{font-size:12.2px!important;line-height:1.62!important;margin-top:7px!important}
+    .svc__pts{margin-top:9px!important;padding-top:8px!important}
+    .about__text p{font-size:12.4px!important;line-height:1.52!important}
+    .about__text p+p{margin-top:8px!important}
+    .way{padding-bottom:8px!important}
+    .way__t{font-size:12.6px!important}
+    .way__d{font-size:11.2px!important;line-height:1.45!important}
+    .meta-row{margin-top:12px!important;padding-top:10px!important}
+    .ph{padding-bottom:10px!important;margin-bottom:12px!important}
+    #view-about .ph{padding-bottom:4px!important;margin-bottom:6px!important}
+  }
 }
 </style>
 </body>
