@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.43';window.__MT_BUILD='2026-12-16 02:00';</script>
+<script>window.__MT_VER='13.44';window.__MT_BUILD='2026-12-16 09:40';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -956,125 +956,242 @@ a.classList.toggle('is-active', a.getAttribute('data-go') === next);
 }
 
 
-/* v13.39 窄屏结构重排：把过高的 .screen 按可视高度拆成多个"整屏"段。
-   只在 <=999px 生效；桌面端完全不动，且可逆（回到宽屏自动还原）。 */
-function mtSplittable(el) {
-  if (!el || !el.classList) { return false; }
-  return el.classList.contains('svc') || el.classList.contains('cases') ||
-         el.classList.contains('cases__grid') || el.classList.contains('hero') ||
-         el.classList.contains('bulletin') || el.classList.contains('bulletin__grid');
+/* v13.44 窄屏模块级分屏
+   原则：一个模块（主视觉 / 服务索引 / 简报 / 案例 / 服务线 / 流程 / CTA / 关于 / 名片）
+   尽量整块占一屏；只有单块本身超过一屏才切，且只在卡片这种天然边界切，并尽量均分；
+   只超一点点的屏改用"压间距"吸收，绝不把一块拆成两个半空页。桌面端（>999px）完全不动。 */
+var MT_NP_GAP = 8;      /* 屏内上下最小留白 */
+var MT_NP_SOFT = 0.15;  /* 允许压间距吸收的溢出比例 */
+
+function mtNpAvail() {
+  var probe = document.createElement('div');
+  probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;visibility:hidden;height:calc(100svh - var(--hdr))';
+  document.body.appendChild(probe);
+  var v = Math.round(probe.getBoundingClientRect().height);
+  probe.parentNode.removeChild(probe);
+  return v;
 }
 
-/* 把容器递归摊平成可独立成屏的单元，保留每层的 shell class 以便还原 */
-function mtFlatten(el, shellCls, depth, out) {
-  if (!el || !el.children) { return; }
-  if (depth > 2 || !mtSplittable(el) || el.children.length < 2) {
-    out.push({ el: el, shell: shellCls });
-    return;
+function mtNpSpan(w, onlyTop) {
+  var lo = 1e9, hi = -1e9, chs = [].slice.call(w.children);
+  for (var i = 0; i < chs.length; i++) {
+    var r = chs[i].getBoundingClientRect();
+    if (r.height <= 2) { continue; }
+    if (r.top < lo) { lo = r.top; }
+    if (r.bottom > hi) { hi = r.bottom; }
   }
-  var shell = el.className;
-  for (var i = 0; i < el.children.length; i++) {
-    var c = el.children[i];
-    if (c.getBoundingClientRect().height <= 4) { continue; }
-    mtFlatten(c, shell && !shellCls ? shell : (shellCls || shell), depth + 1, out);
+  return hi > lo ? hi - lo : 0;
+}
+
+/* 压间距：t 为压缩档位（0~1），只动 margin / padding，不动字号与比例 */
+function mtNpSqueeze(w, t) {
+  var items = w.__mtNpItems;
+  if (!items) {
+    items = [];
+    var all = [].slice.call(w.querySelectorAll('*'));
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.getBoundingClientRect().height <= 2) { continue; }
+      var cs = getComputedStyle(e);
+      var vm = parseFloat(cs.marginTop) || 0, vmb = parseFloat(cs.marginBottom) || 0;
+      var vp = parseFloat(cs.paddingTop) || 0, vpb = parseFloat(cs.paddingBottom) || 0;
+      if (vm + vmb + vp + vpb < 1) { continue; }
+      items.push({ e: e, mt: cs.marginTop, mb: cs.marginBottom, pt: cs.paddingTop, pb: cs.paddingBottom,
+                   vm: vm, vmb: vmb, vp: vp, vpb: vpb });
+      window.__mtNpQ.push({ el: e, mt: cs.marginTop, mb: cs.marginBottom, pt: cs.paddingTop, pb: cs.paddingBottom });
+    }
+    w.__mtNpItems = items;
   }
+  var km = 0.62 * t, kp = 0.46 * t;   /* margin 最多压 62%，padding 最多压 46% */
+  for (var j = 0; j < items.length; j++) {
+    var c = items[j];
+    if (c.vm) { c.e.style.setProperty('margin-top', (c.vm * (1 - km)).toFixed(2) + 'px', 'important'); }
+    if (c.vmb) { c.e.style.setProperty('margin-bottom', (c.vmb * (1 - km)).toFixed(2) + 'px', 'important'); }
+    if (c.vp) { c.e.style.setProperty('padding-top', (c.vp * (1 - kp)).toFixed(2) + 'px', 'important'); }
+    if (c.vpb) { c.e.style.setProperty('padding-bottom', (c.vpb * (1 - kp)).toFixed(2) + 'px', 'important'); }
+  }
+}
+
+function mtNpUnsqueeze() {
+  var q = window.__mtNpQ || [];
+  for (var i = 0; i < q.length; i++) {
+    var r = q[i];
+    try {
+      if (r.zoomEl) { r.zoomEl.style.zoom = ''; r.zoomEl.style.width = ''; continue; }
+      ['margin-top', 'margin-bottom', 'padding-top', 'padding-bottom'].forEach(function (k) {
+        r.el.style.removeProperty(k);
+      });
+    } catch (e) {}
+  }
+  window.__mtNpQ = [];
+}
+
+/* 把 wrap 的直接子块整理成"模块单元"：服务索引条跟随主视觉 */
+function mtNpUnits(wrap) {
+  var units = [], kids = [].slice.call(wrap.children);
+  var wr = wrap.getBoundingClientRect();
+  var ws = getComputedStyle(wrap);
+  var padT = parseFloat(ws.paddingTop) || 0;
+  for (var i = 0; i < kids.length; i++) {
+    var ch = kids[i], h = ch.getBoundingClientRect().height;
+    if (h <= 4) { continue; }
+    var pin = ch.classList.contains('hero') || ch.classList.contains('bizcard');
+    var rc = ch.getBoundingClientRect();
+    if (ch.classList.contains('scope') && units.length && units[units.length - 1].pin) {
+      var last = units[units.length - 1];
+      last.els.push(ch);
+      last.b = rc.bottom - wr.top - padT;
+      continue;
+    }
+    units.push({ el: ch, els: [ch], pin: pin,
+      t: rc.top - wr.top - padT, b: rc.bottom - wr.top - padT });
+  }
+  return units;
+}
+
+/* 单块超过一屏时才切：只切卡片这类天然边界，保留 shell class 以便还原 */
+function mtNpCut(u, room, out, depth) {
+  var el = u.el;
+  var spanH = u.b - u.t;
+  if (spanH <= room || depth > 2) { out.push(u); return; }
+  var cls = el.classList;
+  var ok = cls.contains('svc') || cls.contains('cases__grid') || cls.contains('cases') ||
+           cls.contains('bulletin') || cls.contains('bulletin__grid') || cls.contains('bl-list') ||
+           cls.contains('flow') || cls.contains('ways');
+  if (!ok) { out.push(u); return; }
+  var kids = [].slice.call(el.children).filter(function (c) { return c.getBoundingClientRect().height > 4; });
+  if (kids.length < 2) { out.push(u); return; }
+  var wr = el.getBoundingClientRect();
+  for (var i = 0; i < kids.length; i++) {
+    var rc = kids[i].getBoundingClientRect();
+    var nu = { el: kids[i], els: [kids[i]], pin: false,
+      t: rc.top - wr.top, b: rc.bottom - wr.top, shell: u.shell || el.className };
+    mtNpCut(nu, room, out, depth + 1);
+  }
+}
+
+/* 动态规划分区：在"每屏不超过 room*(1+SOFT)"的前提下，用最少屏数并让最高那屏尽量矮 */
+function mtNpPartition(units, room) {
+  var lim = room * (1 + MT_NP_SOFT);
+  var n = units.length;
+  function spanH(i, j) { return units[j].b - units[i].t; }
+  var segs = [], cur = [];
+  for (var i = 0; i < n; i++) {
+    if (units[i].pin) { if (cur.length) { segs.push(cur); cur = []; } segs.push([i]); }
+    else { cur.push(i); }
+  }
+  if (cur.length) { segs.push(cur); }
+  var out = [];
+  for (var sg = 0; sg < segs.length; sg++) {
+    var seg = segs[sg], m = seg.length;
+    if (m === 1 || spanH(seg[0], seg[m - 1]) <= lim) {
+      out.push(seg.map(function (i) { return units[i]; }));
+      continue;
+    }
+    var dp = [], bk = [];
+    for (var g = 0; g <= m; g++) {
+      var row = [], brow = [];
+      for (var t = 0; t <= m; t++) { row.push(Infinity); brow.push(-1); }
+      dp.push(row); bk.push(brow);
+    }
+    dp[0][0] = 0;
+    for (var g2 = 1; g2 <= m; g2++) {
+      for (var i2 = 1; i2 <= m; i2++) {
+        for (var j2 = 0; j2 < i2; j2++) {
+          if (dp[g2 - 1][j2] === Infinity) { continue; }
+          var sp = spanH(seg[j2], seg[i2 - 1]);
+          if (sp > lim) { continue; }
+          var val = Math.max(dp[g2 - 1][j2], sp);
+          if (val < dp[g2][i2]) { dp[g2][i2] = val; bk[g2][i2] = j2; }
+        }
+      }
+    }
+    var bestG = 0;
+    for (var g3 = 1; g3 <= m; g3++) { if (dp[g3][m] < Infinity) { bestG = g3; break; } }
+    if (!bestG) { out.push(seg.map(function (i) { return units[i]; })); continue; }
+    var idx = m, parts = [];
+    for (var g4 = bestG; g4 >= 1; g4--) {
+      var j4 = bk[g4][idx];
+      parts.unshift(seg.slice(j4, idx).map(function (i) { return units[i]; }));
+      idx = j4;
+    }
+    out = out.concat(parts);
+  }
+  /* 收拢过矮的组：一屏只剩零头时并到邻组（并完靠压间距吸收） */
+  var changed = true;
+  while (changed) {
+    changed = false;
+    for (var q = 0; q < out.length; q++) {
+      var it = out[q], hh = it[it.length - 1].b - it[0].t;
+      if (hh >= room * 0.35 || out.length < 2) { continue; }
+      var pick = -1;
+      var cand = [];
+      if (q > 0) { cand.push(q - 1); }
+      if (q < out.length - 1) { cand.push(q + 1); }
+      var best = 1e9;
+      for (var ci = 0; ci < cand.length; ci++) {
+        var nb = out[cand[ci]];
+        var comb = ci === 0 && cand[ci] < q
+          ? it[it.length - 1].b - nb[0].t
+          : nb[nb.length - 1].b - it[0].t;
+        if (comb <= lim && comb < best) { best = comb; pick = cand[ci]; }
+      }
+      if (pick < 0) { continue; }
+      if (pick < q) { out[pick] = out[pick].concat(it); }
+      else { out[pick] = it.concat(out[pick]); }
+      out.splice(q, 1);
+      changed = true;
+      break;
+    }
+  }
+  return out;
 }
 
 function mtNarrowSplit() {
   if (window.innerWidth > 999) { mtNarrowRestore(); return; }
   var act = document.querySelector('.view.is-active');
   if (!act) { return; }
-  var probe = document.createElement('div');
-  probe.style.cssText = 'position:absolute;left:-9999px;top:0;width:1px;visibility:hidden;height:calc(100svh - var(--hdr))';
-  document.body.appendChild(probe);
-  var avail = Math.round(probe.getBoundingClientRect().height);
-  probe.parentNode.removeChild(probe);
+  var avail = mtNpAvail();
   if (!avail || avail < 200) { return; }
   if (!window.__mtNpMoves) { window.__mtNpMoves = []; }
+  if (!window.__mtNpQ) { window.__mtNpQ = []; }
   act.setAttribute('data-np-view', '1');
+  var room = avail - MT_NP_GAP * 2;
 
   var screens = [].slice.call(act.querySelectorAll('.screen'));
   for (var si = 0; si < screens.length; si++) {
     var sc = screens[si];
     if (sc.getAttribute('data-np-src') || sc.classList.contains('mt-np')) { continue; }
     var wrap = sc.querySelector('.wrap');
-    if (!wrap) { continue; }
-    if (sc.querySelector('.card-stage')) { continue; }
+    if (!wrap || sc.querySelector('.card-stage')) { continue; }
 
-    var cst = getComputedStyle(sc);
-    var ws = getComputedStyle(wrap);
-    var wPadT = parseFloat(ws.paddingTop) || 0, wPadB = parseFloat(ws.paddingBottom) || 0;
-    /* 最小上下留白 12px：CSS padding 只是视觉留白，判定按这个下限算，避免"padding 一变就漏判" */
-    var room = avail - 12 - wPadT - wPadB;
-    var wr = wrap.getBoundingClientRect();
+    var units = mtNpUnits(wrap);
+    if (units.length < 1) { continue; }
+    var total = units[units.length - 1].b - units[0].t;
+    if (total <= room + 2) { continue; }                 /* 一屏装得下：交给贴边兜底 */
 
-    /* 组织拆分单位：整块内容（hero / bulletin / 卡片）优先不切，只有单块本身装不下一屏才往内切 */
-    var units = [];
-    var kids = [].slice.call(wrap.children);
-    for (var ki = 0; ki < kids.length; ki++) {
-      var ch = kids[ki];
-      var chh = ch.getBoundingClientRect().height;
-      if (chh <= 4) { continue; }
-      var listish = ch.classList && (ch.classList.contains('svc') || ch.classList.contains('cases__grid') || ch.classList.contains('cases'));
-      var blkish = ch.classList && ch.classList.contains('bulletin');
-      if (ch.children.length >= 2 && chh > room * (listish ? 0.82 : (blkish ? 1.02 : 1.12))) {
-        mtFlatten(ch, null, 1, units);
-      } else if (ch.classList && ch.classList.contains('scope') && units.length &&
-                 units[units.length - 1].pin && units[units.length - 1].els) {
-        /* 服务索引条跟着主视觉走，不单独占屏 */
-        units[units.length - 1].els.push(ch);
-      } else {
-        units.push({ el: ch, els: [ch], shell: null,
-          pin: !!(ch.classList && (ch.classList.contains('hero') || ch.classList.contains('bizcard'))) });
-      }
+    /* 只在单块本身超屏时切 */
+    var flat = [];
+    for (var ui = 0; ui < units.length; ui++) { mtNpCut(units[ui], room, flat, 1); }
+    if (flat.length < 2) {
+      /* 只有一整块且切不动：整屏保留，靠压间距吸收 */
+      if (total <= room * (1 + MT_NP_SOFT)) { sc.classList.add('mt-npz'); sc.setAttribute('data-np-z', '1'); }
+      continue;
     }
-    if (units.length < 2) { continue; }
-    for (var ui = 0; ui < units.length; ui++) {
-      var uels = units[ui].els || [units[ui].el];
-      units[ui].els = uels;
-      units[ui].t = uels[0].getBoundingClientRect().top - wr.top - wPadT;
-      units[ui].b = uels[uels.length - 1].getBoundingClientRect().bottom - wr.top - wPadT;
-      units[ui].pin = !!(units[ui].el.classList && (units[ui].el.classList.contains('hero') || units[ui].el.classList.contains('bizcard')));
-    }
-    var contentH = units[units.length - 1].b - units[0].t;
-    /* 只超一点点就不拆，避免把一段切成两个半空页 */
-    if (contentH <= room) { continue; }
 
-    var cap = room * 0.99;
-    /* R3 均衡分组：先算需要几屏，再按平均目标高度切；hero / 名片这类主块独占一屏 */
-    var k = Math.max(1, Math.ceil(contentH / (room * 0.98)));
-    var target = contentH / k;
-    var groups = [], cur = [], startTop = 0;
-    for (var gi = 0; gi < units.length; gi++) {
-      var uu = units[gi];
-      if (!cur.length) { cur = [uu]; startTop = uu.t; continue; }
-      var spanWith = uu.b - startTop;
-      var left = k - groups.length;
-      var remainH = units[units.length - 1].b - startTop;
-      var dynTarget = left > 0 ? remainH / left : room;
-      var overRoom = spanWith > room;
-      var overTarget = spanWith > dynTarget * 1.08 && left > 1;
-      var pinBreak = !!uu.pin || !!(cur[0] && cur[0].pin);
-      if (overRoom || overTarget || pinBreak) { groups.push(cur); cur = [uu]; startTop = uu.t; }
-      else { cur.push(uu); }
+    /* 均衡分组：动态规划求"最少屏数 + 最均衡"的切法；主块（hero / 名片）独占一屏 */
+    var groups = mtNpPartition(flat, room);
+    /* 分组后若出现"只剩一个零头"的屏，就把模块切到最小卡片级再分一次，保证每屏都饱满 */
+    var needFine = false;
+    for (var gq = 0; gq < groups.length; gq++) {
+      var gsp = groups[gq][groups[gq].length - 1].b - groups[gq][0].t;
+      if (groups.length > 1 && gsp < room * 0.42) { needFine = true; }
     }
-    if (cur.length) { groups.push(cur); }
-    /* 合并过矮的组，避免出现只剩一两行的一页 */
-    var merged = [];
-    for (var mi = 0; mi < groups.length; mi++) {
-      var grp = groups[mi];
-      var gh = grp[grp.length - 1].b - grp[0].t;
-      if (merged.length) {
-        var prev = merged[merged.length - 1];
-        var combine = grp[grp.length - 1].b - prev.items[0].t;
-        /* 前一组太矮，或本组太矮（半页尾巴），能塞回去就塞回去 */
-        if ((prev.h < cap * 0.4 || gh < cap * 0.35) && combine <= room) {
-          prev.items = prev.items.concat(grp); prev.h = combine; continue;
-        }
-      }
-      merged.push({ items: grp.slice(), h: gh });
+    if (needFine) {
+      var fine = [];
+      for (var fu = 0; fu < units.length; fu++) { mtNpCut(units[fu], room * 0.5, fine, 1); }
+      if (fine.length > flat.length) { flat = fine; groups = mtNpPartition(flat, room); }
     }
-    groups = merged;
     if (groups.length < 2) { continue; }
 
     sc.setAttribute('data-np-src', '1');
@@ -1099,9 +1216,7 @@ function mtNarrowSplit() {
             w.appendChild(shell);
             root = shell; rootCls = item.shell;
           }
-        } else {
-          root = w; rootCls = null;
-        }
+        } else { root = w; rootCls = null; }
         var ilist = item.els || [item.el];
         for (var ie = 0; ie < ilist.length; ie++) {
           window.__mtNpMoves.push({ el: ilist[ie], parent: ilist[ie].parentNode });
@@ -1114,61 +1229,99 @@ function mtNarrowSplit() {
     sc.style.display = 'none';
   }
 
-  /* R4 空屏回并：内容太少的屏并回上一屏，避免出现"一整页几乎没字" */
-  function spanOf(w) {
-    var lo = 1e9, hi = -1e9, chs = [].slice.call(w.children);
-    for (var ci = 0; ci < chs.length; ci++) {
-      var rc = chs[ci].getBoundingClientRect();
-      if (rc.height <= 2) { continue; }
-      if (rc.top < lo) { lo = rc.top; }
-      if (rc.bottom > hi) { hi = rc.bottom; }
+  /* ---------- 收尾 ---------- */
+  function visList() {
+    return [].slice.call(act.querySelectorAll('.screen')).filter(function (s) {
+      return getComputedStyle(s).display !== 'none';
+    });
+  }
+  function firstKid(w) {
+    var kk = [].slice.call(w.children);
+    for (var i = 0; i < kk.length; i++) { if (kk[i].getBoundingClientRect().height > 2) { return kk[i]; } }
+    return null;
+  }
+  function takeAll(from, to) {
+    while (from.firstChild) {
+      window.__mtNpMoves.push({ el: from.firstChild, parent: from });
+      to.appendChild(from.firstChild);
     }
-    return hi > lo ? hi - lo : 0;
   }
-  var vis = [].slice.call(act.querySelectorAll('.screen')).filter(function (s) {
-    return getComputedStyle(s).display !== 'none';
-  });
-  /* 把落在下一屏开头的服务索引条并回上一屏，避免索引条自己占一屏 */
-  for (var qi = 1; qi < vis.length; qi++) {
-    var q2 = vis[qi].querySelector('.wrap'), q1 = vis[qi - 1].querySelector('.wrap');
-    if (!q1 || !q2) { continue; }
-    var firstKid = null, kk = [].slice.call(q2.children);
-    for (var fi = 0; fi < kk.length; fi++) { if (kk[fi].getBoundingClientRect().height > 2) { firstKid = kk[fi]; break; } }
-    if (!firstKid || !firstKid.classList || !firstKid.classList.contains('scope')) { continue; }
-    if (spanOf(q1) + 14 + firstKid.getBoundingClientRect().height > avail - 10) { continue; }
-    window.__mtNpMoves.push({ el: firstKid, parent: q2 });
-    q1.appendChild(firstKid);
+  var lim = room * (1 + MT_NP_SOFT);
+
+  /* 收尾1：服务索引条只是索引，并回前面那一屏，不单独占屏 */
+  var vs1 = visList();
+  for (var q1 = 1; q1 < vs1.length; q1++) {
+    var a2 = vs1[q1].querySelector('.wrap'), a1 = vs1[q1 - 1].querySelector('.wrap');
+    if (!a1 || !a2) { continue; }
+    var fk = firstKid(a2);
+    if (!fk || !fk.classList || !fk.classList.contains('scope')) { continue; }
+    if (mtNpSpan(a1) + fk.getBoundingClientRect().height + 12 > lim) { continue; }
+    window.__mtNpMoves.push({ el: fk, parent: a2 });
+    a1.appendChild(fk);
+    if (!firstKid(a2)) { vs1[q1].setAttribute('data-np-hide', '1'); vs1[q1].style.display = 'none'; }
   }
-  for (var vi = 1; vi < vis.length; vi++) {
-    var curS = vis[vi], prevS = vis[vi - 1];
-    if (!curS.classList.contains('mt-np')) { continue; }
-    var w1 = prevS.querySelector('.wrap'), w2 = curS.querySelector('.wrap');
-    if (!w1 || !w2) { continue; }
-    var h2 = spanOf(w2);
-    if (h2 >= avail * 0.42) { continue; }
-    if (spanOf(w1) + 14 + h2 > avail - 10) { continue; }
-    while (w2.firstChild) {
-      window.__mtNpMoves.push({ el: w2.firstChild, parent: w2 });
-      w1.appendChild(w2.firstChild);
+
+  /* 收尾2：半空页并回邻屏（允许轻微超屏，交给压间距吸收），彻底消除"几乎没字的一页" */
+  for (var round = 0; round < 12; round++) {
+    var vs2 = visList(), did = false;
+    for (var q2 = 1; q2 < vs2.length; q2++) {
+      var c2 = vs2[q2], p2 = vs2[q2 - 1];
+      var bw = c2.querySelector('.wrap'), aw = p2.querySelector('.wrap');
+      if (!aw || !bw) { continue; }
+      var h1 = mtNpSpan(aw), h2 = mtNpSpan(bw);
+      if (h1 < 2) { continue; }
+      if ((h2 < room * 0.55 || h1 < room * 0.55) && h1 + h2 + 12 <= lim) {
+        takeAll(bw, aw);
+        c2.setAttribute('data-np-hide', '1');
+        c2.style.display = 'none';
+        did = true;
+        break;
+      }
     }
-    curS.setAttribute('data-np-hide', '1');
-    curS.style.display = 'none';
+    if (!did) { break; }
   }
-  /* 内容刚好只差几个像素时，把这一屏的上下留白收掉，避免出现"差一点点就显示不全" */
-  var tight = [].slice.call(act.querySelectorAll('.screen')).filter(function (s) {
-    return getComputedStyle(s).display !== 'none';
-  });
-  for (var ti = 0; ti < tight.length; ti++) {
-    var ts = tight[ti], tw = ts.querySelector('.wrap');
-    if (!tw) { continue; }
-    var inner = spanOf(tw);
-    if (ts.getBoundingClientRect().height > avail + 1 && inner <= avail) { ts.classList.add('mt-npad'); }
+
+  /* 收尾3：贴边 + 逐档压间距，让略超一屏的整块干净装进一屏 */
+  var vs3 = visList();
+  for (var q3 = 0; q3 < vs3.length; q3++) {
+    var vs = vs3[q3], vw = vs.querySelector('.wrap');
+    if (!vw) { continue; }
+    var sp = mtNpSpan(vw);
+    if (sp <= 2) { vs.setAttribute('data-np-hide', '1'); vs.style.display = 'none'; continue; }
+    /* 内边距一律由脚本内联写死，避免被各语言 / 断点的 !important 规则顶掉 */
+    var pad = sp <= avail - 22 ? 6 : 0;
+    vs.style.setProperty('padding-top', pad + 'px', 'important');
+    vs.style.setProperty('padding-bottom', pad + 'px', 'important');
+    if (sp <= room) { continue; }
+    var t = 0;
+    while (sp > room && t < 1) {
+      t += 0.25;
+      mtNpSqueeze(vw, t);
+      sp = mtNpSpan(vw);
+    }
+    if (sp > room) {
+      /* 压间距仍差一点的极短屏：整屏等比缩到刚好放下（等比，不拉伸、不变形） */
+      var z = Math.max(0.88, (room - 2) / sp);
+      vw.style.zoom = z.toFixed(4);
+      vw.style.width = (100 / z).toFixed(3) + '%';
+      window.__mtNpQ.push({ zoomEl: vw });
+      sp = mtNpSpan(vw);
+    }
+    if (sp > avail) { vs.classList.add('mt-npov'); }
+    if (sp > room) {
+      vs.style.setProperty('padding-top', '0px', 'important');
+      vs.style.setProperty('padding-bottom', '0px', 'important');
+    }
   }
   try { offsets = null; tStops = null; tKey = ''; } catch (e) {}
 }
 
 function mtNarrowRestore() {
   var views = [].slice.call(document.querySelectorAll('[data-np-view]'));
+  try { mtNpUnsqueeze(); } catch (e) {}
+  [].slice.call(document.querySelectorAll('.mt-npz,.mt-npov,.mt-npad')).forEach(function (s) {
+    s.classList.remove('mt-npz'); s.classList.remove('mt-npov'); s.classList.remove('mt-npad');
+  });
   if (!views.length) { return; }
   views.forEach(function (v) {
     var moves = window.__mtNpMoves || [];
@@ -3037,8 +3190,8 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
   .header.is-tight .brand{transform:none!important}
   .header.is-tight .brand__mark img{height:27px!important}
   /* R2 拆出来的屏：内容不被纵向拉伸，整块垂直居中 */
-  section.screen.mt-np{justify-content:center!important;padding-top:8px!important;padding-bottom:8px!important}
-  section.screen.mt-npad{padding-top:2px!important;padding-bottom:2px!important}
+  html body section.screen.mt-np{justify-content:center!important;padding-top:6px!important;padding-bottom:6px!important}
+  html body section.screen.mt-npad{padding-top:0!important;padding-bottom:0!important}
   /* R5 小屏（<=429px）整体密度：只压间距与行高，字号不动，视觉比例保持 */
   @media (max-width:429px){
     .svc__row{padding:14px 12px!important}
@@ -3076,6 +3229,12 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
   }
   @media (max-width:639px){
     .scope{padding:8px 0!important}
+    /* 服务页"流程 + CTA"这一屏：把节奏拉开，整屏铺满而不是堆在上半截 */
+    #view-services .block{margin-top:40px!important}
+    #view-services .flow__step{padding-top:26px!important}
+    #view-services .flow__step:nth-child(n+3){padding-top:26px!important}
+    #view-services .cta{margin-top:30px!important;padding:22px 16px 20px!important;gap:14px!important}
+    #view-services .cta__link{height:46px!important}
   }
   section.screen.mt-np>.wrap{justify-content:center!important}
   section.screen.mt-np>.wrap>*{flex:0 0 auto!important}
