@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.47';window.__MT_BUILD='2026-12-18 17:43';</script>
+<script>window.__MT_VER='13.48';window.__MT_BUILD='2026-12-18 18:14';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -961,7 +961,7 @@ a.classList.toggle('is-active', a.getAttribute('data-go') === next);
    尽量整块占一屏；只有单块本身超过一屏才切，且只在卡片这种天然边界切，并尽量均分；
    只超一点点的屏改用"压间距"吸收，绝不把一块拆成两个半空页。桌面端（>999px）完全不动。 */
 var MT_NP_GAP = 8;      /* 屏内上下最小留白 */
-var MT_NP_SOFT = 0.15;  /* 允许压间距吸收的溢出比例 */
+var MT_NP_SOFT = 0.20;  /* 允许压间距吸收的溢出比例（v13.48：0.15→0.20，略超一屏的整块模块优先压进一屏，不再硬拆成两个半页） */
 
 function mtNpAvail() {
   var probe = document.createElement('div');
@@ -1057,15 +1057,18 @@ function mtNpCut(u, room, out, depth) {
   var cls = el.classList;
   var ok = cls.contains('svc') || cls.contains('cases__grid') || cls.contains('cases') ||
            cls.contains('bulletin') || cls.contains('bulletin__grid') || cls.contains('bl-list') ||
-           cls.contains('flow') || cls.contains('ways');
+           cls.contains('flow') || cls.contains('ways') ||
+           cls.contains('about') || cls.contains('about__text');
   if (!ok) { out.push(u); return; }
   var kids = [].slice.call(el.children).filter(function (c) { return c.getBoundingClientRect().height > 4; });
   if (kids.length < 2) { out.push(u); return; }
   var wr = el.getBoundingClientRect();
   for (var i = 0; i < kids.length; i++) {
     var rc = kids[i].getBoundingClientRect();
+    /* v13.48：坐标统一换算到"相对 wrap 顶"的同一坐标系（原来直接用相对父块的 top/bottom，
+       和 mtNpUnits 的 wrap 坐标混在一起，动态规划算跨块高度时会出错、把关于页分得一大一小） */
     var nu = { el: kids[i], els: [kids[i]], pin: false,
-      t: rc.top - wr.top, b: rc.bottom - wr.top, shell: u.shell || el.className };
+      t: u.t + (rc.top - wr.top), b: u.t + (rc.bottom - wr.top), shell: u.shell || el.className };
     mtNpCut(nu, room, out, depth + 1);
   }
 }
@@ -1180,7 +1183,8 @@ function mtNarrowSplit() {
 
     /* 只在单块本身超屏时切 */
     var flat = [];
-    for (var ui = 0; ui < units.length; ui++) { mtNpCut(units[ui], room, flat, 1); }
+    var lim0 = room * (1 + MT_NP_SOFT);   /* v13.48：整块没超过"可压进一屏"的上限就不切，交给压间距吸收，模块不被拆开 */
+    for (var ui = 0; ui < units.length; ui++) { mtNpCut(units[ui], lim0, flat, 1); }
     if (flat.length < 2) {
       /* 只有一整块且切不动：整屏保留，靠压间距吸收 */
       if (total <= room * (1 + MT_NP_SOFT)) { sc.classList.add('mt-npz'); sc.setAttribute('data-np-z', '1'); }
@@ -1197,7 +1201,7 @@ function mtNarrowSplit() {
     }
     if (needFine) {
       var fine = [];
-      for (var fu = 0; fu < units.length; fu++) { mtNpCut(units[fu], room * 0.5, fine, 1); }
+      for (var fu = 0; fu < units.length; fu++) { mtNpCut(units[fu], room * 0.3, fine, 1); }
       if (fine.length > flat.length) { flat = fine; groups = mtNpPartition(flat, room); }
     }
     if (groups.length < 2) { continue; }
