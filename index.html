@@ -2,7 +2,7 @@
 <!-- MSTech 官网 v13.35（底层瘦身版：AudioContext 改为首次手势创建 + 无损压缩；单文件版见 index-单文件完整版.html） -->
 <html lang="zh-CN" data-lang="zh" class="no-js is-first" style="background:#05070b">
 <head>
-<script>window.__MT_VER='13.49';window.__MT_BUILD='2026-12-18 19:40';</script>
+<script>window.__MT_VER='13.50';window.__MT_BUILD='2026-12-19 10:30';</script>
 
 <style>html,body{background:#05070b}html{color:#e6edf5}
 /* 71 首屏不做入场淡入：第一次打开时直接满不透明度出现，只有切页才走过渡 */
@@ -2020,6 +2020,7 @@ var fullHdr = 58;
 try { fullHdr = parseFloat(window.getComputedStyle(document.documentElement).getPropertyValue('--hdr')) || (header ? header.offsetHeight : 58); } catch (e) {}
 if (!(fullHdr > 20)) { fullHdr = header ? header.offsetHeight : 58; }
 hdrH = Math.round(fullHdr * 0.86);
+var visH = vh - hdrH;   /* 被收缩后的页头占掉后，真正可用的可视高度 */
 var per = [];
 [].slice.call(view.querySelectorAll('.screen')).forEach(function (el) {
 var cs = window.getComputedStyle(el);
@@ -2029,9 +2030,10 @@ if (r.height < 24) { return; }
 var t = Math.round(docTop(el)) - hdrH, h = Math.round(r.height);
 if (t < 0) { t = 0; }
 per.push(t);
-/* 这一块比一屏高（极端短屏才会发生）：补一个"块底对齐"点，保证下半截看得到 */
-if (h > vh + 2) {
-var b2 = t + h - vh;
+/* 这一块比可视区高（横屏矮屏 / 极端短屏才会发生）：补一个"块底对齐"点，保证下半截看得到。
+   v13.50：可视区 = vh - 收缩后的页头高度（原来误用整屏 vh，矮屏时补不出这个点，底部就被切掉） */
+if (h > visH + 2) {
+var b2 = t + h - visH;
 if (b2 > t + 8 && b2 <= max) { per.push(b2); }
 }
 });
@@ -2051,8 +2053,8 @@ if (ftop > 24) {
 per.push(ftop);
 /* 页脚比可视区还高（极矮的横屏机）：补一个底对齐点，保证最底下的版权行也看得到 */
 var fh = Math.round(fr.height);
-if (fh > vh + 2) {
-var fb = ftop + fh - vh;
+if (fh > visH + 2) {
+var fb = ftop + fh - visH;
 if (fb > ftop + 8 && fb <= max) { per.push(fb); }
 }
 }
@@ -3384,6 +3386,92 @@ html[data-lang="en"] #view-services .cta__link{height:36px;font-size:12px}
      有自己的停靠点（见 npStops），滑得到、也翻得动；联系页本身不显示页脚，不受影响。 */
   html body:not([data-view="contact"]) .footer{min-height:calc(100svh - var(--hdr) * .86);display:flex;flex-direction:column;justify-content:center;padding:22px 0}
   html body:not([data-view="contact"]) .footer__inner{min-height:0;width:100%}
+  /* v13.50：横屏矮屏（手机横放，高度 ≤ 540px）专门收紧：
+     1) 首页 hero + 终端卡压到一屏内，不再半截露在外面；
+     2) 页脚（简易联系方式）改回四栏紧凑排布，一屏放得下，不再被切成两段。 */
+  @media (max-height:540px){
+    html body .screen{padding-top:8px!important;padding-bottom:8px!important}
+    html body .hero{gap:10px!important}
+    html body .tagline{margin-bottom:4px!important}
+    html body .hero__title{font-size:22px!important;line-height:1.12!important}
+    html body .hero__lead{font-size:11px!important;line-height:1.45!important;margin-top:3px!important}
+    html body .hero__actions{margin-top:6px!important}
+    html body .hero__actions .btn{height:32px!important;min-height:0!important;font-size:12px!important;padding:0 15px!important}
+    html body .console__bar{padding:6px 10px!important}
+    html body .console__body{padding:5px 10px!important;font-size:9.4px!important;line-height:1.45!important}
+    html body .console__line{height:18px!important;min-height:0!important;margin:0!important}
+    html body .console__foot{padding:4px 10px!important;font-size:8px!important}
+    html body:not([data-view="contact"]) .footer{padding:8px 0;min-height:calc(100svh - var(--hdr) * .86)}
+    html body:not([data-view="contact"]) .footer__inner{grid-template-columns:1.2fr .9fr .8fr 1fr;gap:8px 16px;padding:8px var(--pad) 6px}
+    html body:not([data-view="contact"]) .footer__brand{font-size:12px}
+    html body:not([data-view="contact"]) .footer__brand>span{font-size:8.2px;margin-top:2px}
+    html body:not([data-view="contact"]) .footer__note{display:none}
+    html body:not([data-view="contact"]) .footer__col{gap:2px}
+    html body:not([data-view="contact"]) .footer__col>b{font-size:7.8px}
+    html body:not([data-view="contact"]) .footer__col a,html body:not([data-view="contact"]) .footer__col span{font-size:9.4px;line-height:1.5}
+    html body:not([data-view="contact"]) .footer__base{padding:4px var(--pad);font-size:7.6px;gap:2px;flex-direction:row!important;align-items:center!important;flex-wrap:wrap}
+  }
+  /* v13.50：再矮一档（如 667×375 老款小屏横放）：首页首屏再收 10px 左右，刚好贴住一屏 */
+  @media (max-height:420px){
+    html body .tagline{margin-bottom:3px!important}
+    html body .hero__title{font-size:21px!important}
+    html body .hero__lead{font-size:10.6px!important;line-height:1.4!important}
+    html body .hero__actions{margin-top:5px!important}
+    html body .hero__actions .btn{height:30px!important}
+    html body .console__bar{padding:5px 10px!important}
+    html body .console__body{padding:4px 10px!important;font-size:9px!important}
+    html body .console__line{height:17px!important}
+    html body .console__foot{padding:3px 10px!important}
+  }
+  /* v13.50：横屏矮屏把"交付示例"屏（案例卡 + 数据条）改回横向四栏，一屏放得下，不再被切成两段 */
+  @media (max-height:540px) and (min-width:720px){
+    html body .cases__grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+    html body .cases__head{padding-bottom:8px!important;margin-bottom:8px!important}
+    html body .cases__title{font-size:18px!important}
+    html body .case{padding:10px 10px 9px!important;border-radius:10px!important}
+    html body .case h3{font-size:12.2px!important;line-height:1.4!important}
+    html body .case p{font-size:10.2px!important;line-height:1.46!important;margin-top:4px!important}
+    html body .case__foot{padding-top:6px!important}
+    html body .case__metric{font-size:12.4px!important}
+    html body .cases .stats,html body .stats{grid-template-columns:repeat(4,minmax(0,1fr))!important;margin-top:8px!important}
+    html body .stat{padding:7px 0!important}
+    html body .stat b{font-size:18px!important}
+    html body .stat span{font-size:9.4px!important}
+  }
+  /* v13.50：窄宽横屏（≤719 宽，如 667×375）：案例屏两栏紧凑版，同样压进一屏 */
+  @media (max-height:540px) and (max-width:719px){
+    html body .cases__head{padding-bottom:3px!important;margin-bottom:3px!important}
+    html body .cases__title{font-size:16px!important}
+    html body .cases__tip{font-size:8px!important}
+    html body .cases__grid{gap:4px!important}
+    html body .case{padding:5px 7px 5px!important;border-radius:8px!important}
+    html body .case h3{font-size:11px!important;line-height:1.3!important}
+    html body .case p{font-size:9.3px!important;line-height:1.34!important;margin-top:2px!important}
+    html body .case__foot{padding-top:3px!important}
+    html body .case__metric{font-size:10.6px!important}
+    html body .stats{margin-top:3px!important}
+    html body .stat{padding:3px 0!important}
+    html body .stat b{font-size:15.5px!important}
+    html body .stat span{font-size:8.4px!important}
+  }
+  /* v13.50：超小屏（≤359px，如 320×568）：交付示例屏改两栏紧凑版，一屏放得下 */
+  @media (max-width:359px){
+    html body .cases__grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:6px!important}
+    html body .cases__head{padding-bottom:5px!important;margin-bottom:5px!important}
+    html body .cases__title{font-size:17px!important}
+    html body .cases__tip{font-size:8.2px!important}
+    html body .case{padding:7px 8px 6px!important;border-radius:9px!important}
+    html body .case h3{font-size:11px!important;line-height:1.34!important}
+    html body .case__no{display:none!important}
+    html body .case{padding:8px 9px 7px!important}
+    html body .case p{font-size:9.4px!important;line-height:1.4!important;margin-top:2px!important}
+    html body .case__foot{padding-top:4px!important}
+    html body .case__metric{font-size:11px!important}
+    html body .stats{margin-top:5px!important}
+    html body .stat{padding:5px 0!important}
+    html body .stat b{font-size:16.5px!important}
+    html body .stat span{font-size:8.8px!important}
+  }
   html body:not([data-view="contact"]) .footer__base{width:100%}
   /* R2 拆出来的屏：内容不被纵向拉伸，整块垂直居中 */
   html body section.screen.mt-np{justify-content:center!important;padding-top:6px!important;padding-bottom:6px!important}
